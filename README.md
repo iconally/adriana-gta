@@ -86,7 +86,7 @@ Aplanke turi būti `klase.json` ir avatarų paveikslėliai:
 | --- | --- |
 | ENTER | laukiamasis → žemėlapis → misija → žemėlapis |
 | ← → | Adriana bėga po kambarį (1 etapas) |
-| ↓ arba TARPAS | ieškoti soskės (1 etapas) |
+| ↓ arba TARPAS | ieškoti čiulptuko (1 etapas) |
 | ← → paeiliui | lipti laiptais (2 etapas); ta pati rodyklė du kartus - suklumpa |
 | → arba TARPAS | Adriana perduoda atviruką (3 etapas); jei kas užsižiopsojo 3 s - perduoda už jį |
 | TARPAS arba ↑ | Adrianos šuolis (autobusas) |
@@ -172,7 +172,7 @@ Kol kas visi paveikslėliai nupiešti kodu (`js/screen/art.js`, 1 etapo - `js/sc
 | baby_sad, baby_cry, baby_scared, baby_calm | 140×140 | broliuko galva be plaukų |
 | baby_hair | 140×140 | plaukai (balti, spalvinami kode) |
 | train_engine, train_car | 96×70, 76×60 | medinis traukinukas (bėgiai piešiami kode) |
-| soske, tear, home_monster | 80×80, 18×24, 420×460 | soskė, ašara, pabaisos šešėlis |
+| soske, tear, home_monster | 80×80, 18×24, 420×460 | čiulptukas, ašara, pabaisos šešėlis |
 | toy_bear, toy_duck, toy_ball, toy_dino, toy_bunny, toy_car, toy_rattle, toy_blocks | apie 90×90 | ramintojų žaisliukai |
 | school_wall_tile | 160×160 | 2 etapo siena (kartojasi) |
 | school_window, school_door, school_board | 240×280, 260×330, 260×170 | aprasojęs langas, 3 aukšto durys, skelbimų lenta |

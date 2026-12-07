@@ -10,6 +10,7 @@
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; } /* hidden atributas nugali ir display: grid/flex/block */
 
 html, body { margin: 0; min-height: 100%; }
 
@@ -155,16 +156,13 @@ select {
 .next-card h2 { margin: 4px 0 2px; font-size: 30px; line-height: 1.1; }
 .next-card .mis { font: 400 20px Anton, Impact, sans-serif; letter-spacing: 1px; color: var(--teal); margin: 4px 0 0; }
 .next-card.fin h2 { font-size: 34px; }
+.next-card .teaser { margin: 8px 2px 0; font-size: 18px; line-height: 1.3; color: #f1e6ff; }
 .dots { display: flex; justify-content: center; gap: 7px; margin: 12px 0 2px; }
 .dots i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #000; background: #4a2a6a; display: block; }
 .dots i.d { background: var(--yellow); }
 .dots i.n { background: var(--pink); box-shadow: 0 0 10px var(--pink); }
 .teach { margin: 10px 0 0; padding: 10px 12px; border-radius: 14px; background: rgba(0, 0, 0, .35); border: 2px dashed var(--teal); font-size: 16px; color: #f1e6ff; text-align: left; }
 .teach b { color: var(--teal); }
-.small-hint { color: var(--muted); font-size: 16px; margin: 2px 0 0; }
-.buttons.mini { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
-.buttons.mini .act { min-height: 78px; font-size: 24px; gap: 8px; }
-.buttons.mini .act .emo { font-size: 32px; }
 
 /* Po misijos: asmeninis rezultatas */
 .res-head { font: 400 52px Anton, Impact, sans-serif; line-height: 1.08; color: var(--yellow); margin: 8px 0 2px; text-shadow: 3px 3px 0 #000; }
@@ -184,7 +182,6 @@ select {
 .mine .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; padding: 7px 2px; border-top: 1px solid rgba(255, 255, 255, .12); }
 .mine .t + .row { border-top: 0; }
 .mine .row .v { font: 400 26px Anton, Impact, sans-serif; color: var(--yellow); white-space: nowrap; }
-.rest { color: #f1e6ff; font-size: 19px; margin: 16px 4px; line-height: 1.35; white-space: pre-line; }
 .foot { color: var(--muted); font-size: 16px; margin-top: 10px; }
 .conf { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 40; }
 .conf i { position: absolute; top: -20px; width: 9px; height: 14px; border-radius: 2px; animation: fall linear forwards; }

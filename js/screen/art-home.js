@@ -1,4 +1,4 @@
-// 1 etapo "Soskė broliukams" laikini paveikslėliai, nupiešti kodu.
+// 1 etapo "Čiulptukai broliukams" laikini paveikslėliai, nupiešti kodu.
 // Kiekvieną galima pakeisti tikru PNG per assets/manifest.json (tas pats raktas).
 
 const OUT = '#14081f';
@@ -414,7 +414,7 @@ export function generateHomeArt(scene) {
       }
       shape(c, (x) => x.ellipse(70, 106, 10, 13, 0, 0, Math.PI * 2), '#7a1030', 4);
     } else {
-      // ramus su soske
+      // ramus su čiulptuku
       for (const ex of [48, 92]) { c.beginPath(); c.arc(ex, 72, 11, 0.2, Math.PI - 0.2); c.stroke(); }
       shape(c, (x) => x.ellipse(70, 104, 26, 14, 0, 0, Math.PI * 2), '#2de2e6', 5);
       shape(c, (x) => x.arc(70, 104, 7, 0, Math.PI * 2), '#ffffff', 4);
@@ -522,7 +522,7 @@ export function generateHomeArt(scene) {
     block(27, 6, '#ffd23f', 'C');
   });
 
-  // ---------- soskė ----------
+  // ---------- čiulptukas ----------
   tex(scene, 'soske', 80, 80, (c) => {
     c.lineWidth = 7; c.strokeStyle = OUT;
     c.beginPath(); c.arc(40, 60, 13, 0, Math.PI * 2); c.stroke();

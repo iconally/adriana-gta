@@ -1,11 +1,11 @@
-// 1 etapas: Soskė broliukams.
+// 1 etapas: Čiulptukai broliukams.
 //
-// Adriana (← →) bėgioja po kambarį ir ieško dviejų soskių (↓ arba TARPAS),
+// Adriana (← →) bėgioja po kambarį ir ieško dviejų čiulptukų (↓ arba TARPAS),
 // radusi neša jas broliukams į maniežą. Laiko - 30 s.
 // Klasiokų namuose nesimato, matosi tik jų veiksmai:
 //  - ramintojai: žaisliukas (ašaros mažėja), lopšinė;
 //  - gąsdintojai: BŪ! (pabaisos šešėlis, ašaros didėja), kaukimas;
-//  - prie jungiklio: išjungti šviesą (lieka šviesos ratas aplink Adrianą), girlianda;
+//  - apšvietėjai: išjungti šviesą (lieka šviesos ratas aplink Adrianą), girlianda;
 //  - mokytoja: vienas stebuklas (TV bokštas užsidega kaip eglė), durų skambutis.
 // Jei broliuko ašarų matuoklis prisipildo - verksmo priepuolis, Adriana sekundę užsikemša ausis.
 // Broliukai (2 metų) sėdi prie medinio traukinuko bėgių prieš didelį langą su TV bokštu.
@@ -24,7 +24,7 @@ const TIME_LIMIT = 30;
 const SEARCH_TIME = 0.55;
 const STUN_TIME = 1.0;
 const KIDS_X = 960; // broliukų vieta (prie traukinuko)
-const KIDS_HALF = 230; // kiek arti broliukų reikia būti, kad atiduotum soskę
+const KIDS_HALF = 230; // kiek arti broliukų reikia būti, kad atiduotum čiulptuką
 const BABY_Y = 884; // sėdinčių broliukų apačia
 const TRACK = { x: 960, y: 872, rx: 250, ry: 58 }; // medinių bėgių ovalas
 const TRAIN_SPEED = 0.55; // rad/s
@@ -228,7 +228,7 @@ export class BroliaiScene extends Phaser.Scene {
     box.add([this.adrBody, this.adrHead]);
     this.adr = box;
     this.shadow = this.add.ellipse(box.x, FLOOR + 4, 120, 22, 0x000000, 0.35).setDepth(290);
-    // nešamos soskės virš galvos
+    // nešami čiulptukai virš galvos
     this.carryIcons = [0, 1].map((k) => this.add.image(0, 0, 'soske').setDepth(310).setScale(0.8).setVisible(false));
   }
 
@@ -266,7 +266,7 @@ export class BroliaiScene extends Phaser.Scene {
         targets: p, x: this.adr.x, y: this.adr.y - 300, scale: 0.8, delay: 420, duration: 260,
         onComplete: () => { p.destroy(); this.carrying += 1; },
       });
-      floatText(this, s.x, s.top - 110, 'SOSKĖ!', { color: C.yellow, size: 46, rise: 60, ms: 1300 });
+      floatText(this, s.x, s.top - 110, 'ČIULPTUKAS!', { color: C.yellow, size: 46, rise: 60, ms: 1300 });
       this.maybeSub(this.A.lines.pick('broliai', 'found'), C.yellow, 0);
     } else {
       floatText(this, s.x, s.top - 50, this.A.lines.pick('broliai', 'junk'), { color: C.white, size: 30, rise: 70, ms: 1600 });
@@ -432,9 +432,9 @@ export class BroliaiScene extends Phaser.Scene {
   }
 
   onPress({ player, action, role }) {
-    this.stat(player, action);
     this.tribune.bounce(player.pid);
     if (this.mode !== 'play' && this.mode !== 'end') return;
+    this.stat(player, action);
     switch (action) {
       case 'zaislas': return this.toy(player);
       case 'lopsine': return this.lullaby(player);
@@ -623,8 +623,8 @@ export class BroliaiScene extends Phaser.Scene {
   makeHud() {
     const D = 750;
     headText(this, 40, 54, STAGE.mission, 46, C.yellow).setOrigin(0, 0.5).setDepth(D);
-    bodyText(this, 40, 114, 'Soskės', 26, '#f1e6ff').setOrigin(0, 0.5).setDepth(D);
-    this.soskeIcons = [0, 1].map((i) => this.add.image(178 + i * 64, 112, 'soske').setDepth(D).setScale(0.75).setTint(0x4a3a66).setAlpha(0.8));
+    bodyText(this, 40, 114, 'Čiulptukai', 26, '#f1e6ff').setOrigin(0, 0.5).setDepth(D);
+    this.soskeIcons = [0, 1].map((i) => this.add.image(214 + i * 64, 112, 'soske').setDepth(D).setScale(0.75).setTint(0x4a3a66).setAlpha(0.8));
     this.timerText = headText(this, 960, 70, '0:30', 92, C.white).setDepth(D);
   }
 
@@ -704,24 +704,37 @@ export class BroliaiScene extends Phaser.Scene {
     const sum = (k) => all.reduce((s, x) => s + (x.counts[k] || 0), 0);
     const best = (k) => all.map((x) => [x, x.counts[k] || 0]).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1])[0];
     const rows = [
-      [`Laikas: ${this.elapsed.toFixed(1).replace('.', ',')} s   ·   Soskės: ${this.delivered}/2   ·   Verksmo priepuoliai: ${this.tantrums}`, C.white],
-      [`Žaisliukai: ${sum('zaislai')}   ·   BŪ!: ${sum('gasdino')}   ·   Tamsa: ${sum('tamsa')} k.`, C.white],
+      [`Laikas: ${this.elapsed.toFixed(1).replace('.', ',')} s   ·   Žaisliukai: ${sum('zaislai')}   ·   BŪ!: ${sum('gasdino')}   ·   Tamsa: ${sum('tamsa')} k.`, C.white],
     ];
     const calm = best('zaislai');
     if (calm) rows.push([`Geriausias ramintojas: ${calm[0].name} (${calm[1]})`, C.green]);
     const scary = best('gasdino');
     if (scary) rows.push([`Baisiausias šešėlis: ${scary[0].name} (${scary[1]})`, C.red]);
-    const lights = best('tamsa');
-    if (lights) rows.push([`Šviesų meistras: ${lights[0].name}`, C.teal]);
-    if (this.miracleBy) rows.push([`TV bokštą uždegė: ${this.miracleBy}`, C.yellow]);
+    // geriausias apšvietėjas - kas daugiausiai junginėjo šviesą ir girliandą
+    const lights = all.map((x) => [x, (x.counts.tamsa || 0) + (x.counts.girlianda || 0)]).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1])[0];
+    if (lights) rows.push([`Geriausias apšvietėjas: ${lights[0].name} (${lights[1]})`, C.teal]);
+    if (this.miracleBy) rows.push([`TV bokštą įžiebė: ${this.miracleBy}`, C.yellow]);
     const pidOf = (name) => this.A.host.playerByName(name)?.pid;
     phoneResult(this, {
       head: ok ? 'BROLIUKAI RAMŪS!' : 'BEVEIK!', ok,
+      presses: false, // skaičiai - tie patys, kaip ekrane (tik tikrai suveikę veiksmai)
+      rows: (p, st, role, teacher) => {
+        const c = st?.counts || {};
+        if (teacher) return [c.skambutis && ['🔔 Skambinote į duris', c.skambutis]];
+        return [
+          c.zaislai && ['🧸 Davei žaisliuką', c.zaislai],
+          c.lopsine && ['🎵 Dainavai lopšinę', c.lopsine],
+          c.gasdino && ['👻 Sušukai „BŪ!“', c.gasdino],
+          c.kaukti && ['🐺 Kaukei kaip vilkas', c.kaukti],
+          c.tamsa && ['🌑 Išjungei šviesą', c.tamsa],
+          c.girlianda && ['✨ Įjungei girliandą', c.girlianda],
+        ];
+      },
       awards: [
         calm && [calm[0].pid, '🧸', 'Geriausias ramintojas!'],
         scary && [scary[0].pid, '👻', 'Baisiausias šešėlis!'],
-        lights && [lights[0].pid, '💡', 'Šviesų meistras!'],
-        this.miracleBy && [pidOf(this.miracleBy), '🗼', 'Uždegei TV bokštą!', 'Uždegėte TV bokštą!'],
+        lights && [lights[0].pid, '💡', 'Geriausias apšvietėjas!'],
+        this.miracleBy && [pidOf(this.miracleBy), '🗼', 'Įžiebei TV bokštą!', 'Įžiebėte TV bokštą!'],
       ],
     });
     rows.slice(0, 6).forEach(([r, c], i) => box.add(bodyText(this, 0, -140 + i * 54, r, 30, c)));
@@ -789,13 +802,13 @@ export class BroliaiScene extends Phaser.Scene {
     if (this.stunT > 0) this.adrHead.setAngle(Math.sin(now / 40) * 8);
     else this.adrHead.setAngle(0);
 
-    // nešamos soskės
+    // nešami čiulptukai
     this.carryIcons.forEach((ic, k) => {
       ic.setVisible(k < this.carrying);
       ic.setPosition(this.adr.x + (k - (this.carrying - 1) / 2) * 50, this.adr.y - 330 + Math.sin(now / 160 + k) * 6);
     });
 
-    // atiduoti soskę
+    // atiduoti čiulptuką
     if (play && this.carrying > 0 && !this.giving && this.stunT <= 0 && Math.abs(this.adr.x - KIDS_X) < KIDS_HALF) this.giveSoske();
 
     // užuomina "↓" virš slėptuvės

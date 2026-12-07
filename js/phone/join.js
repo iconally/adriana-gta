@@ -283,8 +283,7 @@ function render() {
   const map = s.info?.map;
   $('next').hidden = !map;
   $('role-card').hidden = !!map;
-  $('role-hint').hidden = !map;
-  $('buttons').classList.toggle('mini', !!map);
+  $('buttons').hidden = !!map; // žemėlapio metu mygtukų nėra - tik kita misija
   if (map) renderMap(map);
   // nuolatinė žinutė viršuje (pvz. „ATVIRUKAS PAS TAVE!“)
   const st = s.status;
@@ -317,6 +316,8 @@ function renderMap(m) {
   $('next-icon').textContent = n ? n.icon : '🎄';
   $('next-title').textContent = n ? n.title : (teacher ? 'Ačiū, kad žaidėte!' : 'Ačiū, kad žaidei!');
   $('next-mission').textContent = n ? n.mission : 'LINKSMŲ KALĖDŲ!';
+  $('next-teaser').textContent = n ? n.teaser || '' : '';
+  $('next-teaser').hidden = !(n && n.teaser);
   const dots = $('next-dots');
   dots.innerHTML = '';
   m.done.forEach((d, i) => {
@@ -334,9 +335,6 @@ function renderMap(m) {
   }
   $('role-state').textContent = n ? `Adriana keliauja - ${teacher ? 'žiūrėkite' : 'žiūrėk'} į ekraną!` : 'Žaidimas baigtas! 🎉';
   $('role-state').className = 'state';
-  $('role-hint').textContent = n
-    ? (teacher ? 'Kol laukiame - galite pasisveikinti:' : 'Kol laukiam - gali pasisveikinti:')
-    : (teacher ? 'Galite pasisveikinti ir pašokti:' : 'Gali pasisveikinti ir pašokti:');
 }
 
 // ---------------- po misijos: asmeninis rezultatas ----------------
@@ -382,15 +380,6 @@ function renderResult(s) {
       box.appendChild(r);
     }
   }
-  let txt = '';
-  if (!mine.aw.length) {
-    if (mine.t) txt = mine.rows.length ? 'Ačiū, kad žaidėte! 💪' : 'Šį kartą jūsų mygtukai pailsėjo 🙂';
-    else if (!mine.rows.length) txt = res.last ? 'Ačiū, kad buvai kartu! 🎄' : 'Šį kartą tavo mygtukai pailsėjo - kitoje misijoje spausk drąsiai! 💪';
-    else txt = res.last ? 'Ačiū, kad žaidei! 💪' : 'Ačiū, kad žaidei! 💪\nKitoje misijoje gal būtent tu gausi 🏆';
-  }
-  const rest = $('res-rest');
-  rest.textContent = txt;
-  rest.hidden = !txt;
   $('res-foot').textContent = res.foot || '';
   ui.show('s-result');
   if (mine.aw.length) { confetti(); buzz([80, 60, 80, 60, 200]); } else buzz(60);

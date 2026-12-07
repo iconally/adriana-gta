@@ -1,20 +1,20 @@
 {
   "intro": [
-    "Patarimas: soskė visada ten, kur ieškai paskutinėje vietoje.",
+    "Patarimas: čiulptukas visada ten, kur ieškai paskutinėje vietoje.",
     "Patarimas: šaldytuve būna ne tik pienas.",
     "Patarimas: kai užgęsta šviesa - ieškok drąsiai, ratas šviečia aplink tave.",
     "Patarimas: meškiukas ramina geriau už bet kokį dainavimą.",
-    "Patarimas: du broliukai - dvi soskės. Matematika paprasta."
+    "Patarimas: du broliukai - du čiulptukai. Matematika paprasta."
   ],
   "start": [
-    "Broliukai pabudo! Soskių nėra!",
+    "Broliukai pabudo! Čiulptukų nėra!",
     "WAAAH! Rytas prasidėjo.",
-    "Rytas. Du broliukai. Nulis soskių."
+    "Rytas. Du broliukai. Nulis čiulptukų."
   ],
   "found": [
-    "Rasta! Soskė!",
-    "Štai ji! Soskė!",
-    "Soskė rasta - broliukai jau kvėpuoja ramiau."
+    "Rasta! Čiulptukas!",
+    "Štai jis! Čiulptukas!",
+    "Čiulptukas rastas - broliukai jau kvėpuoja ramiau."
   ],
   "junk": [
     "🧦 Tik kojinė.",
@@ -33,7 +33,7 @@
   "give": [
     "Vienas nurimo!",
     "Ššš... veikia!",
-    "Soskė vietoje. Tyla."
+    "Čiulptukas vietoje. Tyla."
   ],
   "scare": [
     "{vardas} gąsdina broliukus!",
@@ -68,7 +68,7 @@
   ],
   "miracle": [
     "Stebuklas! TV bokštas - didžiausia eglė Vilniuje!",
-    "{vardas} uždegė TV bokštą!"
+    "{vardas} įžiebė TV bokštą!"
   ],
   "tantrum": [
     "WAAAAAH!",

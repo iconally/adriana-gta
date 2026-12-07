@@ -77,8 +77,9 @@ export const bestOf = (stats, fn) => [...stats.values()].map((x) => [x, typeof f
 //   head, ok - antraštė (kaip ekrane); headFor(p, role) - kitokia antraštė konkrečiam vaikui: [tekstas, ok]
 //   rows(p, st, role) - etapo eilutės [[tekstas, reikšmė], ...] (rodomos pirmos)
 //   awards - [[pid, emoji, tekstas vaikui, tekstas mokytojai?], ...]
-//   foot - apačios užrašas; last - paskutinė misija (nebėra „kitos misijos“)
-export function phoneResult(scene, { head, ok = true, headFor, rows, awards = [], foot, last = false }) {
+//   foot - apačios užrašas; last - paskutinė misija
+//   presses: false - mygtukų paspaudimų nerodyti (etapas pats duoda tikslesnius skaičius rows)
+export function phoneResult(scene, { head, ok = true, headFor, rows, awards = [], foot, last = false, presses = true }) {
   const host = scene.A.host;
   const stats = scene.stats || new Map();
   const stage = host.stage;
@@ -88,7 +89,7 @@ export function phoneResult(scene, { head, ok = true, headFor, rows, awards = []
     const teacher = host.isTeacher(p.name);
     const st = stats.get(p.pid) || null;
     const list = (rows ? rows(p, st, role, teacher) || [] : []).filter(Boolean);
-    const pressed = host.presses[p.pid] || {};
+    const pressed = presses ? host.presses[p.pid] || {} : {};
     for (const b of stage.roles[role]?.buttons || []) {
       const n = pressed[b.id];
       if (!n || SKIP.has(b.id)) continue;

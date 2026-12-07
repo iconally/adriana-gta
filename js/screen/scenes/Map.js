@@ -83,7 +83,7 @@ export class MapScene extends Phaser.Scene {
     const st = STAGES[r.id];
     const t = st && st.teacherRole && st.roles[st.teacherRole];
     return {
-      next: { nr: r.nr, title: r.title, mission: r.mission, icon: r.icon },
+      next: { nr: r.nr, title: r.title, mission: r.mission, icon: r.icon, teaser: st?.teaser || '' },
       done,
       teacher: t ? { emoji: t.emoji, name: t.name, desc: t.desc } : null,
     };

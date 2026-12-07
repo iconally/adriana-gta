@@ -25,18 +25,13 @@ export const STAGES = {
   broliai: {
     id: 'broliai',
     nr: 1,
-    title: 'Soskė broliukams',
+    title: 'Čiulptukai broliukams',
     mission: 'NURAMINK BROLIUKUS',
+    teaser: 'Broliukai pabudo ir verkia, o Adriana ieško jų čiulptukų. Vieni ramins broliukus, kiti - gąsdins!', // telefone žemėlapio metu - apie ką misija
     // Klasiokų namuose nesimato - matosi tik jų veiksmai.
-    // Grupės sumaišytos, kad ir su keliais vaikais būtų visko po truputį:
-    // 8 ramintojai, 5 gąsdintojai, 4 prie šviesos jungiklio.
-    slots: [
-      'ramintojas', 'gasdintojas', 'sviesa',
-      'ramintojas', 'gasdintojas', 'ramintojas', 'sviesa',
-      'ramintojas', 'gasdintojas', 'ramintojas', 'sviesa',
-      'ramintojas', 'gasdintojas', 'ramintojas', 'sviesa',
-      'ramintojas', 'gasdintojas',
-    ],
+    // Rolės dalinamos paeiliui pagal prisijungusių skaičių: ramintojas, gąsdintojas, apšvietėjas, ramintojas...
+    // (17 vaikų - 6 / 6 / 5, 10 vaikų - 4 / 3 / 3).
+    slots: Array.from({ length: 40 }, (_, i) => ['ramintojas', 'gasdintojas', 'sviesa'][i % 3]),
     fallback: 'ramintojas',
     teacherRole: 'stebukladare',
     roles: {
@@ -55,14 +50,14 @@ export const STAGES = {
         ],
       },
       sviesa: {
-        name: 'Šviesos jungiklis', emoji: '💡', desc: 'Tu prie jungiklio! Išjunk šviesą - Adrianai bus tamsu ieškoti. Arba įjunk kalėdinę girliandą.',
+        name: 'Apšvietėjas', emoji: '💡', desc: 'Tu valdai šviesas! Išjunk šviesą - Adrianai bus tamsu ieškoti. Arba įjunk kalėdinę girliandą.',
         buttons: [
           { id: 'isjungti', label: 'Išjungti šviesą', emoji: '🌑', cd: 6000, ok: 'Tamsu!' },
           { id: 'girlianda', label: 'Girlianda', emoji: '✨', cd: 1500, ok: 'Mirga!' },
         ],
       },
       stebukladare: {
-        name: 'Kalėdų stebukladarė', emoji: '🗼', desc: 'Jūs turite vieną stebuklą: uždekite TV bokštą kaip eglę ir broliukai nurims. Arba paskambinkite į duris...',
+        name: 'Kalėdų stebukladarė', emoji: '🗼', desc: 'Įžiebkite TV bokštą kaip eglę - broliukai nurims. Arba paskambinkite į duris - mažiukai pravirks!',
         buttons: [
           { id: 'stebuklas', label: 'Stebuklas (1 kartą)', emoji: '🎄', cd: 30000, ok: 'Bokštas šviečia!' },
           { id: 'skambutis', label: 'Skambinti į duris', emoji: '🔔', cd: 5000, ok: 'DING-DONG!' },
@@ -75,6 +70,7 @@ export const STAGES = {
     nr: 2,
     title: 'Laiptai su kuprine',
     mission: 'UŽLIPK Į MOKYKLĄ',
+    teaser: 'Adriana lipa į mokyklą su kuprine. Vieni mes į ją knygas, kiti lėks laiptais žemyn!', // telefone žemėlapio metu - apie ką misija
     // 13 krovikų ir 4 bėgikai - sumaišyta, kad ir su keliais vaikais būtų abiejų.
     slots: [
       'krovikas', 'krovikas', 'krovikas', 'begikas',
@@ -114,6 +110,7 @@ export const STAGES = {
     nr: 3,
     title: 'Kai mokytoja nusisuka',
     mission: 'PERDUOK ATVIRUKĄ',
+    teaser: 'Kol mokytoja rašo lentoje, perduokite atviruką iš rankų į rankas. Tik kad nepagautų!', // telefone žemėlapio metu - apie ką misija
     // Visi vaikai turi mygtuką „Perduoti“, skiriasi tik antrasis.
     // Atvirukas keliauja atsitiktine tvarka (be pasikartojimų), paskutinė gauna mokytoja.
     slots: [
@@ -194,6 +191,7 @@ export const STAGES = {
     nr: 4,
     title: 'Bėgimas iki autobuso',
     mission: 'SPĖK Į AUTOBUSĄ',
+    teaser: 'Adriana bėga į autobusą! Kelyje - gniūžtės, sniego seniai ir ledas.', // telefone žemėlapio metu - apie ką misija
     // 17 vietų pagal prioritetą (klasėje 17 vaikų be Adrianos). Vaikai išdalijami
     // atsitiktinai, o vietos pildomos iš eilės: pirma 2 kelyje (žaidimui būtini),
     // tada pilnos bendros grupės, tada dar 2 kelyje, stotelė ir keleivis.
@@ -266,6 +264,7 @@ export const STAGES = {
     nr: 5,
     title: 'Mados šou Vingio estradoje',
     mission: 'NENUGRIŪK PODIUME',
+    teaser: 'Adriana eina podiumu pagal muziką. Plokite, fotografuokite - arba pūskite vėją!', // telefone žemėlapio metu - apie ką misija
     // Visi ploja (plojimai ramina Adrianą), o antras mygtukas skiriasi:
     // fotografai (pozos metu nuotraukos skaičiuojamos), vėjas ir sniegas (trukdo).
     slots: [
@@ -311,6 +310,7 @@ export const STAGES = {
     nr: 6,
     title: 'Kalėdinis koncertas Filharmonijoje',
     mission: 'SUGROK KALĖDAS',
+    teaser: 'Adriana groja rojaliu, o jūs - orkestras. Grokite tik tada, kai jūsų eilė!', // telefone žemėlapio metu - apie ką misija
     // Klasė - orkestras iš 4 grupių. Kiekvienoje frazėje groja viena grupė, finale - visi.
     slots: [
       'varpeliai', 'smuikai', 'bugnai', 'trimitai',
@@ -364,6 +364,7 @@ export const STAGES = {
     nr: 7,
     title: 'Kinų kalbos pamoka',
     mission: 'KINŲ KALBOS IŠŠŪKIS',
+    teaser: 'Kinų kalbos viktorina! Atspėk hieroglifą - tavo kortelė nukris Adrianai.', // telefone žemėlapio metu - apie ką misija
     // Klasės viktorina: kiekviename raunde telefone - hieroglifas ir 2 atsakymai.
     // Mygtukų užrašus ir klausimą scena keičia kiekviename raunde.
     slots: Array(17).fill('mokinys'),
@@ -391,6 +392,7 @@ export const STAGES = {
     nr: 8,
     title: 'Tenisas',
     mission: 'ATMUŠK KAMUOLIUKUS',
+    teaser: 'Jūs - Sniego senio komanda prieš Adrianą. Balsuokite, kur mušti kamuoliuką!', // telefone žemėlapio metu - apie ką misija
     // Visa klasė - Sniego senio komanda: balsuoja, kur senis muš kamuoliuką.
     slots: Array(17).fill('senio'),
     fallback: 'senio',
@@ -418,6 +420,7 @@ export const STAGES = {
     nr: 9,
     title: 'Dovanų robotas',
     mission: 'UŽPROGRAMUOK ROBOTĄ',
+    teaser: 'Kiekvienas turi savo pusnį ant roboto kelio. Išvalykite jas - kitaip robotas eglės nepasieks!', // telefone žemėlapio metu - apie ką misija
     // Kelio valytojai: kiekvienas vaikas turi savo pusnį ant vienintelio kelio iki eglės.
     slots: Array(17).fill('kasejas'),
     fallback: 'kasejas',
@@ -444,6 +447,7 @@ export const STAGES = {
     nr: 10,
     title: 'Finalas: eglė',
     mission: 'UŽDEK EGLĘ',
+    teaser: 'Pakabinkite savo žaisliukus ant eglės ir visi kartu ją įžiebkite!', // telefone žemėlapio metu - apie ką misija
     // Visa klasė puošia eglę savo žaisliukais, o paskui visi kartu ją įžiebia.
     slots: Array(17).fill('puosejas'),
     fallback: 'puosejas',
@@ -470,7 +474,7 @@ export const STAGES = {
 // Visas dienos maršrutas žemėlapyje. "scene" - Phaser scena; null - dar kuriama
 // (žemėlapyje toks etapas praleidžiamas). "pos" - taško vieta žemėlapyje (1920x1080).
 export const ROUTE = [
-  { id: 'broliai', nr: 1, title: 'Soskė broliukams', mission: 'NURAMINK BROLIUKUS', place: 'Namai', where: 'Namai', icon: '🏠', pos: [721, 212], scene: 'Broliai' },
+  { id: 'broliai', nr: 1, title: 'Čiulptukai broliukams', mission: 'NURAMINK BROLIUKUS', place: 'Namai', where: 'Namai', icon: '🏠', pos: [721, 212], scene: 'Broliai' },
   { id: 'laiptai', nr: 2, title: 'Laiptai su kuprine', mission: 'UŽLIPK Į MOKYKLĄ', place: 'Mokykla', where: 'Mokykla', icon: '🎒', pos: [493, 232], scene: 'Laiptai' },
   { id: 'pamoka', nr: 3, title: 'Kai mokytoja nusisuka', mission: 'PERDUOK ATVIRUKĄ', place: 'Klasė', where: 'Klasė', icon: '✏️', pos: [407, 232], scene: 'Pamoka' },
   { id: 'autobusas', nr: 4, title: 'Bėgimas iki autobuso', mission: 'SPĖK Į AUTOBUSĄ', place: 'Stotelė', where: 'Stotelė', icon: '🚌', pos: [321, 232], scene: 'Bus' },
