@@ -147,7 +147,13 @@ const roleLabel = (i) => `${i.emoji || ''} ${i.role || 'Vaikas'}`.trim();
 
   // ---------------- žemėlapis ----------------
   section('Žemėlapis', 'Tarp etapų: Adriana keliauja žemėlapiu į kitą vietą.');
-  await screen.evaluate(() => window.AGTA.go('Map'));
+  // su ONLY - ankstesni etapai pažymimi įvykdytais, kad žemėlapis rodytų pirmą pasirinktą misiją
+  const firstOnly = ONLY ? STAGE_LIST.find(([sc]) => ONLY.includes(sc))?.[1] : null;
+  await screen.evaluate((first) => {
+    const A = window.AGTA;
+    if (first) for (const r of A.ROUTE) { if (r.id === first) break; A.host.done.add(r.id); }
+    A.go('Map');
+  }, firstOnly);
   await screen.waitForFunction(() => window.AGTA.game.scene.getScene('Map')?.ready, null, { timeout: 60000 });
   await sleep(800);
   await cap(kidPhone.page, 'Vaikas', 'Žemėlapio metu');

@@ -4,8 +4,8 @@
 // Du kartus ta pati rodyklė - suklumpa. Kuo sunkesnė kuprinė, tuo lėčiau.
 // Laiko 30 s, pabaigoje skambutis.
 // Klasiokai matosi ant laiptų:
-//  - krovikai (13): įmeta knygą (kuprinė sunkėja) arba mandariną (juokui);
-//  - bėgikai per pertrauką (4): nubėga žemyn pro šalį, paslysta (fonas);
+//  - krovikai (2 iš 3 vaikų): įmeta knygą (kuprinė sunkėja) arba mandariną (juokui);
+//  - bėgikai per pertrauką (kas trečias): nubėga žemyn pro šalį, paslysta (fonas);
 //  - mokytoja (budėtoja prie 3 aukšto durų): laiko duris (+1 s),
 //    švilpukas - kelias sekundes mesti negalima, knygos atšoka.
 
@@ -436,9 +436,9 @@ export class LaiptaiScene extends Phaser.Scene {
   }
 
   onPress({ player, action }) {
-    this.stat(player, action);
     this.tribune.bounce(player.pid);
     if (this.mode !== 'play' && this.mode !== 'end') return;
+    this.stat(player, action);
     switch (action) {
       case 'knyga': return this.throwItem(player, true);
       case 'mandarinas': return this.throwItem(player, false);
@@ -509,6 +509,7 @@ export class LaiptaiScene extends Phaser.Scene {
       this.maybeSub(this.A.lines.pick('laiptai', 'book', { vardas: player.name }), C.orange, 3000);
     } else {
       this.mandarins += 1;
+      this.stat(player, 'mandarinai');
       this.worldText(bw.x, bw.y - 70, `${player.name}: mandarinas!`, C.orange, 22);
       if (Math.random() < 0.3) this.maybeSub(this.A.lines.pick('laiptai', 'mandarin'), C.orange, 4000);
     }
@@ -663,7 +664,7 @@ export class LaiptaiScene extends Phaser.Scene {
   }
 
   updateWeight() {
-    const kg = 6 + this.books * BOOK_KG + this.mandarins * 0.2;
+    const kg = 6 + this.books * BOOK_KG; // mandarinai svorio neturi - tik juokui
     this.weightText.setText(`Kuprinė: ${kg.toFixed(1).replace('.', ',')} kg`);
     this.weightText.setColor(this.books >= MAX_BOOKS ? C.red : this.books >= 3 ? C.orange : '#f1e6ff');
   }
@@ -733,18 +734,27 @@ export class LaiptaiScene extends Phaser.Scene {
     box.add(headText(this, 0, -235, ok ? 'UŽLIPO!' : 'BEVEIK UŽLIPO!', 80, ok ? C.yellow : C.orange));
     const all = [...this.stats.values()];
     const best = (k) => all.map((x) => [x, x.counts[k] || 0]).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1])[0];
-    const kg = 6 + this.books * BOOK_KG + this.mandarins * 0.2;
     const rows = [
-      [`Laikas: ${this.elapsed.toFixed(1).replace('.', ',')} s   ·   Žingsniai: ${this.steps}   ·   Suklupo: ${this.stumbles} k.`, C.white],
-      [`Kuprinė: ${kg.toFixed(1).replace('.', ',')} kg   ·   Knygos: ${this.books}   ·   Mandarinai: ${this.mandarins}   ·   Atšoko: ${this.bounced}`, C.white],
+      [`Laikas: ${this.elapsed.toFixed(1).replace('.', ',')} s   ·   Knygos: ${this.books}   ·   Mandarinai: ${this.mandarins}`, C.white],
     ];
     const loader = best('knygos');
     if (loader) rows.push([`Sunkiausias krovikas: ${loader[0].name} (${loader[1]})`, C.orange]);
-    const fruit = best('mandarinas');
+    const fruit = best('mandarinai');
     if (fruit) rows.push([`Mandarinų karalius: ${fruit[0].name} (${fruit[1]})`, C.orange]);
     if (this.bonus) rows.push([`Budėtoja laikė duris: +${this.bonus} s`, C.yellow]);
     phoneResult(this, {
       head: ok ? 'UŽLIPO!' : 'BEVEIK UŽLIPO!', ok,
+      presses: false, // skaičiai - tik tikrai suveikę veiksmai (kaip ekrane)
+      rows: (p, st, role, teacher) => {
+        const c = st?.counts || {};
+        if (teacher) return [this.bonus && ['🚪 Laikėte duris', `+${this.bonus} s`], c.svilpukas && ['📢 Švilpėte', c.svilpukas]];
+        return [
+          c.knygos && ['📕 Įmetei knygą', c.knygos],
+          c.mandarinai && ['🍊 Įmetei mandariną', c.mandarinai],
+          c.bego && ['🏃 Nubėgai žemyn', c.bego],
+          c.slydo && ['💫 Paslydai', c.slydo],
+        ];
+      },
       awards: [
         loader && [loader[0].pid, '📚', 'Sunkiausias krovikas!'],
         fruit && [fruit[0].pid, '🍊', 'Mandarinų karalius!'],

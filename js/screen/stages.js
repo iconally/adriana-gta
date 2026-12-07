@@ -71,14 +71,8 @@ export const STAGES = {
     title: 'Laiptai su kuprine',
     mission: 'UŽLIPK Į MOKYKLĄ',
     teaser: 'Adriana lipa į mokyklą su kuprine. Vieni mes į ją knygas, kiti lėks laiptais žemyn!', // telefone žemėlapio metu - apie ką misija
-    // 13 krovikų ir 4 bėgikai - sumaišyta, kad ir su keliais vaikais būtų abiejų.
-    slots: [
-      'krovikas', 'krovikas', 'krovikas', 'begikas',
-      'krovikas', 'krovikas', 'krovikas', 'begikas',
-      'krovikas', 'krovikas', 'krovikas', 'begikas',
-      'krovikas', 'krovikas', 'krovikas', 'begikas',
-      'krovikas',
-    ],
+    // Rolės paeiliui pagal prisijungusių skaičių: krovikas, krovikas, bėgikas... (17 vaikų - 12 / 5, 10 vaikų - 7 / 3).
+    slots: Array.from({ length: 40 }, (_, i) => (i % 3 === 2 ? 'begikas' : 'krovikas')),
     fallback: 'krovikas',
     teacherRole: 'budetoja',
     roles: {
@@ -97,7 +91,7 @@ export const STAGES = {
         ],
       },
       budetoja: {
-        name: 'Budinti mokytoja', emoji: '🔔', desc: 'Jūs budite prie 3 aukšto durų. Palaikykite duris (+1 s) arba švilpkite - 5 sekundes niekas negalės mesti knygų!',
+        name: 'Budinti mokytoja', emoji: '🔔', desc: 'Laikykite duris - Adrianai +1 s. Arba švilpkite - 5 s niekas negalės mesti knygų!',
         buttons: [
           { id: 'duris', label: 'Laikyti duris', emoji: '🚪', cd: 2500, ok: '+1 s!' },
           { id: 'svilpukas', label: 'Švilpukas: nemėtyti!', emoji: '📢', cd: 10000, ok: 'FIIIT!' },
