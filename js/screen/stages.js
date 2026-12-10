@@ -373,7 +373,7 @@ export const STAGES = {
         ],
       },
       laoshi: {
-        name: 'Laoshi 老师', emoji: '🏮', desc: 'Jūs - laoshi (老师, kinų kalbos mokytoja)! „Lėčiau!“ - hieroglifai kelias sekundes krenta lėčiau. „Hongbao 🧧“ - per gaudymą numetate Adrianai 3 teisingus hieroglifus (kartą per žodį).',
+        name: 'Laoshi 老师', emoji: '🏮', desc: 'Jūs - laoshi! „Lėčiau!“ - hieroglifai krenta lėčiau. „Hongbao 🧧“ - numetate Adrianai 3 teisingus hieroglifus.',
         buttons: [
           { id: 'leciau', label: 'Lėčiau!', emoji: '🐢', cd: 12000, ok: 'Lėčiau...' },
           { id: 'hongbao', label: 'Hongbao', emoji: '🧧', cd: 11000, ok: '红包!' },

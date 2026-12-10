@@ -1,6 +1,6 @@
 // 7 etapas: Kinų kalbos pamoka (Konfucijaus institutas) - „KINŲ KALBOS IŠŠŪKIS“.
 //
-// 5 raundai, po vieną žodį (雪 sniegas, 星 žvaigždė, 树 medis, 月 mėnulis, 火 ugnis):
+// 3 raundai, po vieną žodį (雪 sniegas, 星 žvaigždė, 树 medis):
 //  1) Viktorina: ekrane hieroglifas ir pinjinis, telefonuose - 2 atsakymai. Adriana irgi spėja (← / →).
 //  2) Atsakymas: kas atsakė teisingai - jų žibintai auksiniai, kas klydo - pilki.
 //  3) Gaudymas: iš kiekvieno atsakiusio vaiko žibinto krenta tas hieroglifas, kurį jis pasirinko
@@ -19,6 +19,8 @@ import { shuffle } from '../../common.js';
 import { phoneResult, sec } from '../results.js';
 
 const STAGE = STAGES.kinu;
+// „5 vaikai“, „12 vaikų“, „21 vaikas“
+const kidsWord = (n) => `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'vaikas' : n % 10 >= 2 && (n % 100 < 10 || n % 100 > 20) ? 'vaikai' : 'vaikų'}`;
 const WORDS = [
   { ch: '雪', py: 'xuě', lt: 'Sniegas', em: '❄️' },
   { ch: '星', py: 'xīng', lt: 'Žvaigždė', em: '⭐' },
@@ -410,16 +412,21 @@ export class KinuScene extends Phaser.Scene {
     box.add(headText(this, 0, -245, 'KINŲ KALBA ĮVEIKTA!', 66, C.yellow));
     const all = [...this.stats.values()];
     const rows = [
-      [`Pagauta: ${this.caught}   ·   Ups: ${this.ups}   ·   Žodžiai: ${WORDS.map((w) => w.ch).join(' ')}`, C.white],
-      [`Klasės atsakymai: ✓ ${this.totRight} iš ${this.totAns}   ·   Adriana atspėjo: ${this.adrRight} iš ${WORDS.length}`, C.white],
+      [`Adriana pagavo teisingų: ${this.caught}   ·   Klasė atspėjo: ${this.totRight} iš ${this.totAns}`, C.white],
     ];
     const best = (k) => all.map((x) => [x, x.counts[k] || 0]).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1])[0];
-    const right = best('teisingai');
-    if (right) rows.push([`Daugiausiai teisingų: ${right[0].name} (${right[1]} iš ${WORDS.length})`, C.green]);
+    // daugiausiai teisingų - visi, kurie atspėjo tiek pat (lygiosios dažnos: žodžiai tik 3)
+    const maxRight = Math.max(0, ...all.map((x) => x.counts.teisingai || 0));
+    const topRight = maxRight ? all.filter((x) => (x.counts.teisingai || 0) === maxRight) : [];
+    const allRight = maxRight === WORDS.length;
+    if (topRight.length) {
+      const names = topRight.length <= 3 ? topRight.map((x) => x.name).join(', ') : kidsWord(topRight.length);
+      rows.push([allRight ? `Visus ${WORDS.length} atspėjo: ${names}` : `Daugiausiai teisingų (${maxRight} iš ${WORDS.length}): ${names}`, C.green]);
+    }
     const fast = all.filter((x) => x.fast != null).sort((a, b) => a.fast - b.fast)[0];
     if (fast) rows.push([`Greičiausiai atsakė teisingai: ${fast.name} (${(fast.fast / 1000).toFixed(1).replace('.', ',')} s)`, C.teal]);
     const helper = best('padejo');
-    if (helper) rows.push([`Geriausias padėjėjas: ${helper[0].name} (${helper[1]} pagauti)`, C.yellow]);
+    if (helper) rows.push([`Geriausias padėjėjas: ${helper[0].name} (${helper[1]})`, C.yellow]);
     phoneResult(this, {
       head: 'KINŲ KALBA ĮVEIKTA!',
       rows: (p, st) => [
@@ -429,7 +436,7 @@ export class KinuScene extends Phaser.Scene {
         st?.counts.padejo && ['🏮 Adriana pagavo tavo kortelę', `${st.counts.padejo} k.`],
       ],
       awards: [
-        right && [right[0].pid, '✅', 'Daugiausiai teisingų atsakymų!'],
+        ...topRight.map((x) => [x.pid, '✅', allRight ? `Atspėjai visus ${WORDS.length}!` : 'Daugiausiai teisingų atsakymų!']),
         fast && [fast.pid, '⚡', 'Greičiausiai atsakei teisingai!'],
         helper && [helper[0].pid, '🏮', 'Geriausias padėjėjas!'],
       ],
