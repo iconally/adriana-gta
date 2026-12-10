@@ -2,6 +2,12 @@
 klase/
 klase*.json
 !demo/klase-demo.json
+# Atsargumui: nuotraukos, numestos tiesiai į projekto šaknį (pvz. vaikų avatarai)
+/*.jpg
+/*.jpeg
+/*.png
+/*.heic
+/*.webp
 
 node_modules/
 shots/

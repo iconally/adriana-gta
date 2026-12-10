@@ -9,6 +9,11 @@
 import { normMD, isBoy } from '../common.js';
 
 const AVATAR_SIZE = 128;
+// Fonas apskritime už vaiko (avatarai be fono - permatomi PNG). Vienodas visiems.
+// null - fono nėra: matosi tik vaiko galva ir pečiai, už jų - žaidimo vaizdas.
+const AVATAR_BG = null;
+// Kontūras aplink iškirptą galvą (kai fono nėra), kad tamsūs plaukai nepradingtų tamsiame fone.
+const AVATAR_OUTLINE = null; // pvz. '#ffffff' - plonas baltas kontūras
 
 export async function loadRosterFromFiles(fileList) {
   const files = Array.from(fileList || []);
@@ -61,14 +66,24 @@ function fileToAvatar(file) {
       const ctx = c.getContext('2d');
       const s = Math.min(img.width, img.height);
       const r = AVATAR_SIZE / 2;
+      // Aukštame portrete veidas būna viršutinėje dalyje - kvadratą imam aukščiau centro,
+      // kad nenukirptų viršugalvio.
+      const sx = (img.width - s) / 2;
+      const sy = (img.height - s) * 0.4;
+      if (!AVATAR_BG) {
+        drawCutout(ctx, img, sx, sy, s);
+        URL.revokeObjectURL(url);
+        resolve(c.toDataURL('image/png'));
+        return;
+      }
       // Apvalus rėmelis - visi avatarai atrodo vienodai.
       ctx.fillStyle = '#14081f';
       ctx.beginPath(); ctx.arc(r, r, r - 1, 0, Math.PI * 2); ctx.fill();
       ctx.save();
       ctx.beginPath(); ctx.arc(r, r, r - 6, 0, Math.PI * 2); ctx.clip();
-      ctx.fillStyle = '#2a0d45';
+      ctx.fillStyle = AVATAR_BG;
       ctx.fillRect(0, 0, AVATAR_SIZE, AVATAR_SIZE);
-      ctx.drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, AVATAR_SIZE, AVATAR_SIZE);
+      ctx.drawImage(img, sx, sy, s, s, 0, 0, AVATAR_SIZE, AVATAR_SIZE);
       ctx.restore();
       URL.revokeObjectURL(url);
       resolve(c.toDataURL('image/png'));
@@ -76,6 +91,32 @@ function fileToAvatar(file) {
     img.onerror = () => { URL.revokeObjectURL(url); reject(new Error(`Nepavyko atidaryti ${file.name}`)); };
     img.src = url;
   });
+}
+
+// Permatomas avataras: galva be fono, apačia nukirpta apskritimo lanku,
+// aplink - kontūras, jei AVATAR_OUTLINE nustatytas (lipduko efektas).
+function drawCutout(ctx, img, sx, sy, s) {
+  const size = AVATAR_SIZE;
+  const k = AVATAR_OUTLINE ? 3 : 0; // kontūro storis
+  const cut = document.createElement('canvas');
+  cut.width = cut.height = size;
+  const cc = cut.getContext('2d');
+  cc.beginPath(); cc.arc(size / 2, size / 2, size / 2 - 1 - k, 0, Math.PI * 2); cc.clip();
+  cc.drawImage(img, sx, sy, s, s, k, k, size - 2 * k, size - 2 * k);
+  if (AVATAR_OUTLINE) {
+    const sil = document.createElement('canvas');
+    sil.width = sil.height = size;
+    const sc = sil.getContext('2d');
+    sc.drawImage(cut, 0, 0);
+    sc.globalCompositeOperation = 'source-in';
+    sc.fillStyle = AVATAR_OUTLINE;
+    sc.fillRect(0, 0, size, size);
+    for (let i = 0; i < 16; i++) {
+      const a = (i / 16) * Math.PI * 2;
+      ctx.drawImage(sil, Math.cos(a) * k, Math.sin(a) * k);
+    }
+  }
+  ctx.drawImage(cut, 0, 0);
 }
 
 const PALETTE = ['#ff3ea5', '#2de2e6', '#ffb000', '#8a5cff', '#3ddc84', '#ff6b3d', '#4da3ff', '#ff5c8a'];
