@@ -303,8 +303,8 @@ export const STAGES = {
     id: 'pianinas',
     nr: 6,
     title: 'Kalėdinis koncertas Filharmonijoje',
-    mission: 'SUGROK KALĖDAS',
-    teaser: 'Adriana groja rojaliu, o jūs - orkestras. Grokite tik tada, kai jūsų eilė!', // telefone žemėlapio metu - apie ką misija
+    mission: 'SUGROK KALĖDŲ MELODIJĄ',
+    teaser: 'Adriana skambina rojaliu, o jūs - orkestras. Grokite tik tada, kai jūsų eilė!', // telefone žemėlapio metu - apie ką misija
     // Klasė - orkestras iš 4 grupių. Kiekvienoje frazėje groja viena grupė, finale - visi.
     slots: [
       'varpeliai', 'smuikai', 'bugnai', 'trimitai',
@@ -317,28 +317,28 @@ export const STAGES = {
     teacherRole: 'dirigente',
     roles: {
       varpeliai: {
-        name: '', emoji: '🔔', desc: 'Tu - orkestre, groji varpeliais! Kai telefone užsidegs žalia „GROK!“ - spausk. Kol groja kiti - tyliai. Pabaigoje - nusilenk!',
+        name: '', emoji: '🔔', desc: 'Tu - orkestre, skambini varpeliais! Kai telefone užsidegs žalia „GROK!“ - spausk. Kol groja kiti - tyliai. Pabaigoje - nusilenk!',
         buttons: [
-          { id: 'groti', label: 'Groti varpeliais', emoji: '🔔', cd: 300, ok: 'Din din!' },
+          { id: 'groti', label: 'Skambinti varpeliais', emoji: '🔔', cd: 300, ok: 'Din din!' },
           { id: 'nusilenkti', label: 'Nusilenkti', emoji: '🙇', cd: 1500, ok: 'Bravo!' },
         ],
       },
       smuikai: {
-        name: '', emoji: '🎻', desc: 'Tu - orkestre, groji smuiku! Kai telefone užsidegs žalia „GROK!“ - spausk. Kol groja kiti - tyliai. Pabaigoje - nusilenk!',
+        name: '', emoji: '🎻', desc: 'Tu - orkestre, grieži smuiku! Kai telefone užsidegs žalia „GROK!“ - spausk. Kol groja kiti - tyliai. Pabaigoje - nusilenk!',
         buttons: [
-          { id: 'groti', label: 'Groti smuiku', emoji: '🎻', cd: 300, ok: 'Lia lia!' },
+          { id: 'groti', label: 'Griežti smuiku', emoji: '🎻', cd: 300, ok: 'Lia lia!' },
           { id: 'nusilenkti', label: 'Nusilenkti', emoji: '🙇', cd: 1500, ok: 'Bravo!' },
         ],
       },
       bugnai: {
-        name: '', emoji: '🥁', desc: 'Tu - orkestre, groji būgnu! Kai telefone užsidegs žalia „GROK!“ - spausk. Kol groja kiti - tyliai. Pabaigoje - nusilenk!',
+        name: '', emoji: '🥁', desc: 'Tu - orkestre, muši būgną! Kai telefone užsidegs žalia „GROK!“ - spausk. Kol groja kiti - tyliai. Pabaigoje - nusilenk!',
         buttons: [
           { id: 'groti', label: 'Mušti būgną', emoji: '🥁', cd: 300, ok: 'Bum bum!' },
           { id: 'nusilenkti', label: 'Nusilenkti', emoji: '🙇', cd: 1500, ok: 'Bravo!' },
         ],
       },
       trimitai: {
-        name: '', emoji: '🎺', desc: 'Tu - orkestre, groji trimitu! Kai telefone užsidegs žalia „GROK!“ - spausk. Kol groja kiti - tyliai. Pabaigoje - nusilenk!',
+        name: '', emoji: '🎺', desc: 'Tu - orkestre, pūti trimitą! Kai telefone užsidegs žalia „GROK!“ - spausk. Kol groja kiti - tyliai. Pabaigoje - nusilenk!',
         buttons: [
           { id: 'groti', label: 'Pūsti trimitą', emoji: '🎺', cd: 300, ok: 'Tu tu!' },
           { id: 'nusilenkti', label: 'Nusilenkti', emoji: '🙇', cd: 1500, ok: 'Bravo!' },
@@ -473,7 +473,7 @@ export const ROUTE = [
   { id: 'pamoka', nr: 3, title: 'Kai mokytoja nusisuka', mission: 'PERDUOK ATVIRUKĄ', place: 'Klasė', where: 'Klasė', icon: '✏️', pos: [407, 232], scene: 'Pamoka' },
   { id: 'autobusas', nr: 4, title: 'Bėgimas iki autobuso', mission: 'SPĖK Į AUTOBUSĄ', place: 'Stotelė', where: 'Stotelė', icon: '🚌', pos: [321, 232], scene: 'Bus' },
   { id: 'podiumas', nr: 5, title: 'Mados šou Vingio estradoje', mission: 'NENUGRIŪK PODIUME', place: 'Mados šou', where: 'Vingio estrada', icon: '👗', pos: [564, 625], scene: 'Podiumas' },
-  { id: 'pianinas', nr: 6, title: 'Kalėdinis koncertas Filharmonijoje', mission: 'SUGROK KALĖDAS', place: 'Piano koncertas', where: 'Filharmonija', icon: '🎹', pos: [1541, 793], scene: 'Koncertas' },
+  { id: 'pianinas', nr: 6, title: 'Kalėdinis koncertas Filharmonijoje', mission: 'SUGROK KALĖDŲ MELODIJĄ', place: 'Piano koncertas', where: 'Filharmonija', icon: '🎹', pos: [1541, 793], scene: 'Koncertas' },
   { id: 'kinu', nr: 7, title: 'Kinų kalbos pamoka', mission: 'KINŲ KALBOS IŠŠŪKIS', place: 'Kinų kalbos pamoka', where: 'Konfucijaus institutas', icon: '🐼', pos: [1475, 692], scene: 'Kinu' },
   { id: 'tenisas', nr: 8, title: 'Tenisas', mission: 'ATMUŠK KAMUOLIUKUS', place: 'Teniso treniruotė', where: 'Sereikiškių parkas', icon: '🎾', pos: [1754, 592], scene: 'Tenisas' },
   { id: 'robotas', nr: 9, title: 'Dovanų robotas', mission: 'UŽPROGRAMUOK ROBOTĄ', place: 'Programavimo būrelis', where: 'Baltasis tiltas', icon: '🤖', pos: [1103, 387], scene: 'Robotas' },

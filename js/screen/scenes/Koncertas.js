@@ -1,4 +1,4 @@
-// 6 etapas: Kalėdinis koncertas Filharmonijoje - „SUGROK KALĖDAS“.
+// 6 etapas: Kalėdinis koncertas Filharmonijoje - „SUGROK KALĖDŲ MELODIJĄ“.
 //
 // Adriana - tai rojalis. Melodija „Skamba varpeliai“ (Jingle Bells, liaudies melodija)
 // suskaidyta į 4 frazes. Eilė: 🎹 rojalis (Adriana) -> 🥁 būgnai -> 🎹 -> 🎺 trimitai ->
@@ -380,8 +380,7 @@ export class KoncertasScene extends Phaser.Scene {
     box.add(headText(this, 0, -245, `PUBLIKA: ${this.stars()}`, 66, C.yellow));
     const all = [...this.stats.values()];
     const rows = [
-      [`Frazės be klaidų: ${this.clean}/${PHRASES.length}   ·   Klaidos: ${this.mistakes}   ·   Laikas: ${this.elapsed.toFixed(1).replace('.', ',')} s`, C.white],
-      [`Orkestro darna: ${Math.round(this.harmony)}%`, C.white],
+      [`Orkestro darna: ${Math.round(this.harmony)}%   ·   Klaidos: ${this.mistakes}   ·   Laikas: ${this.elapsed.toFixed(1).replace('.', ',')} s`, C.white],
     ];
     // geriausia grupė - daugiausiai pataikymų vienam nariui
     const members = {};
@@ -391,23 +390,27 @@ export class KoncertasScene extends Phaser.Scene {
     if (bestSec) rows.push([`Geriausiai grojo: ${SECTIONS[bestSec].emoji} ${SECTIONS[bestSec].name.charAt(0)}${SECTIONS[bestSec].name.slice(1).toLowerCase()}`, SECTIONS[bestSec].css]);
     const best = (k) => all.map((x) => [x, x.counts[k] || 0]).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1])[0];
     const hit = best('taiku');
-    if (hit) rows.push([`Daugiausiai pataikė į savo eilę: ${hit[0].name} (${hit[1]})`, C.green]);
+    if (hit) rows.push([`Daugiausiai pataikė į natas: ${hit[0].name} (${hit[1]})`, C.green]);
     const sour = best('netikra');
-    if (sour) rows.push([`Netikriausia nata: ${sour[0].name}`, C.red]);
+    if (sour) rows.push([`Nekantriausias muzikantas: ${sour[0].name} (${sour[1]})`, C.red]);
     const bow = best('nusilenkti');
-    if (bow) rows.push([`Gražiausiai nusilenkė: ${bow[0].name}`, '#f1e6ff']);
+    if (bow) rows.push([`Mandagiausias muzikantas: ${bow[0].name} (${bow[1]})`, '#f1e6ff']);
     const host = this.A.host;
     phoneResult(this, {
       head: `PUBLIKA: ${this.stars()}`,
+      presses: false, // skaičiai - tie patys, kaip ekrane
       rows: (p, st) => [
-        st?.counts.taiku && ['🎯 Grojai savo eilėje', st.counts.taiku],
+        st?.counts.taiku && ['🎯 Pataikei į natas', st.counts.taiku],
         st?.counts.netikra && ['🙊 Grojai ne laiku', st.counts.netikra],
+        st?.counts.nusilenkti && ['🙇 Nusilenkei', st.counts.nusilenkti],
+        st?.counts.visi && ['🎼 „Visi kartu!“', st.counts.visi],
+        st?.counts.tyliai && ['🤫 „Ššš!“', st.counts.tyliai],
       ],
       awards: [
         ...(bestSec ? host.list().filter((p) => host.roles[p.pid] === bestSec).map((p) => [p.pid, SECTIONS[bestSec].emoji, 'Tavo grupė grojo geriausiai!']) : []),
-        hit && [hit[0].pid, '🎯', 'Daugiausiai pataikei į savo eilę!'],
-        sour && [sour[0].pid, '😜', 'Netikriausia nata!'],
-        bow && [bow[0].pid, '🙇', 'Gražiausiai nusilenkei!'],
+        hit && [hit[0].pid, '🎯', 'Daugiausiai pataikei į natas!'],
+        sour && [sour[0].pid, '😜', 'Nekantriausias muzikantas!'],
+        bow && [bow[0].pid, '🙇', 'Mandagiausias muzikantas!'],
       ],
     });
     rows.slice(0, 6).forEach(([r, c], i) => box.add(bodyText(this, 0, -150 + i * 54, r, 30, c)));
@@ -524,6 +527,7 @@ export class KoncertasScene extends Phaser.Scene {
     this.tweens.add({ targets: this.baton, angle: -70, yoyo: true, duration: 160, repeat: 1 });
     if (action === 'visi') {
       if (this.mode !== 'orch' && this.mode !== 'finale') { this.condSay('Palaukim...', '#f1e6ff'); return; }
+      this.stat(player, 'visi');
       this.tuttiUntil = this.time.now + 4000;
       this.updatePhones();
       this.time.delayedCall(4050, () => this.updatePhones());
@@ -533,6 +537,7 @@ export class KoncertasScene extends Phaser.Scene {
       this.maybeSub(this.A.lines.pick('koncertas', 'tutti', vars), C.yellow, 1500);
     } else if (action === 'tyliai') {
       this.shushUntil = this.time.now + 3000;
+      this.stat(player, 'tyliai');
       this.condSay('Ššš!', '#d9c8ff');
       this.maybeSub(this.A.lines.pick('koncertas', 'shush', vars), '#d9c8ff', 1500);
     }
