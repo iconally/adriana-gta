@@ -22,6 +22,7 @@ export class Host extends EventBus {
     this.stage = LOBBY;
     this.roles = {}; // pid -> roleId
     this.presses = {}; // pid -> { mygtuko id: kiek kartų paspaudė šiame etape } (asmeniniam rezultatui telefone)
+    this.paused = false; // visas žaidimas sustabdytas (vedėjo pauzė)
     this.info = null; // papildoma telefonų informacija: { map } žemėlapio metu, { result } po misijos
     this.done = new Set(); // įvykdytų etapų id (žemėlapio maršrutas)
     this._syncTimer = null;
@@ -298,6 +299,7 @@ export class Host extends EventBus {
   }
 
   onPress({ pid, a }) {
+    if (this.paused) return; // pauzės metu mygtukai neveikia
     const p = this.players.get(pid);
     if (!p) return this.net.send('claimed', { pid, ok: false, err: 'rejoin' });
     p.lastSeen = Date.now();
@@ -334,8 +336,15 @@ export class Host extends EventBus {
       roles: { map: this.roles, defs },
       locks: this.locks || null,
       status: this.status || null,
+      paused: this.paused || undefined,
       info: this.info?.map ? { map: { ...this.info.map, tp: this.teachers().map((p) => p.pid) } } : this.info,
     };
+  }
+
+  // Vedėjo pauzė: telefonai rodo „Pauzė“, paspaudimai nepriimami.
+  setPaused(on) {
+    this.paused = !!on;
+    this.syncNow();
   }
 
   // Asmeniniai rezultatai telefonuose po misijos (žr. results.js).

@@ -245,6 +245,7 @@ function onClaimed(d) {
 function render() {
   const s = state.sync;
   if (!s || !state.me?.avatar) return;
+  $('pause').hidden = !s.paused;
   const roleId = s.roles?.map?.[state.pid];
   const role = roleId ? s.roles.defs[roleId] : null;
 

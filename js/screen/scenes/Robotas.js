@@ -132,7 +132,7 @@ export class RobotasScene extends Phaser.Scene {
     kb.on('keydown-SPACE', () => { if (this.mode === 'intro') this.onEnter(); else this.run(); });
     kb.on('keydown-R', () => this.scene.restart());
     // atsarginis „Padėti“ vedėjai (jei mokytojos telefonas neprisijungęs)
-    kb.on('keydown-P', () => { if (['edit', 'run', 'bug'].includes(this.mode)) this.leaderAction('padeti'); });
+    kb.on('keydown-M', () => { if (['edit', 'run', 'bug'].includes(this.mode)) this.leaderAction('padeti'); }); // M - mokytoja
 
     const offs = [A.host.on('press', (e) => this.onPress(e))];
     // Virtualūs vaikai kasa patys; vienas „užsižiopsojęs“ pradeda kasti tik kai mokytoja paragina.

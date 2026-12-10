@@ -3,6 +3,7 @@
 
 let ctx = null;
 let master = null;
+let held = false; // pauzė: garsas sustabdytas, unlock() jo neįjungia
 
 function ensure() {
   if (ctx) return ctx;
@@ -147,8 +148,17 @@ export class CryVoice {
 export const sfx = {
   unlock() {
     const c = ensure();
+    if (held) return c?.state === 'running';
     if (c && c.state !== 'running') c.resume();
     return c?.state === 'running';
+  },
+  // Pauzė: sustabdo visą garsą (ir garso laikrodį). Grąžina pažadą, kai garsas vėl veikia.
+  hold(on) {
+    held = on;
+    if (!ctx) return Promise.resolve();
+    try {
+      return Promise.resolve(on ? (ctx.state === 'running' ? ctx.suspend() : null) : ctx.resume()).catch(() => {});
+    } catch { return Promise.resolve(); }
   },
   get ready() { return ctx?.state === 'running'; },
   // Garso laikrodis (s) - muzikos taktams; null, jei garsas neįjungtas.

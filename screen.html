@@ -24,6 +24,7 @@
   <aside id="pult" hidden>
     <h2>Vedėjo pultas</h2>
 
+    <!-- ========== VAKARĖLIUI ========== -->
     <section>
       <div id="p-net"></div>
       <div>Kambario kodas: <b id="p-room"></b></div>
@@ -31,32 +32,18 @@
     </section>
 
     <section>
-      <h3>Visas žaidimas</h3>
-      <div id="p-auto">Automatika išjungta</div>
-      <button id="p-auto-real" class="btn">▶ Žaisti visą žaidimą</button>
-      <button id="p-auto-demo" class="btn ghost">👀 Demo: visas žaidimas su virtualiais vaikais</button>
-      <button id="p-auto-pause" class="btn ghost" hidden>⏸ Sustabdyti automatiką</button>
-    </section>
-
-    <section>
       <h3>Klasė</h3>
       <div id="p-class"></div>
-      <label class="btn">Įkelti klasės aplanką<input id="p-folder" type="file" webkitdirectory multiple hidden></label>
-      <label class="btn ghost">...arba pažymėti failus<input id="p-files" type="file" multiple accept=".json,image/*" hidden></label>
-      <button id="p-demo" class="btn ghost">Demo klasė (testui)</button>
+      <label class="btn">📋 Įkelti klasės sąrašą<input id="p-folder" type="file" webkitdirectory multiple hidden></label>
+      <p class="hint">Pasirink aplanką su klase.json ir avatarais.</p>
       <div id="p-problems" class="problems"></div>
     </section>
 
     <section>
-      <h3>Testas be telefonų</h3>
-      <div id="p-bots">Virtualių vaikų nėra</div>
-      <button id="p-bots-add" class="btn ghost">Pridėti virtualius vaikus ir mokytoją</button>
-      <button id="p-bots-del" class="btn ghost">Išimti virtualius vaikus ir mokytoją</button>
-    </section>
-
-    <section>
-      <h3>Etapai</h3>
-      <div id="p-stages" class="stages"></div>
+      <h3>Žaidimas su klase</h3>
+      <div id="p-auto" hidden></div>
+      <button id="p-auto-real" class="btn">▶ Pradėti žaidimą su klase</button>
+      <button id="p-pause" class="btn ghost">⏸ Pauzė (P)</button>
     </section>
 
     <section>
@@ -64,13 +51,28 @@
       <ul id="p-players" class="players"></ul>
     </section>
 
+    <!-- ========== TESTUI IR NAMAMS ========== -->
+    <section>
+      <h3>Testas ir žaidimas namie</h3>
+      <button id="p-auto-demo" class="btn ghost">👀 Žaisti su virtualia klase</button>
+      <p class="hint">Visas žaidimas be telefonų: mygtukus už vaikus spaudo kompiuteris, Adrianą valdai tu.</p>
+      <button id="p-demo" class="btn ghost">Įkelti demo klasę (išgalvoti vardai)</button>
+    </section>
+
+    <section>
+      <h3>Atskiras etapas</h3>
+      <button id="p-bots-toggle" class="btn ghost">🤖 Įjungti virtualius vaikus</button>
+      <p class="hint" id="p-bots">Kad testuojant vieną etapą be telefonų mygtukus spaudytų kompiuteris.</p>
+      <div id="p-stages" class="stages"></div>
+    </section>
+
+    <!-- ========== APAČIOJE ========== -->
     <section>
       <h3>Klavišai</h3>
       <ul class="keys">
         <li><b>ENTER</b> pradėti / toliau</li>
-        <li><b>TARPAS</b> arba <b>↑</b> Adrianos šuolis</li>
-        <li><b>R</b> kartoti etapą</li>
-        <li><b>ESC</b> į laukiamąjį</li>
+        <li><b>P</b> pauzė / tęsti</li>
+        <li><b>R</b> kartoti etapą · <b>ESC</b> į laukiamąjį</li>
         <li><b>H</b> šis pultas · <b>F</b> visas ekranas</li>
       </ul>
     </section>
@@ -80,6 +82,11 @@
       <button id="p-clear" class="btn danger">Ištrinti visus duomenis</button>
     </section>
   </aside>
+
+  <div id="pause-overlay" hidden>
+    <div class="pz-title">⏸ PAUZĖ</div>
+    <div class="pz-sub">P - tęsti</div>
+  </div>
 
   <script type="module" src="js/screen/main.js"></script>
 </body>

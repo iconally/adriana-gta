@@ -29,19 +29,22 @@ body { font-family: Rubik, system-ui, sans-serif; color: #fff; }
 .dot.offline { background: #ff4d4d; }
 
 .btn {
-  display: block; width: 100%; margin-top: 8px; padding: 10px 12px; text-align: center; cursor: pointer;
+  display: block; box-sizing: border-box; width: 100%; margin-top: 8px; padding: 10px 12px; text-align: center; cursor: pointer;
   font: 700 15px Rubik, sans-serif; color: #14081f; background: #ffd23f; border: 2px solid #000; border-radius: 10px;
 }
 .btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.35); }
 .btn.danger { background: #ff4d5e; color: #fff; }
 .btn.small { padding: 7px 10px; font-size: 14px; }
 .stages { display: grid; gap: 4px; }
+.hint { color: #bfa8e6; font-size: 13px; margin: 6px 0 0; }
 .problems { color: #ffb08a; font-size: 13px; margin-top: 6px; }
 
 .players { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
 .players li { display: flex; align-items: center; gap: 8px; }
 .players img { width: 28px; height: 28px; border-radius: 50%; }
 .players span { flex: 1; }
+.players li.out { opacity: .45; }
+.players li .st { flex: 0; font-size: 12px; color: #bfa8e6; white-space: nowrap; }
 .players button { background: none; border: 0; color: #ff8a8a; cursor: pointer; font-size: 16px; }
 
 .keys { margin: 0; padding-left: 18px; line-height: 1.7; }
@@ -53,3 +56,12 @@ body { font-family: Rubik, system-ui, sans-serif; color: #fff; }
 .auto-badge { position: fixed; left: 8px; bottom: 24px; z-index: 16; padding: 2px 8px; border-radius: 8px;
   font: 700 12px Rubik, sans-serif; color: #fff; background: rgba(61,220,132,.55); pointer-events: none; }
 .auto-badge.paused { background: rgba(255,154,60,.8); }
+
+/* Pauzė (P) */
+#pause-overlay { position: fixed; inset: 0; z-index: 15; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: rgba(11, 4, 24, .62); pointer-events: none; }
+#pause-overlay[hidden] { display: none; }
+#pause-overlay .pz-title { font: 400 min(16vw, 180px) Anton, Impact, sans-serif; color: #ffd23f; letter-spacing: 4px;
+  text-shadow: 6px 6px 0 #000, 0 0 40px rgba(255, 210, 63, .5); }
+#pause-overlay .pz-sub { font: 700 min(3vw, 32px) Rubik, sans-serif; color: #f1e6ff; margin-top: 8px; }
+

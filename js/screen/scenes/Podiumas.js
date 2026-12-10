@@ -168,6 +168,12 @@ export class PodiumasScene extends Phaser.Scene {
 
   beatTime(k) { return this.t0 + k * BEAT; }
 
+  // Po vedėjo pauzės: be garso taktai skaičiuojami tikru laiku - pastumiam juos per pauzės ilgį
+  // (su garsu laikrodis - garso, jis pauzės metu stovi pats).
+  onPauseShift(sec) {
+    if (!this.audio && this.t0) this.t0 += sec;
+  }
+
   // Kada žaidėjas GIRDI taktą (su garso vėlavimu).
   heardTime(k) { return this.beatTime(k) + this.lat; }
 

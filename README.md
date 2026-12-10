@@ -14,11 +14,13 @@ Kalėdinis klasės vakarėlio žaidimas. Adriana žaidžia dideliame ekrane, o k
 - 8 etapas "Tenisas" (Sereikiškių parkas, kortai tarp Gedimino kalno ir Vilnelės): Adriana prieš Sniego senį. Visa klasė - senio komanda: telefonuose balsuoja, kur senis muš kamuoliuką (⬅️ ⬆️ ➡️), dauguma laimi; balsai ekrane keičiasi gyvai, galima persigalvoti. Adriana ← → nubėga ir spaudžia TARPĄ, kai kamuoliukas pasiekia aukso ratą (tobulai - ACE). Vienas geimas tikru teniso skaičiavimu (15 - 30 - 40, lygu, persvara; ekrane vadinamas „mačas“), visas etapas nuo 3-2-1 iki rezultatų - ne ilgiau 40 s: kai laiko lieka vienam taškui, skelbiamas „Paskutinis taškas!“, po jo laimi pirmaujantis, o esant lygiam - paskutinio taško laimėtojas. Teisėja Daiva po kiekvieno taško paskelbia rezultatą, o telefone turi „Aut! 🚩“ (kartą panaikina klasės tašką) ir „Slaptas balsavimas 🤫“ (šio taško balsai slapti).
 - 9 etapas "Dovanų robotas" (programavimo būrelis prie Baltojo tilto): vienas vingiuotas kelias iki eglės (18 žingsnių, su aklavietėmis). Kelio valytojai: kiekvienas prisijungęs vaikas turi savo pusnį ant to kelio, šalia - besmegenis su jo veidu ir kastuvu; telefone „Kasti ❄️“ (8 kartus) - pusnis ir besmegenis dingsta. Kelias vienas, todėl reikia VISŲ vaikų. Adriana programuoja robotą rodyklėmis (vienodos iš eilės susijungia: ➡×4), BACKSPACE - trinti, TARPAS - ▶ paleisti. Neišvalyta pusnis, gilus sniegas, kraštas ar per trumpas kodas - „BUG! 🐞“, robotas grįžta į startą. Vadovė Daiva: „Padėti 🧹“ (artimiausiai neišvalytai pusniai 5 s, paskui išvalo pati) ir „Greičiau ⏩“; atsijungusio vaiko pusnis po 5 s ištirpsta pati. Išvalęs savo pusnį vaikas leidžia fejerverkus 🎆 virš Baltojo tilto (savo spalva ir su vardu), o robotui pasiekus eglę - didysis finalas. Visas etapas ne ilgiau 45 s.
 - 10 etapas "Finalas: eglė" (Katedros aikštė): vaikai telefone „Pakabink! 🎄“ - į didžiąją eglę nuskrenda jų žaisliukas su vardo pirmąja raide, kiti paspaudimai prideda lempučių. Adriana virš eglės skraidančiu dronu numeta žvaigždę ant viršūnės (TARPAS). Kai eglė papuošta, mokytoja spaudžia „3-2-1 🎄“ (jei ne - prasideda pats), ties „DABAR!“ visi kartu spaudžia „ĮŽIEBK! 💡“; kuo daugiau kartu, tuo daugiau eglės aukštų užsidega (iki 3 bandymų). Įžiebus lemputės mirksi atsitiktinai, virš Katedros - fejerverkai, tada rezultatai. ENTER - fotosesija: visi žmogeliukai su veidais susiglaudę laisva krūvele prie eglės skirtingomis pozomis, Adriana ir mokytoja per vidurį, 3-2-1 📸 (nuotraukoje - be užrašų); nuotrauka rodoma ekrane ir atkeliauja į kiekvieno telefoną (mygtukai „Išsaugoti“ ir „Dalintis“). Žaidimo dalis - ne ilgiau 45 s.
-- Visas žaidimas automatiškai (vedėjo pultas → „Visas žaidimas“): „▶ Žaisti visą žaidimą“ - nuo pirmo etapo, perėjimai patys: žemėlapis ~4 s → misijos kortelė ~5 s → etapas → rezultatai ~6 s → žemėlapis ... → finalo nuotrauka (~10 s). Laukimo metu vietoj „ENTER - ...“ rodomas atgalinis skaičiavimas; ENTER - nelaukti. „👀 Demo“ - tas pats su virtualiais vaikais ir mokytoja, Adrianą valdai tu. „⏸ Sustabdyti automatiką“ - perėjimai sustoja (žaidimas vyksta toliau), ESC - automatika išjungiama. Kampe rodomas ženkliukas „▶ AUTO“. Atskirų etapų mygtukai lieka - testuoti konkretų etapą.
+- Visas žaidimas automatiškai (vedėjo pultas → „Žaidimas su klase“): „▶ Pradėti žaidimą su klase“ - tikras žaidimas vakarėlyje su vaikų telefonais, nuo pirmo etapo, perėjimai patys: žemėlapis ~4 s → misijos kortelė ~5 s → etapas → rezultatai ~6 s → žemėlapis ... → finalo nuotrauka (~10 s). Laukimo metu vietoj „ENTER - ...“ rodomas atgalinis skaičiavimas; ENTER - nelaukti. „👀 Žaisti su virtualia klase“ - tas pats su virtualiais vaikais ir mokytoja, Adrianą valdai tu (testui ir žaidimui namie po vakarėlio). ESC - automatika išjungiama. Kampe rodomas ženkliukas „▶ AUTO“. Atskirų etapų mygtukai lieka - testuoti konkretų etapą.
 - Etapų trukmė (nuo 3-2-1 iki pergalės užrašo): Broliai 30 s, Laiptai 40 s, Pamoka ≤ 40 s (tada atvirukas nuskrenda mokytojai pats), Autobusas ≤ 40 s (+ durų laikytojų sekundės), Podiumas ~15-30 s (jei Adriana stovi, po 20 s eina pati), Koncertas ~30 s, Kinų kalba ~33 s (3 žodžiai), Tenisas ≤ 40 s, Robotas ≤ 45 s, Finalas ≤ 36 s iki įžiebimo. Laikrodžiai skaičiuoja tikrą laiką ir lėtame kompiuteryje.
 - Telefonai žemėlapio metu: kortelė „KITA MISIJA · 5 IŠ 10“ (pavadinimas, misija, 10 taškelių - kiek etapų įvykdyta), „Adriana keliauja - žiūrėk į ekraną!“ ir maži mygtukai „Labas!“ / „Pašokti“ (avataras žemėlapio apačioje pašoka). Mokytoja iš anksto mato savo kito etapo rolę. Po paskutinio etapo - „Visos misijos įvykdytos! Ačiū, kad žaidei!“.
 - Telefonai po misijos: kiekvienas mato savo rezultatą - antraštė kaip ekrane, 🏆 apdovanojimai (tie patys, kas ekrane; su konfeti ir vibracija) ir „Tavo misija“ - 2-3 jo skaičiai (pvz. gniūžtės ir pataikymai, greičiausias perdavimas, per kiek sekundžių išvalė pusnį). Be apdovanojimo - „Ačiū, kad žaidei! 💪“, nieko nespaudęs - švelnus „mygtukai pailsėjo“. Tekstai - `js/screen/results.js` ir kiekvieno etapo `showResult()`.
-- Vedėjo pultas (klavišas H), replikų biblioteka, garso efektai, vietinis testavimo režimas.
+- Pauzė (P arba pulte „⏸ Pauzė“): bet kuriuo metu sustabdo viską - judėjimą, laikrodžius, garsą ir automatiką; ekrane ir telefonuose rodoma „⏸ PAUZĖ“, mygtukai neveikia. Tęsiant laikrodžiai pauzės laiko neįskaičiuoja.
+- Vedėjo pultas (klavišas H), sudėliotas pagal naudojimą: viršuje - vakarėliui (ryšys ir telefono nuoroda, „📋 Įkelti klasės sąrašą“, „▶ Pradėti žaidimą su klase“, pauzė, visa klasė - kas jau prisijungė ✓, kas dar ne); žemiau - testui ir žaidimui namie („👀 Žaisti su virtualia klase“, demo klasė) ir atskiram etapui („🤖 virtualūs vaikai“ įjungti / išjungti, etapų mygtukai); apačioje - klavišai, naujas kambario kodas, duomenų ištrynimas.
+- Replikų biblioteka, garso efektai, vietinis testavimo režimas.
 
 ## Darbas su VS Code
 
@@ -34,7 +36,7 @@ Testams: terminale `npm install` ir `npx playwright install chromium`, tada **Ru
 
 1. Terminale, projekto aplanke: `python3 -m http.server 8765`
 2. Naršyklėje atidaryk: <http://localhost:8765/screen.html?net=local>
-3. Pulte (H) spausk **Demo klasė**.
+3. Pulte (H) spausk **Įkelti demo klasę**.
 4. Pulte spausk telefono nuorodą - atsidarys naujas skirtukas, tai bus "telefonas". Pasirink pvz. **Agnė**, data **sausio 15** (visos demo datos yra `demo/klase-demo.json`). Gali atidaryti kelis tokius skirtukus.
 5. Grįžk į ekrano skirtuką ir spausk **ENTER** - prasidės autobuso etapas.
 
@@ -78,7 +80,7 @@ Aplanke turi būti `klase.json` ir avatarų paveikslėliai:
 - Avataras - kvadratinis PNG ar JPG, bus apkarpytas į apskritimą. Jei avataro nėra, rodomos vardo raidės.
 - `adriana.png` - Adrianos galva, dedama ant bėgančio kūno.
 - Mokytojai pridėk `"mokytoja": true` - ji neužims vaikų vietų, o kiekviename etape gaus savo rolę (namuose - stebukladarė, laiptuose - budėtoja, klasėje - prie lentos, autobuse - vairuotoja).
-- Pulte spausk **Įkelti klasės aplanką**. Sąrašas išsaugomas tik šios naršyklės atmintyje. Po vakarėlio spausk **Ištrinti visus duomenis**.
+- Pulte spausk **📋 Įkelti klasės sąrašą** ir pasirink šį aplanką. Sąrašas išsaugomas tik šios naršyklės atmintyje. Po vakarėlio spausk **Ištrinti visus duomenis**.
 
 ## Vakarėlio metu
 
@@ -95,7 +97,8 @@ Aplanke turi būti `klase.json` ir avatarų paveikslėliai:
 | ← → (A D) | kinų kalba: viktorinos metu - Adrianos spėjimas, paskui - bėgioti su dubeniu (7 etapas) |
 | ← → (A D), TARPAS | tenisas: bėgti palei galinę liniją, TARPAS - smūgis, kai kamuoliukas pasiekia aukso ratą (8 etapas) |
 | ↑ ↓ ← →, BACKSPACE, TARPAS | robotas: rodyklės prideda komandas (vienodos susijungia ➡×4), BACKSPACE ištrina paskutinę, TARPAS (ar ENTER) - paleisti (9 etapas) |
-| P | robotas: „Padėti 🧹“ iš klaviatūros (jei mokytojos telefonas neprisijungęs) (9 etapas) |
+| M | robotas: „Padėti 🧹“ iš klaviatūros (jei mokytojos telefonas neprisijungęs) (9 etapas) |
+| P | pauzė / tęsti (bet kuriame etape) |
 | TARPAS | finalas: paleisti žvaigždę nuo drono ant eglės viršūnės, o per „DABAR!“ - įžiebti kartu su klase (10 etapas) |
 | R | kartoti etapą |
 | ESC | į laukiamąjį |

@@ -54,8 +54,10 @@ const game = new Phaser.Game({
 });
 
 function go(key) {
-  for (const s of game.scene.getScenes(true)) {
-    if (s.scene.key !== key && s.scene.key !== 'Boot') s.scene.stop();
+  clearPause();
+  for (const s of game.scene.scenes) {
+    if (s.scene.key === key || s.scene.key === 'Boot') continue;
+    if (s.sys.isActive() || s.sys.isPaused()) s.scene.stop();
   }
   game.scene.start(key);
 }
@@ -78,7 +80,57 @@ window.addEventListener('keydown', (e) => {
   // F - visas ekranas, bet ne koncerte: ten F yra rojalio klavišas (Fa)
   if ((e.key === 'f' || e.key === 'F') && !game.scene.isActive('Koncertas')) game.scale.toggleFullscreen();
   if (e.key === 'Escape') { auto.stop(); go('Lobby'); }
+  if (e.key === 'p' || e.key === 'P') setPause(!pause.on);
 });
+
+// ---------------- pauzė (P) ----------------
+// Sustabdo viską: etapo sceną (judėjimą, laikrodžius, laikmačius), garsą, kinų balsą,
+// automatiką; telefonuose - „Pauzė“, mygtukai neveikia. Tęsiant laikrodžiai nepraleidžia pauzės laiko.
+const pause = { on: false, at: 0, key: null };
+function setPause(on) {
+  if (on === pause.on) return;
+  if (on) {
+    const sc = activeScene();
+    if (!sc) return;
+    pause.on = true;
+    pause.at = performance.now();
+    pause.key = sc.scene.key;
+    game.scene.pause(sc.scene.key);
+    sfx.hold(true);
+    try { window.speechSynthesis?.pause(); } catch { /* nieko */ }
+    host.setPaused(true);
+  } else {
+    const ms = performance.now() - pause.at;
+    pause.on = false;
+    host.setPaused(false);
+    try { window.speechSynthesis?.resume(); } catch { /* nieko */ }
+    if (auto.on) auto.since += ms;
+    const sc = game.scene.getScene(pause.key);
+    if (sc && sc.sys.isPaused()) {
+      // etapų laikrodžiai, skaičiuojami tikru laiku, nepraleidžia pauzės
+      if (sc.stageStart != null) sc.stageStart += ms;
+      if (sc.onPauseShift) sc.onPauseShift(ms / 1000);
+      // pirma įjungiam garsą (muzikos taktai skaičiuojami garso laikrodžiu), tada sceną
+      sfx.hold(false).finally(() => { if (!pause.on && sc.sys.isPaused()) game.scene.resume(pause.key); });
+    } else sfx.hold(false);
+  }
+  renderPause();
+}
+// Perjungiant etapą pauzės metu - pauzė tiesiog nuimama (sena scena stabdoma).
+function clearPause() {
+  if (!pause.on) return;
+  pause.on = false;
+  host.setPaused(false);
+  try { window.speechSynthesis?.cancel(); } catch { /* nieko */ }
+  sfx.hold(false);
+  renderPause();
+}
+function renderPause() {
+  $('pause-overlay').hidden = !pause.on;
+  $('p-pause').textContent = pause.on ? '▶ Tęsti (P)' : '⏸ Pauzė (P)';
+  $('p-pause').classList.toggle('ghost', !pause.on);
+  renderAuto();
+}
 
 // ---------------- vedėjo pultas ----------------
 function togglePult(force) {
@@ -107,20 +159,26 @@ function renderClass() {
   $('p-problems').innerHTML = (r.problems || []).map((x) => `<div>⚠ ${x}</div>`).join('');
 }
 
+// Visa klasė iš sąrašo: prisijungę - ryškiai, dar neprisijungę - pilkai (matosi, ko laukiam).
 function renderPlayers() {
-  const list = host.list();
   const c = host.counts();
   $('p-count').textContent = `${c.kidsIn} / ${c.kidsTotal}${c.teacherIn ? ' + mokytoja' : ''}`;
   $('p-players').innerHTML = '';
-  for (const p of list) {
+  for (const kid of host.roster.kids) {
+    const p = host.playerByName(kid.name);
     const li = document.createElement('li');
-    const kid = host.kid(p.name);
-    li.innerHTML = `<img alt=""><span></span><button title="Atjungti">✕</button>`;
-    li.querySelector('img').src = kid?.avatar || '';
-    li.querySelector('span').textContent = `${p.name}${host.isTeacher(p.name) ? ' (mokytoja)' : ''}${p.bot ? ' 🤖' : ''}${host.isOnline(p) ? '' : ' (neaktyvus)'}`;
-    li.querySelector('button').onclick = () => {
-      if (confirm(`Atjungti ${p.name}?`)) host.kick(p.pid);
-    };
+    if (!p) li.className = 'out';
+    li.innerHTML = '<img alt=""><span></span><span class="st"></span>';
+    li.querySelector('img').src = kid.avatar || '';
+    li.querySelector('span').textContent = `${kid.name}${kid.teacher ? ' (mokytoja)' : ''}${p?.bot ? ' 🤖' : ''}`;
+    li.querySelector('.st').textContent = !p ? 'dar neprisijungė' : host.isOnline(p) ? '✓' : 'neaktyvus';
+    if (p) {
+      const x = document.createElement('button');
+      x.title = 'Atjungti';
+      x.textContent = '✕';
+      x.onclick = () => { if (confirm(`Atjungti ${p.name}?`)) host.kick(p.pid); };
+      li.appendChild(x);
+    }
     $('p-players').appendChild(li);
   }
 }
@@ -154,9 +212,9 @@ function renderStages() {
 // (po kelių s) žemėlapis ... iki finalo nuotraukos. ENTER - nelaukti. Adrianą visada valdo žmogus.
 const AUTO_MS = { map: 4000, intro: 5000, result: 6000, photoDone: 10000 };
 const auto = {
-  on: false, paused: false, demo: false, key: '', mode: '', since: 0,
+  on: false, demo: false, key: '', mode: '', since: 0,
   start(demo) {
-    this.on = true; this.paused = false; this.demo = demo; this.key = ''; this.since = Date.now();
+    this.on = true; this.demo = demo; this.key = ''; this.since = Date.now();
     host.resetProgress();
     togglePult(false);
     go('Map');
@@ -164,14 +222,8 @@ const auto = {
   },
   stop() {
     if (!this.on) return;
-    this.on = false; this.paused = false;
+    this.on = false;
     restoreEnterTexts();
-    renderAuto();
-  },
-  pause(p) {
-    this.paused = p;
-    this.since = Date.now();
-    if (p) restoreEnterTexts();
     renderAuto();
   },
 };
@@ -216,25 +268,23 @@ function restoreEnterTexts() {
 
 function renderAuto() {
   const badge = $('auto-badge');
-  const pauseBtn = $('p-auto-pause');
+  // būsenos eilutė rodoma tik kai žaidimas vyksta arba sustabdytas
+  $('p-auto').hidden = !auto.on && !pause.on;
   if (!auto.on) {
-    $('p-auto').textContent = 'Automatika išjungta';
+    $('p-auto').textContent = pause.on ? 'Pauzė' : '';
     badge.hidden = true;
-    pauseBtn.hidden = true;
     return;
   }
-  const sc = activeScene();
+  const sc = pause.on ? game.scene.getScene(pause.key) : activeScene();
   const where = sc ? (STAGES[ROUTE.find((r) => r.scene === sc.scene.key)?.id]?.title || (sc.scene.key === 'Map' ? 'Žemėlapis' : sc.scene.key)) : '';
-  $('p-auto').textContent = `${auto.demo ? 'Demo' : 'Žaidimas'}: ${auto.paused ? 'sustabdyta' : 'vyksta'} · ${where}`;
+  $('p-auto').textContent = `${auto.demo ? 'Su virtualia klase' : 'Žaidimas'}: ${pause.on ? 'pauzė' : 'vyksta'} · ${where}`;
   badge.hidden = false;
-  badge.classList.toggle('paused', auto.paused);
-  badge.textContent = auto.paused ? '⏸ AUTO' : '▶ AUTO';
-  pauseBtn.hidden = false;
-  pauseBtn.textContent = auto.paused ? '▶ Tęsti automatiką' : '⏸ Sustabdyti automatiką';
+  badge.classList.toggle('paused', pause.on);
+  badge.textContent = pause.on ? '⏸ AUTO' : '▶ AUTO';
 }
 
 setInterval(() => {
-  if (!auto.on) return;
+  if (!auto.on || pause.on) return;
   const sc = activeScene();
   if (!sc) return;
   const key = sc.scene.key;
@@ -244,8 +294,7 @@ setInterval(() => {
     enterTexts.clear();
     renderAuto();
   }
-  if (auto.paused) return;
-  if (key === 'Map' && st === 'done') { auto.stop(); $('p-auto').textContent = 'Žaidimas baigtas! 🎄'; return; }
+  if (key === 'Map' && st === 'done') { auto.stop(); $('p-auto').hidden = false; $('p-auto').textContent = 'Žaidimas baigtas! 🎄'; return; }
   const wait = key === 'Map' ? (st === 'map' ? AUTO_MS.map : 0) : (AUTO_MS[st] || 0);
   if (!wait) return;
   const left = wait - (Date.now() - auto.since);
@@ -266,6 +315,7 @@ $('p-auto-demo').onclick = async () => {
   if (!host.roster.kids.length) await applyRoster(loadDemoRoster());
   if (!host.roster.kids.length) return;
   bots.fill();
+  $('p-auto').hidden = false;
   $('p-auto').textContent = 'Jungiami virtualūs vaikai...';
   const t0 = Date.now();
   while (Date.now() - t0 < 8000) {
@@ -275,8 +325,9 @@ $('p-auto-demo').onclick = async () => {
   }
   auto.start(true);
 };
-$('p-auto-pause').onclick = () => auto.pause(!auto.paused);
+$('p-pause').onclick = () => setPause(!pause.on);
 window.AGTA.auto = auto;
+window.AGTA.pause = { set: (on) => setPause(on), get on() { return pause.on; } };
 
 async function applyRoster(promise) {
   try {
@@ -289,7 +340,6 @@ async function applyRoster(promise) {
 }
 
 $('p-folder').onchange = (e) => applyRoster(loadRosterFromFiles(e.target.files));
-$('p-files').onchange = (e) => applyRoster(loadRosterFromFiles(e.target.files));
 $('p-demo').onclick = () => applyRoster(loadDemoRoster());
 // Demo klasė naršyklėje galėjo likti sena (pvz. 26 vaikai) - visada įkeliam naujausią.
 if (host.roster.demo || host.roster.className === 'Demo') {
@@ -312,15 +362,17 @@ function renderBots() {
   const t = list.filter((p) => host.isTeacher(p.name)).length;
   const k = list.length - t;
   $('p-bots').textContent = list.length
-    ? `Virtualių: ${k} vaikų${t ? ' + mokytoja' : ''} (spaudo mygtukus patys)`
-    : 'Virtualių vaikų nėra';
+    ? `Įjungta virtualių vaikų: ${k}${t ? ' + mokytoja' : ''}. Jie spaudo mygtukus patys.`
+    : 'Kad testuojant vieną etapą be telefonų mygtukus spaudytų kompiuteris.';
+  $('p-bots-toggle').textContent = list.length ? '🤖 Išjungti virtualius vaikus' : '🤖 Įjungti virtualius vaikus';
 }
-$('p-bots-add').onclick = () => {
+$('p-bots-toggle').onclick = () => {
+  if (host.list().some((p) => p.bot)) { bots.clear(); return; }
   if (!host.roster.kids.length) { alert('Pirma įkelk klasę (arba demo klasę).'); return; }
   bots.fill();
 };
-$('p-bots-del').onclick = () => bots.clear();
 host.on('players', renderBots);
+renderBots();
 
 host.on('players', renderPlayers);
 host.on('roster', renderClass);
