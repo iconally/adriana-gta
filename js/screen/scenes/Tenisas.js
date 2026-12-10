@@ -10,7 +10,7 @@
 // Visas etapas nuo „3-2-1“ iki rezultatų - ne ilgiau 40 s. Kai laiko lieka tik vienam taškui,
 // skelbiamas „Paskutinis taškas!“; po jo laimi pirmaujantis, o esant lygiam - paskutinio taško laimėtojas.
 // Mokytoja - teisėja ant bokštelio: „Aut! 🚩“ (kartą panaikina klasės tašką) ir
-// „Tyla! 🤫“ (šio taško balsai slapti - Adriana nemato, kur krypsta dauguma).
+// „Slaptas balsavimas 🤫“ (šio taško balsai slapti - Adriana nemato, kur krypsta dauguma).
 
 import { headText, bodyText, banner, subtitle, missionCard, snow, C } from '../fx.js';
 import { Tribune, avatarKey } from '../tribune.js';

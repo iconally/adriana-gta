@@ -56,7 +56,7 @@ const DID = {
   'dirigente:tyliai': '🤫 „Ššš!“',
   'laoshi:leciau': '🐢 „Lėčiau!“',
   'laoshi:hongbao': '🧧 Hongbao',
-  'teiseja:tyla': '🤫 „Tyla!“',
+  'teiseja:tyla': '🤫 Slaptas balsavimas',
   'vadove:padeti': '🧹 „Padėti“',
   'vadove:greiciau': '⏩ „Greičiau“',
   'vedeja:skaiciuoti': '🎄 Skaičiavote „3-2-1“',

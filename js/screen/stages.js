@@ -393,7 +393,7 @@ export const STAGES = {
     teacherRole: 'teiseja',
     roles: {
       senio: {
-        name: 'Senio komanda', emoji: '⛄', desc: 'Jūs - Sniego senio komanda prieš Adrianą! Kai telefone užsidegs „Balsuok!“ - rinkis, kur senis muš kamuoliuką. Kur balsuos dauguma, ten jis ir skris. Galima persigalvoti iki paskutinės sekundės!',
+        name: 'Senio komanda', emoji: '⛄', desc: 'Jūs - Sniego senio komanda! Kai užsidegs „Balsuok!“ - rinkis, kur senis muš kamuoliuką. Kur balsuos dauguma, ten jis ir taikysis!',
         buttons: [
           { id: 'kaire', label: 'Kairė', emoji: '⬅️', cd: 300, ok: 'Balsas: kairė!' },
           { id: 'centras', label: 'Centras', emoji: '⬆️', cd: 300, ok: 'Balsas: centras!' },
@@ -401,10 +401,10 @@ export const STAGES = {
         ],
       },
       teiseja: {
-        name: 'Teisėja', emoji: '🧑‍⚖️', desc: 'Jūs - teisėja ant bokštelio! „Aut!“ - kartą per žaidimą panaikinate klasės tašką (padeda Adrianai). „Tyla!“ - šio taško balsai slapti, Adriana nemato, kur krypsta dauguma (padeda klasei).',
+        name: 'Teisėja', emoji: '🧑‍⚖️', desc: 'Jūs - teisėja! „Aut!“ - kartą panaikinate klasės tašką (padeda Adrianai). „Slaptas balsavimas“ - Adriana nemato, kur balsuoja klasė (padeda klasei).',
         buttons: [
           { id: 'aut', label: 'Aut!', emoji: '🚩', cd: 3000, ok: 'Aut!' },
-          { id: 'tyla', label: 'Tyla!', emoji: '🤫', cd: 15000, ok: 'Ššš...' },
+          { id: 'tyla', label: 'Slaptas balsavimas', emoji: '🤫', cd: 15000, ok: 'Slapta!' },
         ],
       },
     },
