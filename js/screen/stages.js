@@ -104,7 +104,7 @@ export const STAGES = {
     nr: 3,
     title: 'Kai mokytoja nusisuka',
     mission: 'PERDUOK ATVIRUKĄ',
-    teaser: 'Kol mokytoja rašo lentoje, perduokite atviruką iš rankų į rankas. Tik kad nepagautų!', // telefone žemėlapio metu - apie ką misija
+    teaser: 'Kol mokytoja rašo lentoje, perduokite atviruką iš rankų į rankas. Tik kad neprigautų!', // telefone žemėlapio metu - apie ką misija
     // Visi vaikai turi mygtuką „Perduoti“, skiriasi tik antrasis.
     // Atvirukas keliauja atsitiktine tvarka (be pasikartojimų), paskutinė gauna mokytoja.
     slots: [
@@ -172,10 +172,10 @@ export const STAGES = {
         ],
       },
       lenta: {
-        name: 'Mokytoja prie lentos', emoji: '👀', desc: 'Jūs rašote lentoje. Atsisukite ir pagaukite, kas perdavinėja atviruką! Arba rašykite toliau. Atvirukas galiausiai atkeliaus pas jus.',
+        name: 'Mokytoja prie lentos', emoji: '👀', desc: 'Atsisukite ir prigaukite, pas ką atvirukas! Arba tęskite pamoką.',
         buttons: [
           { id: 'atsisukti', label: 'Atsisukti!', emoji: '👀', cd: 5000, ok: 'Kas čia vyksta?' },
-          { id: 'rasyti', label: 'Rašyti toliau', emoji: '✏️', cd: 3000, ok: 'Rašau...' },
+          { id: 'rasyti', label: 'Tęsti pamoką', emoji: '✏️', cd: 3000, ok: 'Tęsiam!' },
         ],
       },
     },
@@ -238,7 +238,7 @@ export const STAGES = {
         ],
       },
       vairuotoja: {
-        name: 'Autobuso vairuotoja', emoji: '🚍', desc: 'Jūs vairuojate Adrianos autobusą! Pypsėkit ir palaikykit duris.',
+        name: 'Autobuso vairuotoja', emoji: '🚍', desc: 'Pypsėkite ir laikykite duris, kad Adriana spėtų!',
         buttons: [
           { id: 'pypseti', label: 'Pypsėti', emoji: '📯', cd: 1500, ok: 'PYP PYP!' },
           { id: 'duris', label: 'Laikyti duris', emoji: '🚪', cd: 1200, ok: 'Laukiam!' },
@@ -258,7 +258,7 @@ export const STAGES = {
     nr: 5,
     title: 'Mados šou Vingio estradoje',
     mission: 'NENUGRIŪK PODIUME',
-    teaser: 'Adriana eina podiumu pagal muziką. Plokite, fotografuokite - arba pūskite vėją!', // telefone žemėlapio metu - apie ką misija
+    teaser: 'Adriana eina podiumu pagal muziką. Plokite, fotografuokite - arba pūskite!', // telefone žemėlapio metu - apie ką misija
     // Visi ploja (plojimai ramina Adrianą), o antras mygtukas skiriasi:
     // fotografai (pozos metu nuotraukos skaičiuojamos), vėjas ir sniegas (trukdo).
     slots: [
@@ -270,28 +270,28 @@ export const STAGES = {
     teacherRole: 'komisija',
     roles: {
       fotografas: {
-        name: '', emoji: '📸', desc: 'Adriana eina podiumu pagal muziką. Plok - jai bus drąsiau! Kai telefone užsidegs žalia „POZA!“ - greitai fotografuok!',
+        name: '', emoji: '📸', desc: 'Plok - Adrianai bus drąsiau! Kai užsidegs žalia „POZA!“ - greitai fotografuok!',
         buttons: [
           { id: 'ploti', label: 'Ploti', emoji: '👏', cd: 700, ok: 'Bravo!' },
           { id: 'foto', label: 'Fotografuoti', emoji: '📸', cd: 900, ok: 'Klik!' },
         ],
       },
       vejas: {
-        name: '', emoji: '💨', desc: 'Adriana eina podiumu pagal muziką. Plok - jai bus drąsiau! Arba pūsk vėją ir pažiūrėk, ar ji išsilaikys.',
+        name: '', emoji: '💨', desc: 'Plok - Adrianai bus drąsiau! Arba pūsk - ar ji išsilaikys?',
         buttons: [
           { id: 'ploti', label: 'Ploti', emoji: '👏', cd: 700, ok: 'Bravo!' },
-          { id: 'vejas', label: 'Pūsti vėją', emoji: '💨', cd: 2500, ok: 'Fiuuu!' },
+          { id: 'vejas', label: 'Pūsti', emoji: '💨', cd: 2500, ok: 'Fiuuu!' },
         ],
       },
       sniegas: {
-        name: '', emoji: '❄️', desc: 'Adriana eina podiumu pagal muziką. Plok - jai bus drąsiau! Arba paleisk sniegą ant podiumo - bus slidu.',
+        name: '', emoji: '❄️', desc: 'Plok - Adrianai bus drąsiau! Arba paleisk sniegą - podiumas taps slidus.',
         buttons: [
           { id: 'ploti', label: 'Ploti', emoji: '👏', cd: 700, ok: 'Bravo!' },
           { id: 'sniegas', label: 'Sniego patranka', emoji: '❄️', cd: 3000, ok: 'Slidu!' },
         ],
       },
       komisija: {
-        name: 'Komisijos pirmininkė', emoji: '⭐', desc: 'Jūs - mados šou komisija! „Bravo!“ padrąsina Adrianą, o griežtas žvilgsnis ją sujaudina. Pabaigoje parodysite balą.',
+        name: 'Komisijos pirmininkė', emoji: '⭐', desc: '„Bravo!“ padrąsina Adrianą, o griežtas žvilgsnis ją sutrikdo. Pabaigoje parodysite balą.',
         buttons: [
           { id: 'bravo', label: 'Bravo!', emoji: '🌟', cd: 5000, ok: 'Bravo!' },
           { id: 'zvilgsnis', label: 'Griežtas žvilgsnis', emoji: '🧐', cd: 6000, ok: 'Hmm...' },

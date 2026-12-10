@@ -26,7 +26,7 @@ const DID = {
   'mieguistas:ziovauti': '🥱 Žiovavai',
   'ranka:ranka': '✋ Kėlei ranką',
   'lenta:atsisukti': '👀 Atsisukote',
-  'lenta:rasyti': '✏️ Rašėte lentoje',
+  'lenta:rasyti': '✏️ Tęsėte pamoką',
   'kelyje:tupti': '🙇 Pritūpei',
   'lipdytojas:lipdyti': '⛄ Lipdei senį',
   'lipdytojas:mojuoti': '👋 Mojavai',
@@ -43,7 +43,7 @@ const DID = {
   'fotografas:ploti': '👏 Plojai',
   'fotografas:foto': '📸 Fotografavai',
   'vejas:ploti': '👏 Plojai',
-  'vejas:vejas': '💨 Pūtei vėją',
+  'vejas:vejas': '💨 Pūtei',
   'sniegas:ploti': '👏 Plojai',
   'sniegas:sniegas': '❄️ Paleidai sniegą',
   'komisija:bravo': '🌟 „Bravo!“',
@@ -66,6 +66,9 @@ const DID = {
 // Šių mygtukų paspaudimų neskaičiuojam - jų rezultatą etapas parodo tiksliau
 // (pvz. ne kiek spaudei „Perduoti“, o kiek kartų tikrai perdavei atviruką).
 const SKIP = new Set(['perduoti', 'mesti', 'groti', 'a', 'b', 'kaire', 'centras', 'desine', 'kasti', 'zaisliukas', 'izziebk', 'stebuklas', 'aut', 'fejerverkas']);
+
+// Mygtuko paspaudimo tekstas „Tavo misija“ kortelei (pvz. „🤧 Čiaudėjai“).
+export const did = (role, btn) => DID[`${role}:${btn.id}`] || `${btn.emoji} ${btn.label}`;
 
 export const sec = (ms, d = 1) => `${(ms / 1000).toFixed(d).replace('.', ',')} s`;
 

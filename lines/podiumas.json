@@ -27,7 +27,7 @@
     "Net žvaigždės kartais suklumpa!"
   ],
   "wind": [
-    "{vardas} pučia vėją!",
+    "{vardas} pučia!",
     "Fiuuu! {vardas} sukėlė vėją!",
     "Vėjas podiume! Laikykis, Adriana!"
   ],
@@ -66,7 +66,7 @@
     "Komisija ploja!"
   ],
   "look": [
-    "{mokytoja} žiūri griežtai... Adriana susijaudino!",
+    "{mokytoja} žiūri griežtai... Adriana sutriko!",
     "Komisija kelia antakį..."
   ],
   "success": [

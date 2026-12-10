@@ -8,7 +8,7 @@
 // Klasiokai stovi abipus podiumo. Visi turi „Ploti“ (plojimai ramina Adrianą) ir vieną savo mygtuką:
 //  - fotografai: blykstė; per pozą nuotraukos skaičiuojamos (telefonuose - žalia „POZA!“);
 //  - vėjas: gūsis stumia Adrianą į šoną;  - sniegas: trumpam slidu.
-// Mokytoja - komisija: „Bravo!“ (stipriai ramina) ir griežtas žvilgsnis (sujaudina).
+// Mokytoja - komisija: „Bravo!“ (stipriai ramina) ir griežtas žvilgsnis (sutrikdo).
 // Pabaigoje komisija parodo balą.
 
 import { headText, bodyText, banner, subtitle, missionCard, snow, C } from '../fx.js';
@@ -16,7 +16,7 @@ import { Tribune, avatarKey } from '../tribune.js';
 import { STAGES } from '../stages.js';
 import { runwayY, runwayHW } from '../art-show.js';
 import { isBoy, GIRL_COLORS, BOY_COLORS, teacherLabel } from '../../common.js';
-import { phoneResult } from '../results.js';
+import { phoneResult, did } from '../results.js';
 
 const STAGE = STAGES.podiumas;
 const BPM = 100;
@@ -463,20 +463,21 @@ export class PodiumasScene extends Phaser.Scene {
     const all = [...this.stats.values()];
     const poseTxt = { perfect: 'tobula', good: 'graži', late: 'pavėluota' }[this.poseQ] || '-';
     const rows = [
-      [`Žingsniai į taktą: ${this.goodSteps}/${this.steps}   ·   Suklupo: ${this.stumbles} k.   ·   Laikas: ${this.elapsed.toFixed(1).replace('.', ',')} s`, C.white],
-      [`Poza: ${poseTxt}   ·   Nuotraukų per pozą: ${this.posePhotos}`, C.white],
+      [`Žingsniai į taktą: ${this.goodSteps}/${this.steps}   ·   Suklupo: ${this.stumbles} k.   ·   Poza: ${poseTxt}`, C.white],
     ];
     const best = (k) => all.map((x) => [x, x.counts[k] || 0]).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1])[0];
     const foto = best('foto');
     if (foto) rows.push([`Daugiausiai nuotraukų: ${foto[0].name} (${foto[1]})`, C.green]);
     const clap = best('ploti');
-    if (clap) rows.push([`Garsiausiai plojo: ${clap[0].name}`, C.yellow]);
+    if (clap) rows.push([`Garsiausiai plojo: ${clap[0].name} (${clap[1]})`, C.yellow]);
     const wind = best('vejas');
-    if (wind) rows.push([`Stipriausias vėjas: ${wind[0].name}`, C.teal]);
+    if (wind) rows.push([`Stipriausias vėjas: ${wind[0].name} (${wind[1]})`, C.teal]);
     const sn = best('sniegas');
-    if (sn) rows.push([`Daugiausiai sniego: ${sn[0].name}`, '#f1e6ff']);
+    if (sn) rows.push([`Daugiausiai sniego: ${sn[0].name} (${sn[1]})`, '#f1e6ff']);
     phoneResult(this, {
       head: `BALAS: ${this.fmtScore(this.scoreVal)} / 10`,
+      presses: false, // skaičiai - tie patys, kaip ekrane
+      rows: (p, st, role) => (STAGE.roles[role]?.buttons || []).map((b) => st?.counts[b.id] && [did(role, b), st.counts[b.id]]),
       awards: [
         foto && [foto[0].pid, '📸', 'Daugiausiai nuotraukų!'],
         clap && [clap[0].pid, '👏', 'Garsiausiai plojai!'],

@@ -13,7 +13,7 @@ import { Tribune, avatarKey } from '../tribune.js';
 import { STAGES } from '../stages.js';
 import { BUS_WINDOWS, BUS_DOOR, BUS_H } from '../art.js';
 import { shuffle, isBoy, GIRL_COLORS, BOY_COLORS } from '../../common.js';
-import { phoneResult } from '../results.js';
+import { phoneResult, did } from '../results.js';
 
 const STAGE = STAGES.autobusas;
 const GROUND = 862; // Adrianos pėdų linija
@@ -379,10 +379,10 @@ export class BusScene extends Phaser.Scene {
   }
 
   onPress({ player, action, role }) {
-    this.stat(player, action);
     this.tribune.bounce(player.pid);
     const live = this.mode === 'play' || this.mode === 'arrive' || this.mode === 'count' || this.mode === 'intro';
     if (!live) return;
+    this.stat(player, action);
     const v = this.kids.get(player.pid);
     const L = this.A.lines;
     switch (role) {
@@ -785,25 +785,28 @@ export class BusScene extends Phaser.Scene {
     box.add(headText(this, 0, -235, ok ? 'SPĖJO!' : 'BEVEIK SPĖJO!', 80, ok ? C.yellow : C.orange));
 
     const all = [...this.stats.values()];
-    const sum = (k) => all.reduce((s, x) => s + (x.counts[k] || 0), 0);
-    const hits = all.reduce((s, x) => s + x.hits, 0);
     const best = (fn) => all.map((x) => [x, fn(x)]).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1])[0];
     const rows = [
-      [`Laikas: ${this.elapsed.toFixed(1).replace('.', ',')} s   ·   Kliūtys: ${this.trips}   ·   Gniūžtės į Adrianą: ${sum('iAdriana')} (pataikė ${hits})`, C.white],
-      [`Sniego seniai: pastatyta ${this.build.done}   ·   sugriauta ${this.wreck.done}   ·   Durų laikytojai: +${this.bonus} s`, C.white],
+      [`Laikas: ${this.elapsed.toFixed(1).replace('.', ',')} s   ·   Kliūtys: ${this.trips}   ·   Durų laikytojai: +${this.bonus} s`, C.white],
     ];
     const sniper = best((x) => x.hits);
     if (sniper) rows.push([`Taikliausias metikas: ${sniper[0].name} (${sniper[1]})`, C.teal]);
     const skater = best((x) => (x.counts.ciuozti || 0) + (x.counts.griuti || 0));
-    if (skater) rows.push([`Ledo žvaigždė: ${skater[0].name}`, C.teal]);
+    if (skater) rows.push([`Ledo žvaigždė: ${skater[0].name} (${skater[1]})`, C.teal]);
     const loud = best((x) => x.counts.skubek || 0);
-    if (loud) rows.push([`Garsiausiai šaukė: ${loud[0].name}`, C.teal]);
+    if (loud) rows.push([`Garsiausiai šaukė: ${loud[0].name} (${loud[1]})`, C.teal]);
     phoneResult(this, {
       head: ok ? 'SPĖJO!' : 'BEVEIK SPĖJO!', ok,
-      rows: (p, st) => [
-        st?.counts.iAdriana && ['❄️ Gniūžtės į Adrianą', st.counts.iAdriana],
-        st?.counts.iAdriana && ['🎯 Pataikei', st.hits],
-      ],
+      presses: false, // skaičiai - tie patys, kaip ekrane
+      rows: (p, st, role) => {
+        const c = st?.counts || {};
+        const out = [
+          c.iAdriana && ['❄️ Gniūžtės į Adrianą', c.iAdriana],
+          c.iAdriana && ['🎯 Pataikei', st.hits],
+        ];
+        for (const b of STAGE.roles[role]?.buttons || []) if (b.id !== 'mesti' && c[b.id]) out.push([did(role, b), c[b.id]]);
+        return out;
+      },
       awards: [
         sniper && [sniper[0].pid, '🎯', 'Taikliausias metikas!'],
         skater && [skater[0].pid, '⛸️', 'Ledo žvaigždė!'],

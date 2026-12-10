@@ -5,19 +5,19 @@
 // Pas ką atvirukas - tas vaikas paryškintas ekrane ir gauna žinutę telefone; jis spaudžia
 // „Perduoti“. Adriana pradeda (→ arba TARPAS) ir gali padėti, jei kas užsižiopsojo.
 // Mokytoja rašo lentoje, kartais sustoja („Hmm?“) ir atsisuka. Jei tada atvirukas
-// skrenda - PAGAVO, atvirukas grįžta vienu vaiku atgal. Misija baigiasi, kai atvirukas pasiekia
+// skrenda - PRIGAVO, atvirukas grįžta vienu vaiku atgal. Misija baigiasi, kai atvirukas pasiekia
 // mokytoją; po 40 s (laikrodis skaičiuoja atgal) atvirukas nuskrenda mokytojai pats.
 // Kiekvienas vaikas turi „Perduoti“ ir vieną savo mygtuką:
 //  - paklausti mokytojos (ji iškart atsisuka!), valgyti mandariną, dainuoti, šnabždėti,
 //    čiaudėti, numesti penalą, žiovauti, kelti ranką (fonas);
-//  - mokytoja: atsisukti (bando pagauti), rašyti toliau.
+//  - mokytoja: atsisukti (bando prigauti), tęsti pamoką (vėl rašo lentoje).
 
 import { headText, bodyText, banner, subtitle, missionCard, C } from '../fx.js';
 import { Tribune, avatarKey } from '../tribune.js';
 import { STAGES } from '../stages.js';
 import { BOARD } from '../art-class.js';
 import { isBoy, GIRL_COLORS, BOY_COLORS, shuffle, teacherLabel } from '../../common.js';
-import { phoneResult, sec } from '../results.js';
+import { phoneResult, sec, did } from '../results.js';
 
 const STAGE = STAGES.pamoka;
 const CAUGHT_BACK = 1;
@@ -76,6 +76,7 @@ export class PamokaScene extends Phaser.Scene {
     this.caughtWho = new Map();
     this.questions = 0;
     this.helps = 0;
+    this.rushIdx = null; // kiek perduota iki laiko pabaigos
     this.lastQuestion = -99999;
     this.elapsed = 0;
     this.rushed = false;
@@ -415,7 +416,7 @@ export class PamokaScene extends Phaser.Scene {
     this.helpTag.setVisible(false);
     this.updateStatus();
     this.A.sfx.throw();
-    // perduoti, kai mokytoja jau žiūri - iškart pagauna
+    // perduoti, kai mokytoja jau žiūri - iškart prigauna
     if (this.teacher.state === 'facing') this.caughtNow();
   }
 
@@ -445,7 +446,7 @@ export class PamokaScene extends Phaser.Scene {
     const name = who ? who.name : 'Adriana';
     this.caughtWho.set(name, (this.caughtWho.get(name) || 0) + 1);
     const at = this.cardImg;
-    const t = headText(this, at.x, at.y - 70, 'PAGAVO!', 80, C.red).setDepth(1600).setScale(0.4);
+    const t = headText(this, at.x, at.y - 70, 'PRIGAVO!', 80, C.red).setDepth(1600).setScale(0.4);
     this.tweens.add({ targets: t, scale: 1, duration: 200, ease: 'Back.Out' });
     this.tweens.add({ targets: t, alpha: 0, y: t.y - 40, delay: 900, duration: 300, onComplete: () => t.destroy() });
     this.A.sfx.boo();
@@ -620,7 +621,7 @@ export class PamokaScene extends Phaser.Scene {
   makeHud() {
     const D = 1800;
     headText(this, 40, 54, STAGE.mission, 46, C.yellow).setOrigin(0, 0.5).setDepth(D);
-    this.caughtText = bodyText(this, 40, 112, 'Pagavo: 0', 26, '#f1e6ff').setOrigin(0, 0.5).setDepth(D);
+    this.caughtText = bodyText(this, 40, 112, 'Prigavo: 0', 26, '#f1e6ff').setOrigin(0, 0.5).setDepth(D);
     this.timerText = headText(this, 960, 70, `0:${TIME_LIMIT}`, 92, C.white).setDepth(D);
     const w = 560;
     this.add.rectangle(960, 140, w + 8, 22, 0x000000, 0.6).setStrokeStyle(3, 0x14081f).setDepth(D);
@@ -643,7 +644,7 @@ export class PamokaScene extends Phaser.Scene {
     this.barFill.setSize(Math.max(1, this.barW * f), 12);
     this.cardIcon.x = 960 - this.barW / 2 + this.barW * f;
     this.passText.setText(`${Math.min(this.idx, total)}/${total}`);
-    this.caughtText.setText(`Pagavo: ${this.caught}`);
+    this.caughtText.setText(`Prigavo: ${this.caught}`);
   }
 
   // Laikas baigėsi: atvirukas nuskrenda tiesiai mokytojai.
@@ -656,6 +657,7 @@ export class PamokaScene extends Phaser.Scene {
     this.stateText.setText('LAIKAS! ATVIRUKAS SKRENDA MOKYTOJAI').setColor(C.yellow);
     this.maybeSub('Laikas! Atvirukas skrenda tiesiai mokytojai!', C.yellow, 0);
     const last = this.seq.length - 1;
+    this.rushIdx = this.idx;
     const p = this.holderPos(last);
     this.A.sfx.throw();
     this.tweens.add({
@@ -707,27 +709,36 @@ export class PamokaScene extends Phaser.Scene {
     const all = [...this.stats.values()];
     const total = Math.max(1, this.seq.length - 1);
     const rows = [
-      [`Laikas: ${this.elapsed.toFixed(1).replace('.', ',')} s   ·   Perduota: ${Math.min(this.idx, total)}/${total}   ·   Pagavo: ${this.caught} k.`, C.white],
-      [`Klausimai mokytojai: ${this.questions}   ·   Adriana padėjo: ${this.helps} k.`, C.white],
+      [`Laikas: ${this.elapsed.toFixed(1).replace('.', ',')} s   ·   Perduota: ${Math.min(this.rushIdx ?? this.idx, total)}/${total}   ·   Prigavo: ${this.caught} k.`, C.white],
     ];
     const fastest = all.filter((x) => x.best != null).sort((a, b) => a.best - b.best)[0];
     if (fastest) rows.push([`Greičiausias perdavėjas: ${fastest.name} (${(fastest.best / 1000).toFixed(1).replace('.', ',')} s)`, C.green]);
     const caughtMost = [...this.caughtWho.entries()].sort((a, b) => b[1] - a[1])[0];
-    if (caughtMost) rows.push([`Mokytoja pagavo: ${caughtMost[0]}${caughtMost[1] > 1 ? ` (${caughtMost[1]} k.)` : ''}`, C.red]);
+    if (caughtMost) rows.push([`Mokytoja prigavo: ${caughtMost[0]}${caughtMost[1] > 1 ? ` (${caughtMost[1]} k.)` : ''}`, C.red]);
     const best = (k) => all.map((x) => [x, x.counts[k] || 0]).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1])[0];
     const asker = best('klausimai');
-    if (asker) rows.push([`Didžiausias smalsuolis: ${asker[0].name}`, C.orange]);
+    if (asker) rows.push([`Didžiausias smalsuolis: ${asker[0].name} (${asker[1]})`, C.orange]);
     const sneezer = best('ciaudeti');
-    if (sneezer) rows.push([`Garsiausiai čiaudėjo: ${sneezer[0].name}`, C.white]);
+    if (sneezer) rows.push([`Garsiausiai čiaudėjo: ${sneezer[0].name} (${sneezer[1]})`, C.white]);
     phoneResult(this, {
       head: ok ? 'ATVIRUKAS PAS MOKYTOJĄ!' : 'BEVEIK!', ok,
-      rows: (p, st, role) => (role === 'lenta'
-        ? [this.caught && ['🕵️ Pagavote perduodant', `${this.caught} k.`]]
-        : [
-          st?.counts.perdavimai && ['✉️ Perdavei atviruką', `${st.counts.perdavimai} k.`],
+      presses: false, // skaičiai - tik tikrai suveikę veiksmai (kaip ekrane)
+      rows: (p, st, role) => {
+        if (role === 'lenta') {
+          return [
+            this.caught && ['🕵️ Prigavote perduodant', `${this.caught} k.`],
+          ];
+        }
+        const c = st?.counts || {};
+        const second = STAGE.roles[role]?.buttons[1]; // antrasis mygtukas (čiaudėti, dainuoti...)
+        const n2 = second && (second.id === 'klausti' ? c.klausimai : c[second.id]);
+        return [
+          c.perdavimai && ['✉️ Perdavei atviruką', `${c.perdavimai} k.`],
           st?.best != null && ['⚡ Greičiausias perdavimas', sec(st.best)],
-          this.caughtWho.get(p.name) && ['👀 Mokytoja tave pagavo', `${this.caughtWho.get(p.name)} k.`],
-        ]),
+          this.caughtWho.get(p.name) && ['👀 Mokytoja tave prigavo', `${this.caughtWho.get(p.name)} k.`],
+          n2 && [did(role, second), n2],
+        ];
+      },
       awards: [
         fastest && [fastest.pid, '⚡', 'Greičiausias perdavėjas!'],
         asker && [asker[0].pid, '🙋', 'Didžiausias smalsuolis!'],
@@ -795,7 +806,7 @@ export class PamokaScene extends Phaser.Scene {
     }
 
     // jei turėtojas užsižiopsojo - Adriana gali padėti
-    // (rodoma tik kol mokytoja rašo - kitaip padėdama Adriana būtų pagauta)
+    // (rodoma tik kol mokytoja rašo - kitaip padėdama Adriana būtų prigauta)
     const h = this.seq[this.idx];
     const help = play && !this.flight && h && h.type === 'kid' && t.state === 'writing' && now - this.holderSince >= HELP_MS;
     if (help !== this.helpTag.visible) {

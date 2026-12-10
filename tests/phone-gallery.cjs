@@ -194,6 +194,8 @@ const roleLabel = (i) => `${i.emoji || ''} ${i.role || 'Vaikas'}`.trim();
     while (Date.now() - t0 < 240000) {
       const mode = await screen.evaluate((k) => window.AGTA.game.scene.getScene(k)?.mode, scene);
       if (mode === 'result') break;
+      // pamokoje Adriana pradeda perduoti ir padeda užsižiopsojusiems (→)
+      if (scene === 'Pamoka') await screen.keyboard.press('ArrowRight');
       if (scene === 'Bus' && Date.now() - t0 > 45000) await screen.evaluate(() => { const s = window.AGTA.game.scene.getScene('Bus'); if (s.mode === 'play') s.dist = 1e9; });
       const live = !['intro', 'count'].includes(mode);
       const roles = await screen.evaluate(() => ({ ...window.AGTA.host.roles }));
