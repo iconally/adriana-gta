@@ -428,7 +428,7 @@ export const STAGES = {
         ],
       },
       vadove: {
-        name: 'Būrelio vadovė', emoji: '👩‍💻', desc: 'Jūs - programavimo būrelio vadovė! „Padėti 🧹“ - pažymi artimiausią neišvalytą pusnį: jei jos vaikas per 5 s neišvalo, išvalote jūs. „Greičiau ⏩“ - robotas vykdo kodą dvigubai greičiau.',
+        name: 'Būrelio vadovė', emoji: '👩‍💻', desc: 'Jūs - būrelio vadovė! „Padėti 🧹“ - jei vaikas per 5 s neišvalo savo pusnies, išvalote jūs. „Greičiau ⏩“ - robotas važiuoja dvigubai greičiau.',
         buttons: [
           { id: 'padeti', label: 'Padėti', emoji: '🧹', cd: 2500, ok: 'Padedu!' },
           { id: 'greiciau', label: 'Greičiau', emoji: '⏩', cd: 12000, ok: 'Greičiau!' },
@@ -440,7 +440,7 @@ export const STAGES = {
     id: 'finalas',
     nr: 10,
     title: 'Finalas: eglė',
-    mission: 'UŽDEK EGLĘ',
+    mission: 'ĮŽIEBK EGLĘ',
     teaser: 'Pakabinkite savo žaisliukus ant eglės ir visi kartu ją įžiebkite!', // telefone žemėlapio metu - apie ką misija
     // Visa klasė puošia eglę savo žaisliukais, o paskui visi kartu ją įžiebia.
     slots: Array(17).fill('puosejas'),
@@ -448,7 +448,7 @@ export const STAGES = {
     teacherRole: 'vedeja',
     roles: {
       puosejas: {
-        name: 'Eglės puošėjas', emoji: '🎄', desc: 'Pakabink žaisliuką su savo veidu ir pridėk lempučių! Per DABAR! - spausk ĮŽIEBK!',
+        name: 'Eglės puošėjas', emoji: '🎄', desc: 'Pakabink savo žaisliuką ir pridėk lempučių! Kai ekrane bus DABAR! - spausk ĮŽIEBK!',
         buttons: [
           { id: 'zaisliukas', label: 'Pakabink!', emoji: '🎄', cd: 400, ok: 'Kabinu!' },
           { id: 'izziebk', label: 'ĮŽIEBK!', emoji: '💡', cd: 300, ok: 'Šviesa!' },
@@ -477,7 +477,7 @@ export const ROUTE = [
   { id: 'kinu', nr: 7, title: 'Kinų kalbos pamoka', mission: 'KINŲ KALBOS IŠŠŪKIS', place: 'Kinų kalbos pamoka', where: 'Konfucijaus institutas', icon: '🐼', pos: [1475, 692], scene: 'Kinu' },
   { id: 'tenisas', nr: 8, title: 'Tenisas', mission: 'ATMUŠK KAMUOLIUKUS', place: 'Teniso treniruotė', where: 'Sereikiškių parkas', icon: '🎾', pos: [1754, 592], scene: 'Tenisas' },
   { id: 'robotas', nr: 9, title: 'Dovanų robotas', mission: 'UŽPROGRAMUOK ROBOTĄ', place: 'Programavimo būrelis', where: 'Baltasis tiltas', icon: '🤖', pos: [1103, 387], scene: 'Robotas' },
-  { id: 'finalas', nr: 10, title: 'Finalas: eglė', mission: 'UŽDEK EGLĘ', place: 'Kalėdinis klasės vakarėlis', where: 'Katedros aikštė', icon: '🎄', pos: [1492, 575], scene: 'Finalas' },
+  { id: 'finalas', nr: 10, title: 'Finalas: eglė', mission: 'ĮŽIEBK EGLĘ', place: 'Kalėdinis klasės vakarėlis', where: 'Katedros aikštė', icon: '🎄', pos: [1492, 575], scene: 'Finalas' },
 ];
 
 export const STAGE_ORDER = ROUTE.filter((r) => r.scene).map((r) => r.id);

@@ -77,6 +77,8 @@ export class FinalasScene extends Phaser.Scene {
     this.droneT = 0;
     this.tries = 0;
     this.best = 0;
+    this.tCount = 0; // kiek kartų mokytoja paleido „3-2-1“
+    this.tMusic = 0;
     this.presses = new Map();    // pid -> ms nuo DABAR
     this.adrSync = false;
     this.dabarAt = 0;
@@ -376,7 +378,7 @@ export class FinalasScene extends Phaser.Scene {
     const host = this.A.host;
     const by = {};
     for (const o of this.orn.values()) {
-      by[o.pid] = this.presses.has(o.pid) ? { text: 'Pataikei į DABAR! ✅', tone: 'go' } : { text: 'Pavėlavai... kitą kartą - kartu!', tone: 'wait' };
+      by[o.pid] = this.presses.has(o.pid) ? { text: 'Įžiebei! ✅', tone: 'go' } : { text: 'Nespėjai... kitą kartą - kartu!', tone: 'wait' };
     }
     host.setStatus(null, by);
     this.countText.setText(`Kartu paspaudė ${got} iš ${this.orn.size}${this.adrSync ? ' + Adriana' : ''}!`).setAlpha(1).setColor(ratio >= SYNC_OK ? C.green : C.orange);
@@ -600,10 +602,14 @@ export class FinalasScene extends Phaser.Scene {
     if (fast) rows.push([`Greičiausias „DABAR!“: ${fast.name} (${(fast.react / 1000).toFixed(2).replace('.', ',')} s)`, C.teal]);
     phoneResult(this, {
       head: 'EGLĖ ĮŽIEBTA!', last: true, foot: 'Tuoj fotosesija! 📸 Žiūrėk į ekraną',
-      rows: (p, st) => [
+      presses: false, // skaičiai - tik tikrai suveikę veiksmai
+      rows: (p, st, role, teacher) => (teacher ? [
+        this.tCount && ['🎄 Skaičiavote „3-2-1“', this.tCount],
+        this.tMusic && ['🎶 Muzika', this.tMusic],
+      ] : [
         this.orn.get(p.pid) && (st?.counts.pakabino ? ['🎄 Pakabinai savo žaisliuką', '✓'] : ['🎄 Tavo žaisliukas ant eglės', '✓']),
         st?.react != null && ['⚡ Tavo „DABAR!“', sec(st.react, 2)],
-      ],
+      ]),
       awards: [fast && [fast.pid, '⚡', 'Greičiausiai paspaudei „DABAR!“']],
     });
     rows.forEach(([r, c], i) => box.add(bodyText(this, 0, -130 + i * 56, r, 30, c)));
@@ -646,14 +652,16 @@ export class FinalasScene extends Phaser.Scene {
   teacherAction(action) {
     const vars = { mokytoja: teacherLabel(this.teacherName) };
     if (action === 'skaiciuoti') {
-      if (this.mode === 'ready') { this.teacherSay('3-2-1! 🎄', C.yellow); this.syncCountdown(); return; }
+      if (this.mode === 'ready') { this.tCount += 1; this.teacherSay('3-2-1! 🎄', C.yellow); this.syncCountdown(); return; }
       if (this.mode === 'decor') {
         if (!this.starPlaced) { this.teacherSay('⭐ Palaukim žvaigždės!', C.orange); return; }
+        this.tCount += 1;
         this.teacherSay('3-2-1! 🎄', C.yellow);
         this.becomeReady();
         this.syncCountdown();
       }
     } else if (action === 'muzika') {
+      this.tMusic += 1;
       this.A.sfx.jingle();
       this.teacherSay('🎶', C.pink);
       this.maybeSub(this.A.lines.pick('finalas', 'music', vars), C.pink, 1500);
