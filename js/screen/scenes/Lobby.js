@@ -22,7 +22,7 @@ export class LobbyScene extends Phaser.Scene {
     } else {
       const logo = headText(this, 1250, 175, 'GTA', 230, C.yellow);
       gradientFill(logo, ['#fff07a', '#ffb03a', '#ff3ea5']);
-      headText(this, 1250, 330, 'GARSIOJI TALENTINGOJI ADRIANA', 58, C.white);
+      headText(this, 1250, 330, 'GABIOJI TALENTINGOJI ADRIANA', 58, C.white);
     }
 
     this.countText = headText(this, 1250, 580, '', 76, C.yellow);

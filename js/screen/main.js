@@ -33,7 +33,11 @@ localStorage.setItem(ROOM_KEY, room);
 const net = await connectNet({ side: 'screen', room, mode: netModeFromUrl() });
 const host = new Host(net, room);
 const lines = await Lines.load(['common', 'broliai', 'laiptai', 'pamoka', 'autobusas', 'podiumas', 'koncertas', 'kinu', 'tenisas', 'robotas', 'finalas']);
-const joinUrl = `${baseUrl()}join.html?r=${room}${net.mode === 'local' ? '&net=local' : ''}`;
+// QR visada veda į viešą svetainę (net jei ekranas atidarytas iš savo kompiuterio),
+// tik vietiniame testavimo režime - į tą patį adresą kaip ekranas.
+const joinUrl = net.mode === 'local'
+  ? `${new URL('./', location.href).href}join.html?r=${room}&net=local`
+  : `${baseUrl()}join.html?r=${room}`;
 
 // Palaukiam šriftų (iki 2 s), kad Phaser tekstai būtų gražūs.
 try {

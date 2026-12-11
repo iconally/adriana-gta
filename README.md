@@ -1,4 +1,4 @@
-# GTA - Garsioji Talentingoji Adriana
+# GTA - Gabioji Talentingoji Adriana
 
 Kalėdinis klasės vakarėlio žaidimas. Adriana žaidžia dideliame ekrane, o klasiokai per QR kodą prisijungia telefonais, mato save tribūnoje ir fone kuria šurmulį.
 

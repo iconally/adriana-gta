@@ -1,5 +1,5 @@
 // =====================================================================
-//  GTA - Garsioji Talentingoji Adriana: nustatymai
+//  GTA - Gabioji Talentingoji Adriana: nustatymai
 // =====================================================================
 //  Supabase "anon public" raktas yra viešas pagal paskirtį (jis matomas
 //  kiekvienam puslapio lankytojui), todėl jį galima laikyti GitHub.
@@ -18,5 +18,5 @@ window.AGTA_CONFIG = {
 
   // Jei tuščia, telefono nuoroda (QR) sudaroma iš ekrano adreso.
   // Pvz. 'https://iconally.github.io/adriana-gta/'
-  PUBLIC_BASE_URL: '',
+  PUBLIC_BASE_URL: 'https://iconally.github.io/adriana-gta/',
 };

@@ -2,7 +2,7 @@
   "name": "adriana-gta",
   "version": "0.1.0",
   "private": true,
-  "description": "GTA - Garsioji Talentingoji Adriana: kalėdinis klasės žaidimas",
+  "description": "GTA - Gabioji Talentingoji Adriana: kalėdinis klasės žaidimas",
   "scripts": {
     "serve": "python3 -m http.server 8765",
     "test": "node tests/load-test.cjs"

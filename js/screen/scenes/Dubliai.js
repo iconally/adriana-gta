@@ -193,7 +193,7 @@ export class DubliaiScene extends Phaser.Scene {
     headText(this, 960, 330, '🎬', 130, C.white);
     const t = headText(this, 960, 520, 'NEPAVYKĘ DUBLIAI', 150, C.yellow).setScale(0.3);
     this.tweens.add({ targets: t, scale: 1, duration: 500, ease: 'Back.Out' });
-    bodyText(this, 960, 660, 'GTA - Garsioji Talentingoji Adriana', 40, C.white);
+    bodyText(this, 960, 660, 'GTA - Gabioji Talentingoji Adriana', 40, C.white);
     this.A.sfx.horn();
     this.at(2800, () => this.next(0));
   }
