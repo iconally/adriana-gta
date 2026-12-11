@@ -145,7 +145,35 @@ export class CryVoice {
   }
 }
 
+// „Nepavykę dubliai“: sava greita „gaudynių“ melodija (8 taktai ratu), jei klasės aplanke nėra dainos failo.
+const midi = (n) => 440 * 2 ** ((n - 69) / 12);
+const CHASE_MEL = [
+  [72, 74, 76, 77, 79, 0, 79, 0], [81, 79, 77, 76, 74, 0, 72, 0],
+  [77, 0, 81, 0, 84, 83, 81, 79], [77, 76, 74, 72, 74, 0, 0, 0],
+  [72, 74, 76, 77, 79, 0, 79, 0], [81, 82, 81, 79, 77, 0, 74, 0],
+  [76, 79, 76, 72, 74, 77, 74, 71], [72, 0, 67, 0, 72, 0, 0, 0],
+];
+const CHASE_ROOT = [48, 53, 53, 55, 48, 53, 55, 48];
+
 export const sfx = {
+  // vienas melodijos taktas nuo dabar; grąžina takto trukmę sekundėmis
+  chase(bar, bpm = 168) {
+    const beat = 60 / bpm;
+    const c = ensure();
+    if (!c || c.state !== 'running') return beat * 4;
+    const e = beat / 2;
+    CHASE_MEL[bar % 8].forEach((n, i) => { if (n) tone(midi(n), e * 0.8, { type: 'square', vol: 0.05, delay: i * e }); });
+    const root = CHASE_ROOT[bar % 8];
+    for (let b = 0; b < 4; b++) {
+      tone(midi(b % 2 ? root + 7 : root), beat * 0.45, { type: 'triangle', vol: 0.16, delay: b * beat });
+      if (b % 2) noise(0.07, { vol: 0.08, freq: 2600, delay: b * beat });
+      noise(0.03, { vol: 0.03, freq: 9000, delay: b * beat + e });
+    }
+    return beat * 4;
+  },
+  boing() { tone(180, 0.35, { type: 'sine', vol: 0.22, slide: 420 }); tone(600, 0.25, { type: 'sine', vol: 0.1, slide: -380, delay: 0.3 }); },
+  splash() { noise(0.6, { vol: 0.28, freq: 1400 }); tone(140, 0.3, { type: 'sine', vol: 0.2, slide: -70 }); },
+  spin() { tone(400, 0.7, { type: 'triangle', vol: 0.08, slide: 900 }); },
   unlock() {
     const c = ensure();
     if (held) return c?.state === 'running';

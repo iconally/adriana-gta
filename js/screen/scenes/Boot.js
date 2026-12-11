@@ -8,6 +8,7 @@ import { generateChinaArt } from '../art-china.js';
 import { generateTennisArt } from '../art-tennis.js';
 import { generateRobotArt } from '../art-robot.js';
 import { generateFinalArt } from '../art-final.js';
+import { generateBlooperArt } from '../art-bloopers.js';
 import { loadAllAvatars } from '../tribune.js';
 import { ROUTE } from '../stages.js';
 
@@ -52,6 +53,7 @@ export class BootScene extends Phaser.Scene {
     generateTennisArt(this);
     generateRobotArt(this);
     generateFinalArt(this);
+    generateBlooperArt(this);
     loadAllAvatars(this, window.AGTA.host);
     this.scene.start('Lobby');
   }

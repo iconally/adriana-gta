@@ -21,6 +21,7 @@ export class MapScene extends Phaser.Scene {
   constructor() { super('Map'); }
 
   create() {
+    this.finished = false;
     const A = window.AGTA;
     this.A = A;
     A.host.setPhase('lobby', LOBBY, { map: this.phoneInfo() });
@@ -146,10 +147,12 @@ export class MapScene extends Phaser.Scene {
     this.panelKicker.setText('VILNIUS');
     this.panelTitle.setText('VISOS MISIJOS ĮVYKDYTOS!');
     this.panelDesc.setText('ESC - į laukiamąjį');
-    this.panelAction.setText('');
+    this.panelAction.setText('ENTER - NEPAVYKĘ DUBLIAI 🎬').setColor(C.yellow);
+    this.finished = true;
   }
 
   onEnter() {
+    if (this.finished) { this.A.go('Dubliai'); return; }
     if (!this.ready) return;
     this.A.go(this.ready.scene);
   }

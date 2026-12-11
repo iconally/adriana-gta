@@ -3,7 +3,7 @@
 import { connectNet } from '../net.js';
 import { randomRoom, baseUrl, netModeFromUrl } from '../common.js';
 import { Host } from './host.js';
-import { loadRosterFromFiles, loadDemoRoster } from './roster.js';
+import { loadRosterFromFiles, loadDemoRoster, getClassMusic } from './roster.js';
 import { Lines } from './lines.js';
 import { sfx } from './sfx.js';
 import { STAGES, ROUTE } from './stages.js';
@@ -20,6 +20,7 @@ import { TenisasScene } from './scenes/Tenisas.js';
 import { RobotasScene } from './scenes/Robotas.js';
 import { FinalasScene } from './scenes/Finalas.js';
 import { MapScene } from './scenes/Map.js';
+import { DubliaiScene } from './scenes/Dubliai.js';
 import { VERSION } from '../version.js';
 import { Bots } from './bots.js';
 
@@ -50,7 +51,7 @@ const game = new Phaser.Game({
   height: 1080,
   backgroundColor: '#1a0b2e',
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
-  scene: [BootScene, LobbyScene, MapScene, BroliaiScene, LaiptaiScene, PamokaScene, BusScene, PodiumasScene, KoncertasScene, KinuScene, TenisasScene, RobotasScene, FinalasScene],
+  scene: [BootScene, LobbyScene, MapScene, BroliaiScene, LaiptaiScene, PamokaScene, BusScene, PodiumasScene, KoncertasScene, KinuScene, TenisasScene, RobotasScene, FinalasScene, DubliaiScene],
 });
 
 function go(key) {
@@ -102,6 +103,7 @@ function setPause(on) {
     pause.at = performance.now();
     pause.key = sc.scene.key;
     game.scene.pause(sc.scene.key);
+    if (sc.onPauseToggle) sc.onPauseToggle(true);
     sfx.hold(true);
     try { window.speechSynthesis?.pause(); } catch { /* nieko */ }
     host.setPaused(true);
@@ -117,7 +119,9 @@ function setPause(on) {
       if (sc.stageStart != null) sc.stageStart += ms;
       if (sc.onPauseShift) sc.onPauseShift(ms / 1000);
       // pirma įjungiam garsą (muzikos taktai skaičiuojami garso laikrodžiu), tada sceną
-      sfx.hold(false).finally(() => { if (!pause.on && sc.sys.isPaused()) game.scene.resume(pause.key); });
+      sfx.hold(false).finally(() => {
+        if (!pause.on && sc.sys.isPaused()) { game.scene.resume(pause.key); if (sc.onPauseToggle) sc.onPauseToggle(false); }
+      });
     } else sfx.hold(false);
   }
   renderPause();
@@ -162,6 +166,8 @@ function renderClass() {
   $('p-class').textContent = r.kids.length
     ? `${r.className ? `${r.className} klasė, ` : ''}${host.counts().kidsTotal} vaikų${host.counts().hasTeacher ? ' + mokytoja' : ''}${r.adriana ? ', yra Adrianos galva' : ''}`
     : 'Sąrašas neįkeltas';
+  const m = getClassMusic();
+  $('p-music').textContent = m ? `🎵 Dubliams: ${m.name}` : '';
   $('p-problems').innerHTML = (r.problems || []).map((x) => `<div>⚠ ${x}</div>`).join('');
 }
 
@@ -332,6 +338,7 @@ $('p-auto-demo').onclick = async () => {
   auto.start(true);
 };
 $('p-pause').onclick = () => setPause(!pause.on);
+$('p-bloopers').onclick = () => { auto.stop(); $('pult').hidden = true; go('Dubliai'); };
 window.AGTA.auto = auto;
 window.AGTA.pause = { set: (on) => setPause(on), get on() { return pause.on; } };
 
