@@ -187,6 +187,15 @@ export function generateArt(scene) {
       c.beginPath(); c.moveTo(hx, hy); c.lineTo(kx, ky); c.lineTo(fx, fy); c.stroke();
       shape(c, (x) => rr(x, fx - 14, fy - 10, 32, 18, 7), '#ffffff', 5);
     }
+    // kita ranka (toliau nuo žiūrovo - už striukės, šiek tiek tamsesnė)
+    const [bsx, bsy, bex, bey, bhx, bhy] = {
+      run1: [58, 50, 36, 76, 24, 98], run2: [58, 50, 32, 66, 20, 46], jump: [56, 46, 32, 30, 20, 8],
+    }[pose];
+    c.lineWidth = 22; c.strokeStyle = OUT;
+    c.beginPath(); c.moveTo(bsx, bsy); c.lineTo(bex, bey); c.lineTo(bhx, bhy); c.stroke();
+    c.lineWidth = 13; c.strokeStyle = '#e0308f';
+    c.beginPath(); c.moveTo(bsx, bsy); c.lineTo(bex, bey); c.lineTo(bhx, bhy); c.stroke();
+    shape(c, (x) => x.arc(bhx, bhy, 10, 0, Math.PI * 2), '#2de2e6', 5);
     // striukė
     shape(c, (x) => rr(x, 46, 30, 62, 92, 18), '#ff3ea5');
     c.fillStyle = '#ff7ac4'; c.fillRect(54, 40, 10, 70);
