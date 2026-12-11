@@ -53,6 +53,18 @@ for (const [u, left, right] of [[0.84, 4, 2], [0.54, 3, 3], [0.24, 3, 3]]) {
 
 const rand = (a, b) => a + Math.random() * (b - a);
 const other = (f) => (f === 'L' ? 'R' : 'L');
+// Adrianos „choreografija“: kiekvienas žingsnis - viena iš 4 rodyklių (be pasikartojimo iš eilės).
+const MOVES = ['L', 'R', 'U', 'N'];
+const MOVE_TXT = { L: '←', R: '→', U: '↑', N: '↓' };
+const MOVE_COL = { L: 0x2de2e6, R: 0xff3ea5, U: 0xffb000, N: 0x8a5cff };
+function choreo(n) {
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const free = MOVES.filter((m) => m !== out[i - 1]);
+    out.push(free[Math.floor(Math.random() * free.length)]);
+  }
+  return out;
+}
 function tintOf(name) {
   let h = 0;
   for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
@@ -81,6 +93,8 @@ export class PodiumasScene extends Phaser.Scene {
     this.stepIdx = 0;
     this.walking = false;
     this.lastFoot = null;
+    this.moves = choreo(400);
+    this.moveIdx = 0;
     this.lastStepBeat = COUNT_IN - 1;
     this.wobble = 0;
     this.lean = 0;
@@ -124,17 +138,16 @@ export class PodiumasScene extends Phaser.Scene {
       mission: STAGE.mission,
       title: STAGE.title,
       tip: A.lines.pick('podiumas', 'intro'),
-      controls: 'Adriana: ← → pakaitomis pagal muziką, gale - TARPAS (poza).   Visi: plokit!',
+      controls: 'Adriana: spausk rodyklę, kuri ateina (← → ↑ ↓), pagal muziką, gale - TARPAS (poza).   Visi: plokit!',
     });
     this.card.setDepth(1900);
 
     const kb = this.input.keyboard;
     kb.on('keydown-ENTER', () => this.onEnter());
     kb.on('keydown-SPACE', (ev) => (this.mode === 'intro' ? this.onEnter() : this.onPoseKey(ev)));
-    kb.on('keydown-LEFT', (ev) => this.onStepKey('L', ev));
-    kb.on('keydown-A', (ev) => this.onStepKey('L', ev));
-    kb.on('keydown-RIGHT', (ev) => this.onStepKey('R', ev));
-    kb.on('keydown-D', (ev) => this.onStepKey('R', ev));
+    for (const [k, m] of [['LEFT', 'L'], ['A', 'L'], ['RIGHT', 'R'], ['D', 'R'], ['UP', 'U'], ['W', 'U'], ['DOWN', 'N'], ['S', 'N']]) {
+      kb.on(`keydown-${k}`, (ev) => this.onStepKey(m, ev));
+    }
     kb.on('keydown-R', () => this.scene.restart());
 
     const offs = [
@@ -249,27 +262,31 @@ export class PodiumasScene extends Phaser.Scene {
     this.A.host.setPhase('play', STAGE);
     this.startedAt = this.time.now;
     this.idleSince = this.time.now;
-    this.say('EIK PAGAL MUZIKĄ: ← →', C.white);
+    this.say('EIK PAGAL MUZIKĄ: ← → ↑ ↓', C.white);
     this.sub(this.A.lines.pick('podiumas', 'start'), C.yellow);
   }
 
-  onStepKey(foot, ev) {
+  onStepKey(move, ev) {
     if (this.mode !== 'out' && this.mode !== 'back') return;
     if (this.time.now < this.fallUntil || this.walking) return;
-    this.step(foot, this.pressTime(ev));
+    this.step(move, this.pressTime(ev));
   }
 
-  step(foot, press) {
+  // kuri rodyklė laukiama dabar (ir po n žingsnių)
+  expected(n = 0) { return this.moves[(this.moveIdx + n) % this.moves.length]; }
+
+  step(move, press) {
     this.idleSince = this.time.now;
     const kf = (press - this.lat - this.t0) / BEAT;
     const k = Math.round(kf);
     const err = (kf - k) * BEAT;
     if (k < COUNT_IN) { this.feedback('DAR NE!', C.orange); return; }
-    if (this.lastFoot === foot) {
+    if (move !== this.expected()) {
       this.shake(W.foot);
-      this.feedback('KITA KOJA!', C.orange);
+      this.feedback(`NE TA! ${MOVE_TXT[this.expected()]}`, C.orange);
       return;
     }
+    const foot = this.lastFoot ? other(this.lastFoot) : 'L';
     if (k <= this.lastStepBeat) {
       this.shake(W.fast);
       this.feedback('PER GREITAI!', C.red);
@@ -277,6 +294,7 @@ export class PodiumasScene extends Phaser.Scene {
     }
     this.lastStepBeat = k;
     this.lastFoot = foot;
+    this.moveIdx += 1;
     this.steps += 1;
     const a = Math.abs(err);
     if (a <= PERFECT) {
@@ -343,7 +361,7 @@ export class PodiumasScene extends Phaser.Scene {
     this.A.sfx.ooo();
     this.cameras.main.shake(220, 0.006);
     this.say('OI! KELIASI...', C.red);
-    this.time.delayedCall(FALL_MS, () => { if (this.mode === 'out' || this.mode === 'back') this.say(this.mode === 'out' ? 'EIK PAGAL MUZIKĄ: ← →' : 'ATGAL Į SCENĄ: ← →', C.white); });
+    this.time.delayedCall(FALL_MS, () => { if (this.mode === 'out' || this.mode === 'back') this.say(this.mode === 'out' ? 'EIK PAGAL MUZIKĄ: ← → ↑ ↓' : 'ATGAL Į SCENĄ: ← → ↑ ↓', C.white); });
     this.maybeSub(this.A.lines.pick('podiumas', 'stumble'), C.orange, 0);
   }
 
@@ -413,7 +431,7 @@ export class PodiumasScene extends Phaser.Scene {
     this.adrHead.setVisible(false);
     this.adrHeadBack.setVisible(true);
     this.tweens.add({ targets: this.adrInner, scaleX: -1, yoyo: true, duration: 120 });
-    this.say('ATGAL Į SCENĄ: ← →', C.white);
+    this.say('ATGAL Į SCENĄ: ← → ↑ ↓', C.white);
     this.sub(this.A.lines.pick('podiumas', 'back'), C.teal);
   }
 
@@ -771,7 +789,6 @@ export class PodiumasScene extends Phaser.Scene {
   updateTrack(now) {
     const walking = this.mode === 'out' || this.mode === 'back' || this.mode === 'count';
     const k0 = Math.max(COUNT_IN, Math.ceil((now - this.lat - this.t0 - 0.25) / BEAT));
-    const next = this.lastFoot ? other(this.lastFoot) : 'L';
     const firstFree = Math.max(k0, this.lastStepBeat + 1);
     this.marks.forEach((m, i) => {
       const k = k0 + i;
@@ -789,9 +806,9 @@ export class PodiumasScene extends Phaser.Scene {
         m.disc.setFillStyle(0x3ddc84).setRadius(25);
         m.txt.setText('✓');
       } else {
-        const f = (k - firstFree) % 2 === 0 ? next : other(next);
-        m.disc.setFillStyle(f === 'L' ? 0x2de2e6 : 0xff3ea5).setRadius(25);
-        m.txt.setText(f === 'L' ? '←' : '→');
+        const mv = this.expected(k - firstFree);
+        m.disc.setFillStyle(MOVE_COL[mv]).setRadius(25);
+        m.txt.setText(MOVE_TXT[mv]);
       }
       m.c.setAlpha(x < TRACK.target - 10 ? 0.4 : 1);
     });
@@ -830,7 +847,7 @@ export class PodiumasScene extends Phaser.Scene {
     if ((this.autoplay || this.rush) && live) {
       if (moving && !this.walking && tnow >= this.fallUntil) {
         const k = this.lastStepBeat + 1;
-        if (k >= COUNT_IN && now >= this.heardTime(k)) this.step(this.lastFoot ? other(this.lastFoot) : 'L', this.heardTime(k));
+        if (k >= COUNT_IN && now >= this.heardTime(k)) this.step(this.expected(), this.heardTime(k));
       } else if (this.mode === 'pose' && !this.poseQ && now >= this.heardTime(this.poseBeat)) {
         this.doPose(0);
       }
@@ -867,7 +884,7 @@ export class PodiumasScene extends Phaser.Scene {
       // iš priekio kairė koja ekrane kairėje, iš nugaros - atvirkščiai
       const side = (nf === 'L' ? -1 : 1) * (out ? 1 : -1);
       this.foot.setPosition(960 + side * 22 * ns, runwayY(nu) - 10 * ns).setScale(ns * 0.8)
-        .setTint(nf === 'L' ? 0x2de2e6 : 0xff3ea5).setAlpha(0.25 + 0.6 * (1 - phase));
+        .setTint(MOVE_COL[this.expected()]).setAlpha(0.25 + 0.6 * (1 - phase));
     } else {
       this.foot.setAlpha(0);
     }
@@ -885,7 +902,7 @@ export class PodiumasScene extends Phaser.Scene {
     // jei Adriana ilgai nežengia - priminimas
     if (moving && tnow - this.idleSince > 5000 && tnow >= this.fallUntil) {
       this.idleSince = tnow;
-      this.feedback('SPAUSK ← →!', C.yellow);
+      this.feedback(`SPAUSK ${MOVE_TXT[this.expected()]}!`, C.yellow);
     }
 
     if (live && this.mode !== 'result') this.updateTrack(now);

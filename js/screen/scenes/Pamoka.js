@@ -24,11 +24,11 @@ const CAUGHT_BACK = 1;
 const FREEZE_MS = 1200;
 const HELP_MS = 3000; // tiek palaukus Adriana gali perduoti už užsižiopsojusį
 const WRITE = [3.5, 6.0]; // kiek sekundžių rašo lentoje
-const WARN = 0.8; // „Hmm?“ prieš atsisukant
-const FACE = [1.2, 2.0]; // kiek žiūri į klasę
+const WARN = 0.7; // „Hmm?“ prieš atsisukant
+const FACE = [1.0, 1.3]; // kiek žiūri į klasę (su „Hmm?“ - iš viso ~2 s)
 const CALM_MS = 1500; // ką tik pradėjusios rašyti mokytojos neatsuksi
 const QUESTION_GAP = 9000;
-const TIME_LIMIT = 40; // s: tada atvirukas nuskrenda tiesiai mokytojai
+const TIME_LIMIT = 60; // s: tada atvirukas nuskrenda tiesiai mokytojai (40 s nespėdavo dauguma vaikų)
 
 // Suolų eilės: y - suolo viršus, s - mastelis (toliau - mažesni).
 const ROWS = {
@@ -622,7 +622,7 @@ export class PamokaScene extends Phaser.Scene {
     const D = 1800;
     headText(this, 40, 54, STAGE.mission, 46, C.yellow).setOrigin(0, 0.5).setDepth(D);
     this.caughtText = bodyText(this, 40, 112, 'Prigavo: 0', 26, '#f1e6ff').setOrigin(0, 0.5).setDepth(D);
-    this.timerText = headText(this, 960, 70, `0:${TIME_LIMIT}`, 92, C.white).setDepth(D);
+    this.timerText = headText(this, 960, 70, `${Math.floor(TIME_LIMIT / 60)}:${String(TIME_LIMIT % 60).padStart(2, '0')}`, 92, C.white).setDepth(D);
     const w = 560;
     this.add.rectangle(960, 140, w + 8, 22, 0x000000, 0.6).setStrokeStyle(3, 0x14081f).setDepth(D);
     this.barFill = this.add.rectangle(960 - w / 2, 140, 1, 12, 0xffd23f).setOrigin(0, 0.5).setDepth(D);

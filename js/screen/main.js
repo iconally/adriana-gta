@@ -74,6 +74,12 @@ window.addEventListener('keydown', unlock);
 setInterval(() => { if (sfx.ready) $('audio-unlock').hidden = true; }, 1000);
 
 // ---------------- klavišai ----------------
+// Jei naršyklės langas neaktyvus (pvz. paspausta kitoje programoje ar adreso juostoje),
+// rodyklės į žaidimą nepatenka - parodom užuominą, kad reikia spustelėti ekraną.
+const focusHint = () => { $('focus-hint').hidden = document.hasFocus(); };
+window.addEventListener('focus', focusHint);
+window.addEventListener('blur', focusHint);
+setInterval(focusHint, 700);
 window.addEventListener('keydown', (e) => {
   if (e.target instanceof HTMLInputElement) return;
   if (e.key === 'h' || e.key === 'H') togglePult();

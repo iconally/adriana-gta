@@ -14,6 +14,14 @@ body { font-family: Rubik, system-ui, sans-serif; color: #fff; }
   background: rgba(0,0,0,.7); padding: 8px 16px; border-radius: 20px; font-size: 14px; pointer-events: none;
 }
 
+/* Kai naršyklės langas neaktyvus (paspausta kitur), klavišai į žaidimą nepatenka. */
+#focus-hint {
+  position: fixed; left: 50%; top: 14px; transform: translateX(-50%); z-index: 25;
+  background: #ffd23f; color: #14081f; padding: 10px 20px; border-radius: 22px;
+  font: 700 20px Rubik, sans-serif; box-shadow: 0 6px 20px rgba(0,0,0,.5); pointer-events: none;
+}
+#focus-hint[hidden] { display: none; }
+
 #pult {
   position: fixed; top: 0; right: 0; bottom: 0; width: 380px; z-index: 30; overflow-y: auto;
   background: rgba(20, 8, 31, .96); border-left: 3px solid #ff3ea5; padding: 16px 18px 40px;

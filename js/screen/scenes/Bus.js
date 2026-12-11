@@ -21,8 +21,8 @@ const ADR_X = 380;
 const GRAVITY = 2700;
 const JUMP_V = 1180;
 const RUN_SPEED = 560;
-const GOAL_DIST = RUN_SPEED * 34;
-const TIME_LIMIT = 40;
+const GOAL_DIST = RUN_SPEED * 26; // ~26 s bėgimo (buvo 34 - per ilga)
+const TIME_LIMIT = 32;
 const MAX_BONUS = 5;
 const DOOR_PRESSES_PER_SEC = 3;
 const BUS_Y = GROUND - BUS_H + 6;
@@ -360,6 +360,8 @@ export class BusScene extends Phaser.Scene {
       const p = q[this.pathShown % q.length];
       this.pathShown += 1;
       const v = this.makeKid(p, x, GROUND, 1, 200);
+      // be linguojančios galvos: kitaip pritūpus kūnas nusileidžia, o galva lieka ore
+      this.tweens.killTweensOf(v.head);
       const ob = { def: type, view: v.box, body: v.body, head: v.head, x, w: type.w, h: type.h, name: p.name, pid: p.pid, crouch: 0, hit: false };
       this.obstacles.push(ob);
       this.A.host.cue(p.pid, 'TU ADRIANOS KELYJE! Mesk gniūžtę arba pritūpk!');

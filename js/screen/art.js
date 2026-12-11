@@ -226,6 +226,12 @@ export function generateArt(scene) {
       c.beginPath(); c.moveTo(hx, hy); c.lineTo(kx, ky); c.lineTo(fx, fy); c.stroke();
       shape(c, (x) => rr(x, fx - 14, fy - 10, 32, 18, 7), '#ffffff', 5);
     }
+    // kita ranka (už striukės)
+    c.lineWidth = 22; c.strokeStyle = OUT;
+    c.beginPath(); c.moveTo(58, 88); c.lineTo(34, 110); c.lineTo(24, 92); c.stroke();
+    c.lineWidth = 13; c.strokeStyle = '#e0308f';
+    c.beginPath(); c.moveTo(58, 88); c.lineTo(34, 110); c.lineTo(24, 92); c.stroke();
+    shape(c, (x) => x.arc(24, 92, 10, 0, Math.PI * 2), '#2de2e6', 5);
     shape(c, (x) => rr(x, 44, 68, 66, 80, 18), '#ff3ea5');
     shape(c, (x) => rr(x, 46, 62, 60, 18, 9), '#2de2e6', 5);
     for (const [sx, sy, ex, ey, hx, hy] of [[100, 84, 126, 108, 138, 92]]) {
