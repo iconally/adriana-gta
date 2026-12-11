@@ -16,7 +16,12 @@ const AVATAR_BG = null;
 const AVATAR_OUTLINE = null; // pvz. '#ffffff' - plonas baltas kontūras
 
 export async function loadRosterFromFiles(fileList) {
-  const files = Array.from(fileList || []);
+  const all = Array.from(fileList || []);
+  // Imam tik failus, esančius pačiame pasirinktame aplanke, ne poaplankiuose (pvz. originalai/) -
+  // kitaip to paties vardo originalas galėtų užgožti apdorotą avatarą.
+  const depth = (f) => (f.webkitRelativePath || f.name).split('/').length;
+  const top = all.filter((f) => depth(f) <= 2);
+  const files = top.length ? top : all;
   const jsonFile = files.find((f) => /\.json$/i.test(f.name));
   if (!jsonFile) throw new Error('Aplanke nerastas klase.json failas.');
   const data = JSON.parse(await jsonFile.text());
