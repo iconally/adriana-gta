@@ -90,11 +90,11 @@ export class DubliaiScene extends Phaser.Scene {
         { who: [c['tenisas-ace']], cap: 'Ace... aplink Žemę', fn: this.gAce },
         { who: [c['tenisas-padavimas']], cap: 'Padavimas... vis dar laukiam', fn: this.gPadavimas },
         { who: [c['tenisas-rakete']], cap: 'Raketė išskrido, kamuoliukas - ne', fn: this.gRakete },
-        { who: [c['tenisas-tinklas']], cap: 'Pagavo... tinklas', fn: this.gTinklas },
+        { who: [c['tenisas-tinklas']], cap: 'Tinklo pinklėse', fn: this.gTinklas },
       ],
       [{ who: [c.robotas], cap: 'Ippon! ...eglutei irgi', fn: this.gRobotas }],
-      [{ who: [this.teacherName], cap: `${teacherLabel(this.teacherName)}, dublis 27`, fn: this.gDaiva }],
-      [{ who: ['Adriana'], cap: '10 misijų vienoje kuprinėje', fn: this.gAdriana }],
+      [{ who: [this.teacherName], cap: 'Visi labai uoliai rašo...', fn: this.gDaiva }],
+      [{ who: ['Adriana'], cap: 'Žvaigždė nusileido... į pusnį', fn: this.gAdriana }],
     ];
     const shots = [];
     let n = 0;
@@ -371,7 +371,7 @@ export class DubliaiScene extends Phaser.Scene {
     const carrier = a || b;
     const other = a && b ? b : null;
     const top = carrier.box.y - (170 + 48) * 1.5;
-    const books = [0, 1, 2, 3, 4].map((i) => this.add.image(carrier.box.x + rand(-10, 10), top - 26 - i * 40, 'book')
+    const books = [0, 1, 2, 3, 4].map((i) => this.add.image(carrier.box.x + rand(-8, 8), top + 8 - i * 40, 'book')
       .setScale(1.3).setAngle(rand(-6, 6)).setDepth(40));
     this.on(0, () => {
       this.tweens.add({ targets: [carrier.box, ...books], x: '+=240', duration: 1000 });
@@ -432,9 +432,9 @@ export class DubliaiScene extends Phaser.Scene {
       this.on(500, () => { this.A.sfx.throw(); this.arc(card, hands.x, hands.y, 260, 700, { spin: 720 }); });
     }
     this.on(1800, () => {
-      this.A.sfx.boo();
+      this.A.sfx.bell();
       this.tweens.add({ targets: card, y: card.y - 30, yoyo: true, repeat: 1, duration: 160 });
-      this.pop('PRIGAVO!', t.box.x - 60, 330, 70, C.red);
+      this.pop('Ačiū už atviruką!', t.box.x - 120, 500, 60, C.pink);
     });
     return 2700;
   }
@@ -815,22 +815,28 @@ export class DubliaiScene extends Phaser.Scene {
   gTinklas([A]) {
     const { net } = this.tennisSet();
     const k = this.tennisKid(A);
-    const ball = this.add.image(1010, 945, 'tn_ball').setScale(1.1).setDepth(7);
-    this.on(0, () => this.tweens.add({ targets: ball, x: 1060, angle: 360, duration: 900 }));
-    this.on(300, () => {
+    const ball = this.add.image(1500, 640, 'tn_ball').setScale(1.1).setDepth(40);
+    // kamuoliukas skrenda link tinklo, ji bėga jo atmušti
+    this.on(0, () => {
+      this.arc(ball, 1010, 560, 160, 650);
+      this.tweens.add({ targets: k.box, x: 900, duration: 650, ease: 'Quad.In' });
+      this.tweens.add({ targets: k.box, angle: { from: -5, to: 5 }, yoyo: true, repeat: 2, duration: 110 });
+      for (let i = 0; i < 3; i++) this.time.delayedCall(i * 200, () => this.A.sfx.step());
+    });
+    // įbėga į tinklą ir įsipainioja, o kamuoliukas praskrenda pro šalį
+    this.on(650, () => {
+      this.A.sfx.boing();
       k.tag.setVisible(false);
       k.body.setTexture('fn_kid_jump');
-      this.A.sfx.jump();
-      this.arc(k.box, 900, 960, 160, 460, { spin: 55 });
+      k.box.setAngle(0).setDepth(7).setX(930); // už tinklo - tinklas dengia kojas
+      const wrap = this.add.image(0, -150, 'tn_net_wrap').setDisplaySize(200, 250);
+      k.box.add(wrap); // tinklas apvynioja visą vaiką ir juda kartu
+      this.tweens.add({ targets: net, scaleX: 1.06, scaleY: 1.1, yoyo: true, duration: 140 });
+      this.tweens.add({ targets: k.box, angle: { from: -7, to: 7 }, yoyo: true, repeat: 6, duration: 130 });
+      this.tweens.add({ targets: k.racket, angle: 150, y: -10, duration: 300 });
+      this.arc(ball, 520, 950, 220, 750, { spin: 540 });
     });
-    this.on(760, () => {
-      this.A.sfx.boing();
-      this.tweens.add({ targets: net, scaleX: 1.08, scaleY: 1.12, yoyo: true, duration: 140 });
-      const w = this.add.image(k.box.x + 30, k.box.y - 170, 'tn_net_wrap').setScale(1.3).setDepth(60).setAlpha(0);
-      this.tweens.add({ targets: w, alpha: 1, duration: 150 });
-      this.tweens.add({ targets: [k.box, w], angle: '+=12', yoyo: true, repeat: 5, duration: 120 });
-    });
-    this.on(1500, () => this.pop('ĮSTRIGAU!', 980, 420, 80, C.orange));
+    this.on(1350, () => this.pop('ĮSTRIGAU!', 930, 380, 90, C.orange));
     return 2500;
   }
 
@@ -865,7 +871,8 @@ export class DubliaiScene extends Phaser.Scene {
     return 3000;
   }
 
-  // Mokytoja: kreida nulūžta ir nušoka ant nosies, klasė apsimeta, kad rašo
+  // Mokytoja rašo lentoje, o vaikai už nugaros šoka ir mėto lėktuvėlius.
+  // Ji staiga atsisuka - visi sustingsta ir „rašo“, o vienas lėktuvėlis įstringa jai plaukuose.
   gDaiva() {
     this.bg('class_room');
     this.add.image(1050, 400, 'chalkboard').setScale(1.15).setDepth(1);
@@ -874,72 +881,108 @@ export class DubliaiScene extends Phaser.Scene {
     const chalk = this.add.image(t.box.x - 70, 560, 'chalk').setDepth(20).setScale(1.2);
     const names = shuffle([...this.kidNames]).slice(0, 4);
     const xs = [220, 560, 1500, 1790];
+    const DESK_Y = 1090;
     const kids = names.map((n, i) => {
-      const k = this.kid(n, xs[i], 1090, 1.05, null, 40);
+      const k = this.kid(n, xs[i], DESK_Y, 1.05, null, 40);
       k.tag.setVisible(false);
-      this.add.image(xs[i], 1090, 'desk').setOrigin(0.5, 1).setScale(1.1).setDepth(41);
+      this.add.image(xs[i], DESK_Y, 'desk').setOrigin(0.5, 1).setScale(1.1).setDepth(41);
       return k;
     });
-    const text = '2 + 2 = ...';
-    for (let i = 0; i < text.length; i++) this.on(i * 90, () => { board.setText(text.slice(0, i + 1)); this.tweens.add({ targets: chalk, x: chalk.x + 10, yoyo: true, duration: 45 }); });
-    this.on(1000, () => {
-      this.A.sfx.click();
-      const piece = this.add.image(chalk.x, chalk.y, 'chalk').setScale(0.6).setDepth(60);
-      this.arc(piece, t.box.x + 4, t.box.y - 290 * 1.2 + 10, 160, 380, { spin: 540 });
-      this.tweens.add({ targets: chalk, y: chalk.y + 20, angle: 40, duration: 200 });
+    const text = '2 + 2 = 4';
+    for (let i = 0; i < text.length; i++) this.on(i * 140, () => { board.setText(text.slice(0, i + 1)); this.tweens.add({ targets: chalk, x: chalk.x + 10, yoyo: true, duration: 60 }); });
+    // vaikai pašoka ir šoka
+    this.on(150, () => {
+      this.A.sfx.jingle();
+      kids.forEach((k, i) => {
+        k.body.setTexture(i % 2 ? 'fn_kid_cheer' : 'fn_kid_jump');
+        this.tweens.add({ targets: k.box, y: DESK_Y - 110, duration: 160, ease: 'Quad.Out', onComplete: () => {
+          this.tweens.add({ targets: k.box, y: DESK_Y - 140, yoyo: true, repeat: -1, duration: 190 + i * 25, ease: 'Sine.InOut' });
+          this.tweens.add({ targets: k.box, angle: { from: -9, to: 9 }, yoyo: true, repeat: -1, duration: 230 + i * 20 });
+        } });
+      });
     });
-    this.on(1300, () => {
+    // lėktuvėliai skraido per klasę
+    const plane = (from, to, delay, h = 140, dur = 700) => this.on(delay, () => {
+      this.A.sfx.whoosh();
+      const p = this.add.image(from.x, from.y, 'paper_plane').setDepth(60).setScale(1.2).setFlipX(to.x < from.x);
+      this.arc(p, to.x, to.y, h, dur, { onDone: () => p.destroy() });
+    });
+    plane({ x: 220, y: 860 }, { x: 1820, y: 820 }, 450, 260, 900);
+    plane({ x: 1790, y: 860 }, { x: 180, y: 800 }, 750, 220, 900);
+    // mokytoja atsisuka - visi sustingsta ir „rašo“
+    this.on(1350, () => {
       t.body.setTexture('teacher_body');
       t.face.setVisible(true);
       t.hair.setVisible(false);
       this.A.sfx.pop();
-      kids.forEach((k, i) => this.time.delayedCall(80 + i * 40, () => {
-        this.tweens.add({ targets: k.head, y: -140, angle: rand(-12, 12), duration: 120 });
-        bodyText(this, k.box.x, 820, '*rašo*', 26, C.white).setDepth(45);
-      }));
+      kids.forEach((k) => {
+        this.tweens.killTweensOf(k.box);
+        k.box.setY(DESK_Y).setAngle(0);
+        k.body.setTexture('kid_body');
+        this.tweens.add({ targets: k.head, y: -140, angle: rand(-12, 12), duration: 100 });
+        bodyText(this, k.box.x, 820, '*rašo*', 30, C.white).setDepth(45);
+      });
     });
-    this.on(1800, () => {
+    // paskutinis lėktuvėlis įstringa mokytojai plaukuose
+    this.on(1100, () => {
+      this.A.sfx.whoosh();
+      const p = this.add.image(560, 860, 'paper_plane').setDepth(60).setScale(1.2);
+      this.arc(p, t.box.x + 30, t.box.y - 290 * 1.2 - 40, 180, 650, { onDone: () => {
+        this.A.sfx.pok();
+        p.setAngle(-25);
+        this.tweens.add({ targets: p, angle: -15, yoyo: true, repeat: 1, duration: 120 });
+      } });
+    });
+    this.on(2000, () => {
       this.tweens.add({ targets: t.face, angle: { from: -6, to: 6 }, yoyo: true, repeat: 2, duration: 110 });
-      this.pop('Hmm...', t.box.x + 220, 330, 64, C.yellow);
+      this.pop('Hmm...', t.box.x + 240, 380, 70, C.yellow);
     });
-    return 2800;
+    return 2900;
   }
 
-  // Adriana: nusilenkia, o iš kuprinės pabyra visų misijų daiktai
+  // Adriana eina į scenos kraštą nusilenkti, nusilenkia per giliai ir nugarma į pusnį - kyšo tik kojos.
   gAdriana() {
     this.bg('show_bg');
-    const box = this.add.container(960, 900).setScale(1.7).setDepth(20);
-    const bp = this.add.image(-60, -118, 'backpack_big').setScale(0.75);
-    const body = this.add.image(0, 0, 'adr_pose').setOrigin(0.5, 1);
+    const PILE = { x: 1420, y: 900 };
+    this.add.image(PILE.x, PILE.y, 'rb_pile').setOrigin(0.5, 1).setScale(3.2, 2.8).setDepth(30);
+    const box = this.add.container(900, 600).setScale(1.1).setDepth(20);
+    // kas žemiau pusnies - nematoma (kad iš apačios nekyšotų galva)
+    const clip = this.make.graphics({ add: false });
+    clip.fillRect(0, 0, 1920, PILE.y - 4);
+    box.setMask(clip.createGeometryMask());
+    const body = this.add.image(0, 0, 'adr_walk_a').setOrigin(0.5, 1);
     const face = this.textures.exists('adr_face');
     const head = this.add.image(2, face ? -228 : -244, face ? 'adr_face' : 'adr_head').setOrigin(0.5, face ? 0.5 : 0.56);
     if (face) head.setDisplaySize(118, 118);
-    box.add([bp, body, head, bodyText(this, 0, 24, 'Adriana', 24, C.yellow)]);
-    this.on(250, () => { this.A.sfx.bell(); this.tweens.add({ targets: box, angle: 14, y: 910, duration: 380, ease: 'Sine.Out' }); });
-    this.on(800, () => {
-      this.A.sfx.pop();
+    const tag = bodyText(this, 0, 24, 'Adriana', 24, C.yellow);
+    box.add([body, head, tag]);
+    // eina į scenos kraštą
+    this.on(0, () => {
+      this.tweens.add({ targets: box, x: 1080, y: 860, scale: 1.45, duration: 1000, ease: 'Sine.InOut' });
+      for (let i = 0; i < 5; i++) this.time.delayedCall(i * 200, () => { body.setTexture(i % 2 ? 'adr_walk_a' : 'adr_walk_b'); this.A.sfx.step(); });
+    });
+    // pozuoja ir lenkiasi... vis giliau
+    this.on(1050, () => { body.setTexture('adr_pose'); this.A.sfx.bell(); });
+    this.on(1350, () => this.tweens.add({ targets: box, angle: 25, duration: 250, ease: 'Sine.Out' }));
+    this.on(1650, () => this.tweens.add({ targets: box, angle: 55, duration: 250, ease: 'Sine.In' }));
+    // per giliai - nugarma galva į pusnį, kyšo tik kojos
+    this.on(1900, () => {
       this.A.sfx.whoosh();
-      const from = { x: 960 - 60 * 1.7, y: 900 - 118 * 1.7 };
-      const items = [
-        ['book', 1.2], ['book', 1.2], ['book', 1.2], ['mandarin', 1.1], ['mandarin', 1.1], ['mandarin', 1.1],
-        ['soske', 0.9], ['soske', 0.9], ['xmas_card', 1.5], ['char_tile', 0.8], ['tn_ball', 1.2], ['tn_ball', 1.2],
-        ['rb_gift', 0.9], ['fn_star', 0.6], ['toy_bear', 0.9], ['snowball', 1.4], ['inst_violin', 0.7], ['tn_racket', 0.55],
-      ];
-      items.forEach(([key, s], i) => {
-        const it = this.add.image(from.x, from.y, key).setScale(s).setDepth(30 + i);
-        const left = i % 2 === 0;
-        this.arc(it, 960 + (left ? -1 : 1) * rand(180, 760), rand(900, 1040), rand(260, 520), rand(650, 1000), {
-          delay: i * 60, spin: rand(-720, 720),
-          onDone: () => { if (i % 4 === 0) this.A.sfx.thud(); },
-        });
-      });
+      tag.setVisible(false);
+      body.setTexture('adr_walk_a');
+      this.arc(box, PILE.x, 610, 160, 520, { spin: 125, ease: 'Quad.In', onDone: () => {
+        this.A.sfx.thud();
+        this.cameras.main.shake(200, 0.01);
+        for (let i = 0; i < 7; i++) {
+          const p = this.add.image(PILE.x + rand(-150, 150), 740, 'snow_puff').setDepth(31).setScale(rand(0.8, 1.4));
+          this.tweens.add({ targets: p, y: p.y - rand(80, 200), x: p.x + rand(-110, 110), alpha: 0, duration: 800, onComplete: () => p.destroy() });
+        }
+        this.pop('PUF!', PILE.x - 20, 470, 110, C.teal);
+        this.tweens.add({ targets: box, angle: { from: 172, to: 188 }, yoyo: true, repeat: -1, duration: 160 });
+      } });
     });
-    this.on(2000, () => {
-      this.tweens.add({ targets: box, angle: 0, y: 900, duration: 300 });
-      this.tweens.add({ targets: box, scaleY: 1.85, yoyo: true, duration: 160, delay: 300 });
-      this.pop('Ups!', 1200, 380, 90, C.pink);
-    });
-    return 3100;
+    this.on(2700, () => this.pop('Ups!', PILE.x + 230, 600, 100, C.pink));
+    return 3300;
   }
 
   // ---------------- titrai ----------------
@@ -953,11 +996,13 @@ export class DubliaiScene extends Phaser.Scene {
     let y = 0;
     add(headText(this, 960, y, 'VAIDINO', 100, C.yellow)); y += 190;
     const per = 4;
-    for (let r = 0; r * per < this.kidNames.length; r++) {
-      const row = this.kidNames.slice(r * per, r * per + per);
+    const adrKey = this.textures.exists('adr_face') ? 'adr_face' : 'adr_head';
+    const cast = [...this.kidNames, 'Adriana'].sort((a, b) => a.localeCompare(b, 'lt'));
+    for (let r = 0; r * per < cast.length; r++) {
+      const row = cast.slice(r * per, r * per + per);
       row.forEach((n, i) => {
         const x = 960 + (i - (row.length - 1) / 2) * 400;
-        const key = this.textures.exists(avatarKey(n)) ? avatarKey(n) : 'dot';
+        const key = n === 'Adriana' ? adrKey : (this.textures.exists(avatarKey(n)) ? avatarKey(n) : 'dot');
         add(this.add.image(x, y, key).setDisplaySize(150, 150));
         add(bodyText(this, x, y + 108, n, 36, C.white));
       });
@@ -968,11 +1013,6 @@ export class DubliaiScene extends Phaser.Scene {
     const tk = this.textures.exists(avatarKey(this.teacherName)) ? avatarKey(this.teacherName) : 'teacher_face';
     add(this.add.image(960, y, tk).setDisplaySize(170, 170)); y += 130;
     add(bodyText(this, 960, y, this.teacherName, 40, C.white)); y += 190;
-    add(headText(this, 960, y, 'PAGRINDINIS VAIDMUO', 60, C.pink)); y += 170;
-    const face = this.textures.exists('adr_face');
-    const ah = add(this.add.image(960, y, face ? 'adr_face' : 'adr_head'));
-    ah.setDisplaySize(240, 240); y += 190;
-    add(headText(this, 960, y, 'ADRIANA', 90, C.yellow)); y += 200;
     add(headText(this, 960, y, 'KASKADININKAI', 60, C.teal)); y += 120;
     add(this.add.image(780, y, 'snow_head').setScale(1));
     add(this.add.image(960, y, 'rb_robot').setScale(0.7));

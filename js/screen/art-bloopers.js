@@ -118,12 +118,22 @@ export function generateBlooperArt(scene) {
     for (const x of [4, 504]) shape(c, (p) => rr(p, x, 8, 12, 190, 4), '#3b3b5c', 4);
   });
   // tinklas, kuriuo apsivyniojama (kreivas)
-  tex(scene, 'tn_net_wrap', 240, 220, (c) => {
-    c.strokeStyle = 'rgba(245,240,255,.9)'; c.lineWidth = 4;
-    for (let i = 0; i < 10; i++) {
-      c.beginPath(); c.moveTo(10 + i * 24, 10); c.quadraticCurveTo(120, 110 + Math.sin(i) * 30, 10 + i * 24, 210); c.stroke();
-      c.beginPath(); c.moveTo(10, 10 + i * 22); c.quadraticCurveTo(120, 90 + Math.cos(i) * 40, 230, 10 + i * 22); c.stroke();
-    }
+  tex(scene, 'tn_net_wrap', 240, 300, (c) => {
+    // tinklo „maišas“: tinklelis ovale, aplink - virvė
+    c.save();
+    c.beginPath(); c.ellipse(120, 150, 112, 142, 0, 0, Math.PI * 2); c.clip();
+    c.strokeStyle = 'rgba(245,240,255,.85)'; c.lineWidth = 3;
+    for (let x = -60; x <= 300; x += 22) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x + 60, 300); c.stroke(); }
+    for (let x = -60; x <= 300; x += 22) { c.beginPath(); c.moveTo(x + 60, 0); c.lineTo(x, 300); c.stroke(); }
+    c.restore();
+    c.strokeStyle = '#f5f0ff'; c.lineWidth = 6;
+    c.beginPath(); c.ellipse(120, 150, 112, 142, 0, 0, Math.PI * 2); c.stroke();
+  });
+
+  // ---------- popierinis lėktuvėlis ----------
+  tex(scene, 'paper_plane', 96, 52, (c) => {
+    shape(c, (p) => { p.moveTo(92, 8); p.lineTo(6, 22); p.lineTo(34, 30); p.closePath(); }, '#ffffff', 4);
+    shape(c, (p) => { p.moveTo(92, 8); p.lineTo(34, 30); p.lineTo(40, 46); p.closePath(); }, '#dcd6f0', 4);
   });
 
   // ---------- kreida ----------
