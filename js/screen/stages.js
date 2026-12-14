@@ -203,7 +203,7 @@ export const STAGES = {
     teacherRole: 'vairuotoja',
     roles: {
       kelyje: {
-        name: 'Adrianos kelyje', emoji: '🧍', desc: 'Stovi ant šaligatvio. Kai ekrane pasirodysi, mesk gniūžtę arba pritūpk, kad Adriana lengviau peršoktų!',
+        name: 'Adrianos kelyje', emoji: '🧍', desc: 'Tu stovi ant šaligatvio Adrianos kelyje. Kai ekrane pasirodysi, mesk į ją gniūžtę arba pritūpk, kad ji lengviau per tave peršoktų!',
         buttons: [
           { id: 'mesti', label: 'Mesti gniūžtę', emoji: '❄️', cd: 1500, ok: 'Skrenda!' },
           { id: 'tupti', label: 'Pritūpti', emoji: '🙇', cd: 1500, ok: 'Pritūpei!' },
@@ -217,7 +217,7 @@ export const STAGES = {
         ],
       },
       griovejas: {
-        name: 'Sniego senio griovėjas', emoji: '🦶', desc: 'Jūsų sniego senis per gražus. Sugriaukit jį!',
+        name: 'Sniego senio griovėjas', emoji: '🦶', desc: 'Draugų nulipdytas sniego senis per gražus - sugriauk jį!',
         buttons: [
           { id: 'spirti', label: 'Spirti', emoji: '🦶', cd: 900, ok: 'Bum!' },
           { id: 'juoktis', label: 'Juoktis', emoji: '😂', cd: 1500, ok: 'Cha cha!' },
@@ -231,10 +231,10 @@ export const STAGES = {
         ],
       },
       laukiantis: {
-        name: 'Laukia stotelėje', emoji: '🚏', desc: 'Sėdi stotelėje ir lauki Adrianos. Kai atvažiuos autobusas, įlipsit kartu!',
+        name: 'Laukiantis stotelėje', emoji: '🚏', desc: 'Tu sėdi stotelėje ir lauki Adrianos. Kai atvažiuos autobusas, įlipsite kartu!',
         buttons: [
           { id: 'laikrodis', label: 'Žiūrėti į laikrodį', emoji: '⌚', cd: 1500, ok: 'Tik-tak!' },
-          { id: 'skubek', label: 'Šaukti „Skubėk!“', emoji: '📣', cd: 1500, ok: 'Girdi!' },
+          { id: 'skubek', label: 'Šaukti „Skubėk!“', emoji: '📣', cd: 1500, ok: 'Adriana girdi!' },
         ],
       },
       vairuotoja: {
@@ -258,7 +258,7 @@ export const STAGES = {
     nr: 5,
     title: 'Mados šou Vingio estradoje',
     mission: 'NENUGRIŪK PODIUME',
-    teaser: 'Adriana eina podiumu pagal muziką. Plokite, fotografuokite - arba pūskite!', // telefone žemėlapio metu - apie ką misija
+    teaser: 'Adriana eina podiumu pagal muziką. Plokite, fotografuokite - arba pūskite vėją!', // telefone žemėlapio metu - apie ką misija
     // Visi ploja (plojimai ramina Adrianą), o antras mygtukas skiriasi:
     // fotografai (pozos metu nuotraukos skaičiuojamos), vėjas ir sniegas (trukdo).
     slots: [
@@ -277,21 +277,21 @@ export const STAGES = {
         ],
       },
       vejas: {
-        name: '', emoji: '💨', desc: 'Plok - Adrianai bus drąsiau! Arba pūsk - ar ji išsilaikys?',
+        name: '', emoji: '💨', desc: 'Plok - Adrianai bus drąsiau! Arba pūsk vėją - ar ji išsilaikys?',
         buttons: [
           { id: 'ploti', label: 'Ploti', emoji: '👏', cd: 700, ok: 'Bravo!' },
-          { id: 'vejas', label: 'Pūsti', emoji: '💨', cd: 2500, ok: 'Fiuuu!' },
+          { id: 'vejas', label: 'Pūsti vėją', emoji: '💨', cd: 2500, ok: 'Fiuuu!' },
         ],
       },
       sniegas: {
         name: '', emoji: '❄️', desc: 'Plok - Adrianai bus drąsiau! Arba paleisk sniegą - podiumas taps slidus.',
         buttons: [
           { id: 'ploti', label: 'Ploti', emoji: '👏', cd: 700, ok: 'Bravo!' },
-          { id: 'sniegas', label: 'Sniego patranka', emoji: '❄️', cd: 3000, ok: 'Slidu!' },
+          { id: 'sniegas', label: 'Paleisti sniegą', emoji: '❄️', cd: 3000, ok: 'Slidu!' },
         ],
       },
       komisija: {
-        name: 'Komisijos pirmininkė', emoji: '⭐', desc: '„Bravo!“ padrąsina Adrianą, o griežtas žvilgsnis ją sutrikdo. Pabaigoje parodysite balą.',
+        name: 'Komisijos pirmininkė', emoji: '⭐', desc: '„Bravo!“ padrąsina Adrianą, o griežtas žvilgsnis ją sutrikdo. Pabaigoje komisija skirs įvertinimą.',
         buttons: [
           { id: 'bravo', label: 'Bravo!', emoji: '🌟', cd: 5000, ok: 'Bravo!' },
           { id: 'zvilgsnis', label: 'Griežtas žvilgsnis', emoji: '🧐', cd: 6000, ok: 'Hmm...' },
@@ -317,28 +317,28 @@ export const STAGES = {
     teacherRole: 'dirigente',
     roles: {
       varpeliai: {
-        name: '', emoji: '🔔', desc: 'Tu groji orkestre - skambini varpeliais! Kai telefone užsidegs žalias užrašas „GROK!“ - spausk. Kol groja kiti - tyliai. Pabaigoje - nusilenk!',
+        name: '', emoji: '🔔', desc: 'Tu groji orkestre - skambini varpeliais! Kai mygtukas taps žalias - spausk! Kol groja kiti - tylėk. Pabaigoje - nusilenk!',
         buttons: [
           { id: 'groti', label: 'Skambinti varpeliais', emoji: '🔔', cd: 300, ok: 'Din din!' },
           { id: 'nusilenkti', label: 'Nusilenkti', emoji: '🙇', cd: 1500, ok: 'Bravo!' },
         ],
       },
       smuikai: {
-        name: '', emoji: '🎻', desc: 'Tu groji orkestre - grieži smuiku! Kai telefone užsidegs žalias užrašas „GROK!“ - spausk. Kol groja kiti - tyliai. Pabaigoje - nusilenk!',
+        name: '', emoji: '🎻', desc: 'Tu groji orkestre - grieži smuiku! Kai mygtukas taps žalias - spausk! Kol groja kiti - tylėk. Pabaigoje - nusilenk!',
         buttons: [
           { id: 'groti', label: 'Griežti smuiku', emoji: '🎻', cd: 300, ok: 'Lia lia!' },
           { id: 'nusilenkti', label: 'Nusilenkti', emoji: '🙇', cd: 1500, ok: 'Bravo!' },
         ],
       },
       bugnai: {
-        name: '', emoji: '🥁', desc: 'Tu groji orkestre - muši būgną! Kai telefone užsidegs žalias užrašas „GROK!“ - spausk. Kol groja kiti - tyliai. Pabaigoje - nusilenk!',
+        name: '', emoji: '🥁', desc: 'Tu groji orkestre - muši būgną! Kai mygtukas taps žalias - spausk! Kol groja kiti - tylėk. Pabaigoje - nusilenk!',
         buttons: [
           { id: 'groti', label: 'Mušti būgną', emoji: '🥁', cd: 300, ok: 'Bum bum!' },
           { id: 'nusilenkti', label: 'Nusilenkti', emoji: '🙇', cd: 1500, ok: 'Bravo!' },
         ],
       },
       trimitai: {
-        name: '', emoji: '🎺', desc: 'Tu groji orkestre - pūti trimitą! Kai telefone užsidegs žalias užrašas „GROK!“ - spausk. Kol groja kiti - tyliai. Pabaigoje - nusilenk!',
+        name: '', emoji: '🎺', desc: 'Tu groji orkestre - pūti trimitą! Kai mygtukas taps žalias - spausk! Kol groja kiti - tylėk. Pabaigoje - nusilenk!',
         buttons: [
           { id: 'groti', label: 'Pūsti trimitą', emoji: '🎺', cd: 300, ok: 'Tu tu!' },
           { id: 'nusilenkti', label: 'Nusilenkti', emoji: '🙇', cd: 1500, ok: 'Bravo!' },

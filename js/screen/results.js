@@ -1,3 +1,4 @@
+import { bodyText } from './fx.js';
 // Asmeninis rezultatas telefone po kiekvienos misijos.
 // Ekrane - visos klasės rezultatai, telefone - ką padarė būtent tu:
 // apdovanojimai (tie patys, kaip ekrane) ir 2-3 tavo skaičiai.
@@ -43,7 +44,7 @@ const DID = {
   'fotografas:ploti': '👏 Plojai',
   'fotografas:foto': '📸 Fotografavai',
   'vejas:ploti': '👏 Plojai',
-  'vejas:vejas': '💨 Pūtei',
+  'vejas:vejas': '💨 Pūtei vėją',
   'sniegas:ploti': '👏 Plojai',
   'sniegas:sniegas': '❄️ Paleidai sniegą',
   'komisija:bravo': '🌟 „Bravo!“',
@@ -75,6 +76,22 @@ export const sec = (ms, d = 1) => `${(ms / 1000).toFixed(d).replace('.', ',')} s
 // Geriausias pagal skaičių (tas pats, kas rodomas ekrane): [stat, n] arba undefined.
 export const bestOf = (stats, fn) => [...stats.values()].map((x) => [x, typeof fn === 'string' ? (x.counts[fn] || 0) : fn(x)])
   .filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1])[0];
+
+// Rezultatų lentelė ekrane: pirma eilutė (bendri skaičiai) + apdovanojimai.
+// Iki 5 apdovanojimų - vienu stulpeliu, daugiau - dviem (kad būtų paminėtos visos rolės).
+export function resultRows(scene, box, first, awardRows) {
+  const fit = (t, max) => { if (t.width > max) t.setScale(max / t.width); return t; };
+  if (first) box.add(fit(bodyText(scene, 0, -150, first[0], 30, first[1]), 1180));
+  if (awardRows.length <= 5) {
+    awardRows.forEach(([r, c], i) => box.add(fit(bodyText(scene, 0, -86 + i * 52, r, 30, c), 1180)));
+    return;
+  }
+  const half = Math.ceil(awardRows.length / 2);
+  awardRows.forEach(([r, c], i) => {
+    const col = i < half ? -1 : 1;
+    box.add(fit(bodyText(scene, col * 300, -90 + (i % half) * 46, r, 24, c), 580));
+  });
+}
 
 // Siunčia rezultatus telefonams.
 //   head, ok - antraštė (kaip ekrane); headFor(p, role) - kitokia antraštė konkrečiam vaikui: [tekstas, ok]

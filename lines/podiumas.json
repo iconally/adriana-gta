@@ -3,7 +3,7 @@
     "Patarimas: spausk tą rodyklę, kuri pasiekia apskritimą - ← → ↑ ↓.",
     "Patarimas: plojimai padeda Adrianai išsilaikyti. Vėjas ir sniegas - trukdo!",
     "Patarimas: podiumo gale - POZA! Fotografai, ruoškit telefonus.",
-    "Patarimas: nesiskubink - tikros manekenės eina pagal muziką."
+    "Patarimas: neskubėk - tikros manekenės eina pagal muziką."
   ],
   "start": [
     "Muzika! Podiumas tavo, Adriana!",
@@ -22,7 +22,7 @@
     "Ritmas, ritmas!"
   ],
   "stumble": [
-    "Oi! Suklupo... bet atsistoja!",
+    "Oi! Suklupo... bet jau stojasi!",
     "Bum! Nieko tokio - šypsomės ir einam!",
     "Net žvaigždės kartais suklumpa!"
   ],
@@ -38,7 +38,7 @@
   ],
   "clap": [
     "Visi ploja!",
-    "Plojimai griaudi!",
+    "Griaudi plojimai!",
     "Žiūrovai palaiko Adrianą!"
   ],
   "pose": [

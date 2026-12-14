@@ -2,7 +2,7 @@
   "intro": [
     "Patarimas: autobusas niekada nelaukia. Niekada.",
     "Patarimas: balos gilesnės, nei atrodo.",
-    "Patarimas: sniego senis - ne kliūtis. Bet vis tiek šok.",
+    "Patarimas: sniego senio neapeisi - teks peršokti!",
     "Patarimas: draugai mėgsta pastoti kelią.",
     "Patarimas: jei skrenda gniūžtė - pritūpk (↓)."
   ],
@@ -21,7 +21,7 @@
   "trip_puddle": [
     "Kas čia padėjo tą balą?!",
     "Batai šlapi. Nuotaika - ne.",
-    "Pliumpt! Pliūškė."
+    "Pliumpt! Tiesiai į balą."
   ],
   "trip_friend": [
     "{vardas} pastojo kelią!",
@@ -60,7 +60,7 @@
   ],
   "snow_tree": [
     "{vardas} pataikė į eglutę!",
-    "Eglutė gavo gniūžtę. Ačiū, kad ne Adriana."
+    "Eglutė gavo gniūžtę. Gerai, kad ne Adriana."
   ],
   "snow_lamp": [
     "{vardas} pataikė į žibintą!",
@@ -117,7 +117,7 @@
   ],
   "watch": [
     "Vėluoji!",
-    "Jau 8:01!",
+    "Būrelis tuoj prasidės!",
     "Tik-tak!"
   ],
   "laugh": [

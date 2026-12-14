@@ -304,6 +304,8 @@ function render() {
     const locked = !!(s.locks && id in s.locks && s.locks[id] !== state.pid);
     btn.classList.toggle('off', !live || locked);
     btn.classList.toggle('locked', locked);
+    // „karštas“ mygtukas - žalias ir pulsuoja (pvz. koncerte, kai tavo grupės eilė groti)
+    btn.classList.toggle('hot', !!(mine && mine.hot === id && s.phase === 'play'));
   }
   ui.show('s-role');
 }

@@ -38,17 +38,24 @@ const W = { miss: 22, foot: 12, fast: 14, perfect: -6, good: -2, clap: -3, wind:
 const FALL_MS = 1500;
 const TRACK = { x0: 560, x1: 1360, y: 140, target: 650, px: 150 };
 const JURY = { x: 1745, y: 806 };
-// Vietos abipus podiumo: priekinės eilės ir arčiau podiumo - pirmiau.
+// Vietos abipus podiumo - ne tvarkingomis eilėmis, o kaip minia: kiekvienas šiek tiek
+// arčiau ar toliau, tarpai nevienodi, vaikai sustoja atsitiktine tvarka.
 // Priekyje dešinėje mažiau vietų - ten komisijos stalas.
-const SEATS = [];
-for (const [u, left, right] of [[0.84, 4, 2], [0.54, 3, 3], [0.24, 3, 3]]) {
-  const s = 0.5 + 0.4 * u;
-  for (let col = 0; col < Math.max(left, right); col++) {
-    for (const side of [-1, 1]) {
-      if (col >= (side < 0 ? left : right)) continue;
-      SEATS.push({ x: 960 + side * (runwayHW(u) + 68 * s + col * 150 * s), ground: runwayY(u) + 8, s, side });
+function makeSeats() {
+  const out = [];
+  for (const [u0, left, right] of [[0.84, 4, 2], [0.54, 3, 3], [0.24, 3, 3]]) {
+    for (let col = 0; col < Math.max(left, right); col++) {
+      for (const side of [-1, 1]) {
+        if (col >= (side < 0 ? left : right)) continue;
+        const u = Math.min(0.9, Math.max(0.16, u0 + (Math.random() - 0.5) * 0.2));
+        const s = 0.5 + 0.4 * u;
+        const gap = (Math.random() - 0.3) * 50 * s;
+        out.push({ x: 960 + side * (runwayHW(u) + 68 * s + col * 150 * s + gap), ground: runwayY(u) + 8, s, side });
+      }
     }
   }
+  // priekinės vietos pirmiau (kad mažai vaikų - stovėtų arčiau), bet viduje - sumaišytos
+  return out.map((v) => ({ v, k: v.s + Math.random() * 0.12 })).sort((a, b) => b.k - a.k).map((x) => x.v);
 }
 
 const rand = (a, b) => a + Math.random() * (b - a);
@@ -121,6 +128,7 @@ export class PodiumasScene extends Phaser.Scene {
     this.elapsed = 0;
     this.stats = new Map();
     this.seats = new Map(); // pid -> žiūrovas
+    this.SEATS = makeSeats(); // kas kartą kitokia minia
     this.autoplay = !!this.autoplay;
 
     this.add.image(960, 540, 'show_bg').setDepth(-100);
@@ -138,7 +146,7 @@ export class PodiumasScene extends Phaser.Scene {
       mission: STAGE.mission,
       title: STAGE.title,
       tip: A.lines.pick('podiumas', 'intro'),
-      controls: 'Adriana: spausk rodyklę, kuri ateina (← → ↑ ↓), pagal muziką, gale - TARPAS (poza).   Visi: plokit!',
+      controls: 'Adriana: spausk atkeliaujančią rodyklę (← → ↑ ↓) pagal muziką, podiumo gale - TARPAS (poza).   Visi: plokite!',
     });
     this.card.setDepth(1900);
 
@@ -491,22 +499,22 @@ export class PodiumasScene extends Phaser.Scene {
     ];
     const best = (k) => all.map((x) => [x, x.counts[k] || 0]).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1])[0];
     const foto = best('foto');
-    if (foto) rows.push([`Daugiausiai nuotraukų: ${foto[0].name} (${foto[1]})`, C.green]);
+    if (foto) rows.push([`Daugiausiai fotografavo: ${foto[0].name} (${foto[1]})`, C.green]);
     const clap = best('ploti');
     if (clap) rows.push([`Garsiausiai plojo: ${clap[0].name} (${clap[1]})`, C.yellow]);
     const wind = best('vejas');
-    if (wind) rows.push([`Stipriausias vėjas: ${wind[0].name} (${wind[1]})`, C.teal]);
+    if (wind) rows.push([`Stipriausiai pūtė: ${wind[0].name} (${wind[1]})`, C.teal]);
     const sn = best('sniegas');
-    if (sn) rows.push([`Daugiausiai sniego: ${sn[0].name} (${sn[1]})`, '#f1e6ff']);
+    if (sn) rows.push([`Daugiausiai sniego paleido: ${sn[0].name} (${sn[1]})`, '#f1e6ff']);
     phoneResult(this, {
       head: `BALAS: ${this.fmtScore(this.scoreVal)} / 10`,
       presses: false, // skaičiai - tie patys, kaip ekrane
       rows: (p, st, role) => (STAGE.roles[role]?.buttons || []).map((b) => st?.counts[b.id] && [did(role, b), st.counts[b.id]]),
       awards: [
-        foto && [foto[0].pid, '📸', 'Daugiausiai nuotraukų!'],
+        foto && [foto[0].pid, '📸', 'Daugiausiai fotografavai!'],
         clap && [clap[0].pid, '👏', 'Garsiausiai plojai!'],
-        wind && [wind[0].pid, '💨', 'Stipriausias vėjas!'],
-        sn && [sn[0].pid, '❄️', 'Daugiausiai sniego!'],
+        wind && [wind[0].pid, '💨', 'Stipriausiai pūtei!'],
+        sn && [sn[0].pid, '❄️', 'Daugiausiai sniego paleidai!'],
       ],
     });
     rows.slice(0, 6).forEach(([r, c], i) => box.add(bodyText(this, 0, -150 + i * 54, r, 30, c)));
@@ -683,16 +691,17 @@ export class PodiumasScene extends Phaser.Scene {
   addKid(player) {
     if (this.seats.has(player.pid)) return null;
     const used = new Set([...this.seats.values()].map((v) => v.seat));
-    const seat = SEATS.findIndex((_, i) => !used.has(i));
+    if (!this.SEATS) this.SEATS = makeSeats();
+    const seat = this.SEATS.findIndex((_, i) => !used.has(i));
     if (seat < 0) return null;
-    const S = SEATS[seat];
+    const S = this.SEATS[seat];
     const y = S.ground - 64 * S.s;
     const box = this.add.container(S.x, y).setScale(S.s).setDepth(S.ground);
     const body = this.add.image(0, 64, 'kid_body').setOrigin(0.5, 1).setTint(tintOf(player.name));
     const key = this.textures.exists(avatarKey(player.name)) ? avatarKey(player.name) : 'dot';
     const head = this.add.image(0, -110, key).setDisplaySize(96, 96);
     box.add([body, head]);
-    const tag = bodyText(this, S.x, S.ground + 14 * S.s, player.name, Math.round(27 * S.s), C.yellow).setDepth(S.ground + 1);
+    const tag = bodyText(this, S.x, S.ground + 14 * S.s, player.name, Math.round(27 * S.s), C.yellow).setDepth(940); // vardai virš minios (bet po misijos kortele)
     const v = { box, body, head, tag, name: player.name, pid: player.pid, x: S.x, y, s: S.s, side: S.side, seat };
     this.seats.set(player.pid, v);
     return v;

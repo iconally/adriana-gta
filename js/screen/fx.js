@@ -111,7 +111,7 @@ export function snow(scene, depth = 700) {
 // Misijos įžanga ("loading screen").
 // Užduotis didžiosiomis ("NURAMINK BROLIUKUS") -> sakinio pradžia ("Nuramink broliukus").
 export function sentence(s) {
-  const t = String(s || '').toLowerCase();
+  const t = String(s || '').toLowerCase().replace(/kalėd/g, 'Kalėd'); // Kalėdos - visada didžiąja
   return t.charAt(0).toUpperCase() + t.slice(1);
 }
 

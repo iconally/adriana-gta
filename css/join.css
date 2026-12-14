@@ -109,6 +109,8 @@ select {
 .buttons.row3 .act .emo { font-size: 50px; }
 .act:active { transform: translateY(5px); box-shadow: 0 2px 0 #000; }
 .act.off { filter: grayscale(.8) brightness(.6); }
+.act.hot { background: linear-gradient(180deg, #3ddc84, #139a52); animation: hotpulse .55s ease-in-out infinite alternate; }
+@keyframes hotpulse { from { transform: scale(1); } to { transform: scale(1.04); } }
 .act .emo { font-size: 44px; text-shadow: none; }
 .act .cd { position: absolute; left: 0; bottom: 0; height: 8px; width: 100%; background: var(--yellow); transform-origin: left; transform: scaleX(0); }
 .act .ok { position: absolute; top: 6px; right: 12px; font: 700 15px Rubik, sans-serif; text-shadow: none; opacity: 0; }

@@ -1,8 +1,8 @@
 {
   "intro": [
     "Adriana skambina rojaliu! Spausk klavišą, užrašytą ant šviečiančios natos.",
-    "Eilė: rojalis, būgnai, rojalis, trimitai, rojalis, smuikai, rojalis, varpeliai - ir finalas!",
-    "Patarimas: orkestre groja tik ta grupė, kurios telefonas žalias!",
+    "Groja paeiliui: rojalis, būgnai, rojalis, trimitai, rojalis, smuikai, rojalis, varpeliai - ir finalas!",
+    "Patarimas: groja tik tie, kurių mygtukas žalias!",
     "Patarimas: A S D F G - tai do re mi fa sol."
   ],
   "start": [
@@ -15,7 +15,7 @@
     "Rojalis pradeda!"
   ],
   "wrong": [
-    "Ups! Ne ta nata - pabandyk dar.",
+    "Ups! Ne ta nata - pabandyk dar kartą.",
     "Plumpt! Žiūrėk į geltoną kortelę.",
     "Beveik! Spausk šviečiantį klavišą."
   ],
@@ -24,7 +24,7 @@
     "{Grupe}, jūsų eilė!"
   ],
   "sour": [
-    "Kažkas groja ne savo metu!",
+    "Kažkas groja ne laiku!",
     "Netikra nata! Kas čia?",
     "Ššš... ne jūsų eilė!"
   ],

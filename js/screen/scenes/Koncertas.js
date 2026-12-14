@@ -133,7 +133,7 @@ export class KoncertasScene extends Phaser.Scene {
       mission: STAGE.mission,
       title: STAGE.title,
       tip: A.lines.pick('koncertas', 'intro'),
-      controls: 'Adriana - rojalis: spausk šviečiančios natos klavišą (A S D F G).   Orkestras: grok, kai telefonas žalias!',
+      controls: 'Adriana skambina rojaliu: spausk šviečiančios natos klavišą (A S D F G).   Orkestras: grokite, kai jūsų mygtukas žalias!',
     });
     this.card.setDepth(1900);
 
@@ -392,9 +392,9 @@ export class KoncertasScene extends Phaser.Scene {
     const hit = best('taiku');
     if (hit) rows.push([`Daugiausiai pataikė į natas: ${hit[0].name} (${hit[1]})`, C.green]);
     const sour = best('netikra');
-    if (sour) rows.push([`${gx(sour[0].name, 'Nekantriausias muzikantas', 'Nekantriausia muzikantė')}: ${sour[0].name} (${sour[1]})`, C.red]);
+    if (sour) rows.push([`Dažniausiai grojo ne laiku: ${sour[0].name} (${sour[1]})`, C.red]);
     const bow = best('nusilenkti');
-    if (bow) rows.push([`${gx(bow[0].name, 'Mandagiausias muzikantas', 'Mandagiausia muzikantė')}: ${bow[0].name} (${bow[1]})`, '#f1e6ff']);
+    if (bow) rows.push([`Daugiausiai nusilenkė: ${bow[0].name} (${bow[1]})`, '#f1e6ff']);
     const host = this.A.host;
     phoneResult(this, {
       head: `PUBLIKA: ${this.stars()}`,
@@ -409,8 +409,8 @@ export class KoncertasScene extends Phaser.Scene {
       awards: [
         ...(bestSec ? host.list().filter((p) => host.roles[p.pid] === bestSec).map((p) => [p.pid, SECTIONS[bestSec].emoji, 'Tavo grupė grojo geriausiai!']) : []),
         hit && [hit[0].pid, '🎯', 'Daugiausiai pataikei į natas!'],
-        sour && [sour[0].pid, '😜', gx(sour[0].name, 'Nekantriausias muzikantas!', 'Nekantriausia muzikantė!')],
-        bow && [bow[0].pid, '🙇', gx(bow[0].name, 'Mandagiausias muzikantas!', 'Mandagiausia muzikantė!')],
+        sour && [sour[0].pid, '😜', 'Dažniausiai grojai ne laiku!'],
+        bow && [bow[0].pid, '🙇', 'Daugiausiai nusilenkei!'],
       ],
     });
     rows.slice(0, 6).forEach(([r, c], i) => box.add(bodyText(this, 0, -150 + i * 54, r, 30, c)));
@@ -462,8 +462,8 @@ export class KoncertasScene extends Phaser.Scene {
     const by = {};
     for (const p of host.list()) {
       const r = host.roles[p.pid];
-      if (host.isTeacher(p.name)) by[p.pid] = { text: tutti ? 'Diriguok: groja VISI!' : `Diriguok: groja ${S.short}`, tone: 'go' };
-      else if (this.isCued(r)) by[p.pid] = { text: `GROK! ${SECTIONS[r].emoji} Tavo eilė!`, tone: 'go', holder: true };
+      if (host.isTeacher(p.name)) by[p.pid] = { text: tutti ? 'Diriguokite: groja VISI!' : `Diriguokite: groja ${S.short}`, tone: 'go' };
+      else if (this.isCued(r)) by[p.pid] = { text: `GROK! ${SECTIONS[r].emoji} Tavo eilė!`, tone: 'go', holder: true, hot: 'groti' };
       else by[p.pid] = { text: `Tyliai - groja ${S ? S.short : 'kiti'}`, tone: 'wait' };
     }
     host.setStatus(null, by);
@@ -650,7 +650,7 @@ export class KoncertasScene extends Phaser.Scene {
 
   makeHud() {
     const D = 1800;
-    fitW(headText(this, 40, 54, STAGE.title.toUpperCase(), 46, C.yellow).setOrigin(0, 0.5).setDepth(D), 720);
+    fitW(headText(this, 40, 54, STAGE.title.toUpperCase(), 46, C.yellow).setOrigin(0, 0.5).setDepth(D), 600); // ilgas pavadinimas - kad neužliptų ant „ADRIANA, GROK!“
     this.phraseText = bodyText(this, 40, 108, `Frazė 1/${PHRASES.length}  ${'○'.repeat(PHRASES.length)}`, 30, C.yellow).setOrigin(0, 0.5).setDepth(D);
     this.mistakeText = bodyText(this, 40, 142, 'Klaidos: 0', 26, '#f1e6ff').setOrigin(0, 0.5).setDepth(D);
     bodyText(this, 1880, 40, 'Orkestro darna', 24, '#f1e6ff').setOrigin(1, 0.5).setDepth(D);

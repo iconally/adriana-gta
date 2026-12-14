@@ -13,7 +13,7 @@ import { Tribune, avatarKey } from '../tribune.js';
 import { STAGES } from '../stages.js';
 import { BUS_WINDOWS, BUS_DOOR, BUS_H } from '../art.js';
 import { shuffle, isBoy, GIRL_COLORS, BOY_COLORS, gx } from '../../common.js';
-import { phoneResult, did } from '../results.js';
+import { phoneResult, did, resultRows } from '../results.js';
 
 const STAGE = STAGES.autobusas;
 const GROUND = 862; // Adrianos pėdų linija
@@ -24,7 +24,7 @@ const RUN_SPEED = 560;
 const GOAL_DIST = RUN_SPEED * 26; // ~26 s bėgimo (buvo 34 - per ilga)
 const TIME_LIMIT = 32;
 const MAX_BONUS = 5;
-const DOOR_PRESSES_PER_SEC = 3;
+const DOOR_PRESSES_PER_SEC = 1; // kiekvienas paspaudimas - iškart +1 s (iš viso ne daugiau MAX_BONUS)
 const BUS_Y = GROUND - BUS_H + 6;
 const YARD_Y = 792; // kiemo vaikų pėdos
 const KID_S = 0.58; // kiemo vaikų mastelis (toliau)
@@ -471,7 +471,7 @@ export class BusScene extends Phaser.Scene {
     if (w.hp <= 0) {
       w.done += 1;
       w.rebuildAt = this.time.now + 3500;
-      floatText(this, YARD.griovejas.prop, YARD_Y - 120, 'SUGRIAUTA!', { color: C.orange, size: 30 });
+      floatText(this, YARD.griovejas.prop, YARD_Y - 120, 'SUGRIAUTAS!', { color: C.orange, size: 30 });
       this.maybeSub(this.A.lines.pick('autobusas', 'destroyed'), C.orange, 1500);
     }
   }
@@ -787,16 +787,23 @@ export class BusScene extends Phaser.Scene {
     box.add(headText(this, 0, -235, ok ? 'SPĖJO!' : 'BEVEIK SPĖJO!', 80, ok ? C.yellow : C.orange));
 
     const all = [...this.stats.values()];
-    const best = (fn) => all.map((x) => [x, fn(x)]).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1])[0];
-    const rows = [
-      [`Laikas: ${this.elapsed.toFixed(1).replace('.', ',')} s   ·   Kliūtys: ${this.trips}   ·   Durų laikytojai: +${this.bonus} s`, C.white],
-    ];
-    const sniper = best((x) => x.hits);
-    if (sniper) rows.push([`${gx(sniper[0].name, 'Taikliausias metikas', 'Taikliausia metikė')}: ${sniper[0].name} (${sniper[1]})`, C.teal]);
-    const skater = best((x) => (x.counts.ciuozti || 0) + (x.counts.griuti || 0));
-    if (skater) rows.push([`Ledo žvaigždė: ${skater[0].name} (${skater[1]})`, C.teal]);
-    const loud = best((x) => x.counts.skubek || 0);
-    if (loud) rows.push([`Garsiausiai šaukė: ${loud[0].name} (${loud[1]})`, C.teal]);
+    const roleOf = (x) => this.A.host.roles[x.pid];
+    // geriausias tarp tam tikros rolės vaikų
+    const best = (role, fn) => all.filter((x) => !role || roleOf(x) === role).map((x) => [x, fn(x)])
+      .filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1])[0];
+    const n = (x, ...k) => k.reduce((s, key) => s + (x.counts[key] || 0), 0);
+    const first = [`Laikas: ${this.elapsed.toFixed(1).replace('.', ',')} s   ·   Suklupo: ${this.trips} k.   ·   Durų laikytojai: +${this.bonus} s`, C.white];
+    // Apdovanojimai - po vieną kiekvienai rolei, kad paminėti būtų visi.
+    const A = [
+      [best('kelyje', (x) => x.hits), '🎯', (nm) => gx(nm, 'Taikliausias metikas', 'Taikliausia metikė')],
+      [best('kelyje', (x) => n(x, 'tupti')), '🙇', () => 'Daugiausiai pritūpė', () => 'Daugiausiai pritūpei!'],
+      [best('lipdytojas', (x) => n(x, 'lipdyti')), '⛄', (nm) => gx(nm, 'Geriausias lipdytojas', 'Geriausia lipdytoja')],
+      [best('griovejas', (x) => n(x, 'spirti')), '🦶', (nm) => gx(nm, 'Didžiausias griovėjas', 'Didžiausia griovėja')],
+      [best('ciuozejas', (x) => n(x, 'ciuozti', 'griuti')), '⛸️', () => 'Ledo žvaigždė'],
+      [best('laukiantis', (x) => n(x, 'skubek', 'laikrodis')), '📣', () => 'Nekantriausiai laukė', () => 'Nekantriausiai laukei!'],
+      [best('keleivis', (x) => n(x, 'mojuoti', 'duris')), '🚌', (nm) => gx(nm, 'Aktyviausias keleivis', 'Aktyviausia keleivė')],
+    ].filter(([b]) => b);
+    const awardRows = A.map(([b, , title]) => [`${title(b[0].name)}: ${b[0].name} (${b[1]})`, C.teal]);
     phoneResult(this, {
       head: ok ? 'SPĖJO!' : 'BEVEIK SPĖJO!', ok,
       presses: false, // skaičiai - tie patys, kaip ekrane
@@ -809,13 +816,9 @@ export class BusScene extends Phaser.Scene {
         for (const b of STAGE.roles[role]?.buttons || []) if (b.id !== 'mesti' && c[b.id]) out.push([did(role, b), c[b.id]]);
         return out;
       },
-      awards: [
-        sniper && [sniper[0].pid, '🎯', gx(sniper[0].name, 'Taikliausias metikas!', 'Taikliausia metikė!')],
-        skater && [skater[0].pid, '⛸️', 'Ledo žvaigždė!'],
-        loud && [loud[0].pid, '📣', 'Garsiausiai šaukei!'],
-      ],
+      awards: A.map(([b, em, title, phone]) => [b[0].pid, em, phone ? phone(b[0].name) : `${title(b[0].name)}!`]),
     });
-    rows.slice(0, 5).forEach(([r, c], i) => box.add(bodyText(this, 0, -130 + i * 56, r, 30, c)));
+    resultRows(this, box, first, awardRows);
     const next = headText(this, 0, 240, 'ENTER - TOLIAU', 48, C.white);
     this.tweens.add({ targets: next, alpha: 0.3, yoyo: true, repeat: -1, duration: 650 });
     box.add(next);
