@@ -36,6 +36,10 @@ function tintOf(name) {
   return colors[h % colors.length];
 }
 const andList = (names) => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} ir ${names[names.length - 1]}`);
+// Tempas: kad vaikai spėtų perskaityti vardus ir užrašus.
+const SLOW = 0.85;                       // visų dublių judesių greitis (1 - pradinis)
+const CLAP_MS = 1500, CLAP_SUB_MS = 1000; // kiek matosi klaptukas su vardais
+const CAP_MS = 2800, CAP_SUB_MS = 2400;   // kiek matosi sustingęs kadras su užrašu
 const CONFETTI = [0xff3ea5, 0x2de2e6, 0xffd23f, 0x3ddc84, 0x8a5cff, 0xff9a3c];
 
 export class DubliaiScene extends Phaser.Scene {
@@ -54,6 +58,8 @@ export class DubliaiScene extends Phaser.Scene {
     this.run = 0;
     this.idx = -1;
     this.musicOff = false;
+    this.time.timeScale = SLOW;
+    this.tweens.timeScale = SLOW;
 
     const kb = this.input.keyboard;
     kb.on('keydown-ENTER', () => this.onEnter());
@@ -111,6 +117,7 @@ export class DubliaiScene extends Phaser.Scene {
     if (m) {
       this.audio = new Audio(m.url);
       this.audio.volume = 0.85;
+      this.audio.loop = true; // jei daina trumpesnė už dublius
       this.audio.play().catch(() => { this.audio = null; this.synth(); });
     } else this.synth();
   }
@@ -176,11 +183,11 @@ export class DubliaiScene extends Phaser.Scene {
     const shot = this.shots[i];
     this.clearStage();
     this.mode = 'play';
-    this.T0 = shot.sub ? 560 : 860;
+    this.T0 = (shot.sub ? CLAP_SUB_MS : CLAP_MS) + 160;
     const dur = shot.fn.call(this, shot.who);
     const names = shot.who.filter(Boolean);
     this.clapper(shot.label, andList(names), shot.sub);
-    this.at(this.T0 + dur, () => this.freeze(shot.cap, () => this.next(i + 1), shot.sub ? 1100 : 1350));
+    this.at(this.T0 + dur, () => this.freeze(shot.cap, () => this.next(i + 1), shot.sub ? CAP_SUB_MS : CAP_MS));
   }
 
   // ---------------- bendri elementai ----------------
@@ -215,7 +222,7 @@ export class DubliaiScene extends Phaser.Scene {
     box.add([board, top, lab, who]);
     const tIn = sub ? 150 : 220;
     const tClap = sub ? 220 : 380;
-    const tOut = sub ? 420 : 700;
+    const tOut = sub ? CLAP_SUB_MS : CLAP_MS;
     this.tweens.add({ targets: box, y: 540, duration: tIn, ease: 'Quad.Out' });
     this.at(tClap, () => {
       this.tweens.add({ targets: top, angle: 0, duration: 70, ease: 'Quad.In' });
