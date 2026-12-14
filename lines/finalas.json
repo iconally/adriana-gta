@@ -1,6 +1,6 @@
 {
   "intro": [
-    "Patarimas: kiekvienas pakabina savo žaisliuką - jame jo veidas!",
+    "Patarimas: kiekvienas pakabina savo žaisliuką - ant jo vardo raidė!",
     "Patarimas: Adriana, spausk TARPĄ, kai dronas su žvaigžde bus virš eglės viršūnės.",
     "Patarimas: kai ekrane pasirodys „DABAR!“ - visi kartu spauskite „ĮŽIEBK!“",
     "Patarimas: kuo daugiau vaikų paspaus kartu, tuo ryškiau švies eglė."
@@ -15,17 +15,17 @@
   ],
   "star_miss": [
     "Oi, pro šalį! Dronas atneš kitą žvaigždę.",
-    "Beveik! Bandyk dar!"
+    "Beveik! Bandyk dar kartą!"
   ],
   "auto_star": [
     "Dronas pats nuleido žvaigždę - laikas bėga!"
   ],
   "ready": [
-    "Eglė papuošta! {mokytoja|s}, spauskite 3-2-1!",
+    "{mokytoja|s}, spauskite „3-2-1“!",
     "Visi pasiruošę? 3-2-1!"
   ],
   "retry": [
-    "Dar kartą - visi kartu!",
+    "Ne visi spėjo - bandom dar kartą!",
     "Beveik! Bandom dar kartą!"
   ],
   "lit": [
@@ -33,7 +33,7 @@
     "Kokia graži eglė!"
   ],
   "music": [
-    "{mokytoja}: muzika! 🎶"
+    "{mokytoja} įjungė muziką! 🎶"
   ],
   "photo": [
     "Visi į nuotrauką! 📸",

@@ -123,6 +123,9 @@ function showPhoto(url) {
   box.hidden = false;
   box.scrollTop = 0;
   $('photo-close').onclick = () => { box.hidden = true; };
+  $('photo-hint').textContent = state.me?.teacher
+    ? 'Jei nepavyksta išsaugoti - ilgai paspauskite nuotrauką ir pasirinkite „Išsaugoti“.'
+    : 'Jei nepavyksta išsaugoti - ilgai paspausk nuotrauką ir pasirink „Išsaugoti“.';
   // „Dalintis“ - tik jei telefonas moka dalintis failais
   const share = $('photo-share');
   share.hidden = true;
@@ -229,16 +232,23 @@ function onClaimed(d) {
     $('date-err').textContent = errs[d.err] || 'Nepavyko. Pabandyk dar kartą.';
     return;
   }
-  state.me = { pid: state.pid, token: d.token, name: d.name, avatar: d.avatar };
+  state.me = { pid: state.pid, token: d.token, name: d.name, avatar: d.avatar, teacher: !!d.teacher };
   state.store.setItem(`agta.me.${room}`, JSON.stringify({ token: d.token, name: d.name }));
   $('me-avatar').src = d.avatar || '';
   $('role-avatar').src = d.avatar || '';
   $('me-name').textContent = d.name;
   $('role-me').textContent = d.name;
-  $('wait-text').textContent = 'Tu prisijungei! Žiūrėk į ekraną - ten tavo avataras.';
+  $('wait-text').textContent = d.teacher ? 'Jūs prisijungėte! Žiūrėkite į ekraną - ten jūsų avataras.' : 'Tu prisijungei! Žiūrėk į ekraną - ten tavo avataras.';
   ui.show('s-wait');
   buzz([40, 40, 40]);
   if (state.sync) setTimeout(render, 1200);
+}
+
+// Mokytojai - „jūs“ forma bendrose žinutėse (ekranas jas siunčia visiems vienodai).
+const JUS = [['Žiūrėk į', 'Žiūrėkite į'], ['Šypsokis', 'Šypsokitės'], ['tavo telefone', 'jūsų telefone']];
+function jus(text) {
+  if (!state.me?.teacher || !text) return text;
+  return JUS.reduce((t, [a, b]) => t.split(a).join(b), text);
 }
 
 // ---------------- rolė ir mygtukai ----------------
@@ -252,7 +262,7 @@ function render() {
   if (s.phase === 'result' && renderResult(s)) return;
   state.lastResKey = '';
   if (s.phase === 'result' || !role) {
-    $('wait-text').textContent = s.phase === 'result' ? 'Misija baigta! Žiūrėk į ekraną.' : 'Žiūrėk į ekraną!';
+    $('wait-text').textContent = jus(s.phase === 'result' ? 'Misija baigta! Žiūrėk į ekraną.' : 'Žiūrėk į ekraną!');
     $('me-name').textContent = state.me.name;
     ui.show('s-wait');
     state.lastRoleKey = '';
@@ -274,11 +284,15 @@ function render() {
     buzz(60);
   }
   const live = s.phase === 'play' || s.phase === 'lobby';
-  $('role-state').textContent = {
+  $('role-state').textContent = (state.me?.teacher ? {
+    lobby: 'Laukiam pradžios. Galite pasisveikinti!',
+    intro: 'Tuoj prasidės! Pasiruoškite...',
+    play: 'Spauskite!',
+  } : {
     lobby: 'Laukiam pradžios. Gali pasisveikinti!',
     intro: 'Tuoj prasidės! Pasiruošk...',
     play: 'Spausk!',
-  }[s.phase] || '';
+  })[s.phase] || '';
   $('role-state').className = `state ${s.phase}`;
   // žemėlapio metu - kita misija vietoj laukiamojo kortelės
   const map = s.info?.map;
@@ -291,7 +305,7 @@ function render() {
   const mine = st ? (st.by && state.pid in st.by ? st.by[state.pid] : st.all) : null;
   const box = $('status');
   if (mine && mine.text && s.phase === 'play') {
-    box.textContent = mine.text;
+    box.textContent = jus(mine.text);
     box.className = `status ${mine.tone || ''}`;
     box.hidden = false;
     if (mine.holder && !state.wasHolder) buzz([150, 60, 150]);
@@ -384,7 +398,7 @@ function renderResult(s) {
       box.appendChild(r);
     }
   }
-  $('res-foot').textContent = res.foot || '';
+  $('res-foot').textContent = jus(res.foot || '');
   ui.show('s-result');
   if (mine.aw.length) { confetti(); buzz([80, 60, 80, 60, 200]); } else buzz(60);
   return true;

@@ -118,7 +118,7 @@ export class RobotasScene extends Phaser.Scene {
       mission: STAGE.mission,
       title: `${STAGE.title} - programavimo būrelis prie Baltojo tilto`,
       tip: A.lines.pick('robotas', 'intro'),
-      controls: 'Klasė: kask savo pusnį telefone (❄️ 8 kartus) - kol neišvalytos visos, robotas eglės nepasieks!   Adriana: ← ↑ → ↓ - kodas, BACKSPACE - trinti, TARPAS - ▶ paleisti.',
+      controls: 'Klasė: kask savo pusnį telefone (❄️ 8 kartus).   Adriana: ← ↑ → ↓ - kodas, BACKSPACE - trinti, TARPAS - ▶ paleisti.',
     });
     this.card.setDepth(1900);
 
@@ -264,9 +264,9 @@ export class RobotasScene extends Phaser.Scene {
     for (const p of this.piles) {
       if (p.cleared) by[p.pid] = { text: p.byTeacher ? 'Tavo pusnį išvalė mokytoja. Leisk fejerverkus! 🎆' : 'Tavo pusnis išvalyta! ✅ Leisk fejerverkus 🎆', tone: 'go' };
       else if (p.helpUntil) by[p.pid] = { text: '⏳ Kask greičiau! Mokytoja padės po 5 s', tone: 'go', holder: true };
-      else by[p.pid] = { text: `Kask savo pusnį! ❄️ Spausk „Kasti“ ${DIG_HITS} kartus`, tone: 'go', holder: !p.hits };
+      else by[p.pid] = { text: `Kask savo pusnį! ❄️ Spausk „Kasti!“ ${DIG_HITS} kartus`, tone: 'go', holder: !p.hits };
     }
-    for (const p of host.list()) if (host.isTeacher(p.name)) by[p.pid] = { text: `Liko pusnių: ${left} iš ${this.piles.length} · 🧹 Padėti tam, kas nekasa`, tone: 'go' };
+    for (const p of host.list()) if (host.isTeacher(p.name)) by[p.pid] = { text: `Liko pusnių: ${left} iš ${this.piles.length} · 🧹 Padėkite tiems, kurie nekasa`, tone: 'go' };
     const all = this.mode === 'run' ? { text: 'Robotas važiuoja... 🤖', tone: 'wait' } : { text: left ? 'Kaskite pusnis! ❄️' : 'Kelias išvalytas! 🎉', tone: 'go' };
     host.setStatus(all, by);
   }
@@ -585,9 +585,9 @@ export class RobotasScene extends Phaser.Scene {
     if (n && byKids === n) rows.push([`Komandinis darbas: visi ${n} išvalė kelią patys! 💪`, C.green]);
     const all = [...this.stats.values()];
     const fastest = all.filter((x) => x.ms != null).sort((a, b) => a.ms - b.ms)[0];
-    if (fastest) rows.push([`${gx(fastest.name, 'Greičiausias kasėjas', 'Greičiausia kasėja')}: ${fastest.name} (${(fastest.ms / 1000).toFixed(1).replace('.', ',')} s)`, C.teal]);
+    if (fastest) rows.push([`Greičiausiai nukasė: ${fastest.name} (${(fastest.ms / 1000).toFixed(1).replace('.', ',')} s)`, C.teal]);
     const fw = all.map((x) => [x, x.counts.fejerverkai || 0]).filter(([, k]) => k > 0).sort((a, b) => b[1] - a[1])[0];
-    if (fw) rows.push([`Daugiausia fejerverkų: ${fw[0].name} (${fw[1]}) 🎆`, C.yellow]);
+    if (fw) rows.push([`Daugiausiai fejerverkų paleido: ${fw[0].name} (${fw[1]}) 🎆`, C.yellow]);
     const team = n && byKids === n ? this.piles.map((p) => [p.pid, '💪', 'Visi išvalėte kelią patys!']) : [];
     phoneResult(this, {
       head: this.won ? 'ROBOTAS PASIEKĖ EGLĘ!' : 'ROBOTAS UŽPROGRAMUOTAS!',
@@ -602,14 +602,15 @@ export class RobotasScene extends Phaser.Scene {
         }
         const pile = this.piles.find((x) => x.pid === p.pid);
         const fire = st?.counts.fejerverkai && ['🎆 Paleidai fejerverkų', st.counts.fejerverkai];
-        if (!pile || !pile.cleared) return [fire];
+        if (!pile) return [fire];
+        if (!pile.cleared) return [['❄️ Kasei pusnį', `${pile.hits} iš ${DIG_HITS}`], fire];
         if (pile.byTeacher) return [['🧹 Tavo pusnį išvalė mokytoja', ''], fire];
         return [st?.ms != null ? ['❄️ Išvalei pusnį per', sec(st.ms)] : ['❄️ Išvalei savo pusnį', '✓'], fire];
       },
       awards: [
         ...team,
-        fastest && [fastest.pid, '⚡', gx(fastest.name, 'Greičiausias kasėjas!', 'Greičiausia kasėja!')],
-        fw && [fw[0].pid, '🎆', 'Daugiausia fejerverkų!'],
+        fastest && [fastest.pid, '⚡', 'Greičiausiai nukasei!'],
+        fw && [fw[0].pid, '🎆', 'Daugiausiai fejerverkų paleidai!'],
       ],
     });
     rows.forEach(([r, c], i) => box.add(bodyText(this, 0, -150 + i * 58, r, 32, c)));

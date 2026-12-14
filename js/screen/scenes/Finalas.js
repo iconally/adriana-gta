@@ -35,6 +35,7 @@ const ADR = { x: 300, y: 930, s: 0.62 };
 const TEACH = { x: 1700, y: 925, s: 0.5 };
 const COLORS = [0xff3ea5, 0x2de2e6, 0xffd23f, 0x3ddc84, 0xff7a3c, 0x8a5cff, 0xff2bd6, 0x4da3ff];
 const LIGHT_COLS = [0xffd23f, 0xff3ea5, 0x2de2e6, 0xffffff, 0xff7a3c, 0x3ddc84];
+const ORD_NOM = ['', 'PIRMAS', 'ANTRAS', 'TREČIAS', 'KETVIRTAS', 'PENKTAS'];
 const ORDINAL = ['', 'pirmu', 'antru', 'trečiu', 'ketvirtu', 'penktu', 'šeštu', 'septintu', 'aštuntu', 'devintu', 'dešimtu'];
 // Žaisliukų vietos ant eglės (y ir kiekis eilėje) - 17 vietų
 const SLOT_ROWS = [[330, 1], [420, 2], [510, 3], [600, 3], [690, 4], [785, 4]];
@@ -110,7 +111,7 @@ export class FinalasScene extends Phaser.Scene {
       mission: STAGE.mission,
       title: `${STAGE.title} - Katedros aikštė`,
       tip: A.lines.pick('finalas', 'intro'),
-      controls: 'Klasė: pakabink savo žaisliuką 🎄, o pasirodžius „DABAR!“ - visi kartu spauskite „ĮŽIEBK!“   Adriana: TARPAS - paleisti žvaigždę ant viršūnės, o pasirodžius „DABAR!“ - irgi TARPAS.',
+      controls: 'Klasė: pakabinkite žaisliukus, o pasirodžius „DABAR!“ - visi spauskite „ĮŽIEBK!“   Adriana: TARPAS - žvaigždė ant viršūnės, o pasirodžius „DABAR!“ - irgi TARPAS.',
     });
     this.card.setDepth(1900);
 
@@ -212,17 +213,18 @@ export class FinalasScene extends Phaser.Scene {
   phoneStatus() {
     const host = this.A.host;
     const by = {};
-    const tLabel = teacherLabel(this.teacherName);
     for (const p of host.list()) {
       if (host.isTeacher(p.name)) {
         by[p.pid] = this.mode === 'ready'
-          ? { text: 'Eglė papuošta! Spauskite „3-2-1 🎄“', tone: 'go', holder: true }
-          : { text: `Puošiam eglę · ${tLabel}: 🎶 muzika`, tone: 'go' };
+          ? { text: 'Eglė papuošta! Spauskite „3-2-1“ 🎄', tone: 'go', holder: true }
+          : this.mode === 'decor'
+            ? { text: 'Vaikai puošia eglę. Galite įjungti muziką 🎶', tone: 'go' }
+            : { text: 'Visi kartu įžiebia eglę! 🎄', tone: 'go' };
         continue;
       }
       const o = this.orn.get(p.pid);
       if (this.mode === 'decor') {
-        by[p.pid] = !o || !o.hung ? { text: 'Pakabink žaisliuką! 🎄', tone: 'go', holder: true } : { text: 'Spausk dar - lemputės 💡', tone: 'go' };
+        by[p.pid] = !o || !o.hung ? { text: 'Pakabink žaisliuką! 🎄', tone: 'go', holder: true } : { text: 'Spausk dar - kabink lemputes! 💡', tone: 'go' };
       } else if (this.mode === 'ready' || this.mode === 'retry') {
         by[p.pid] = { text: 'Spausk, kai bus „DABAR!“ 💡', tone: 'go', holder: true };
       }
@@ -338,7 +340,7 @@ export class FinalasScene extends Phaser.Scene {
     this.presses = new Map();
     this.adrSync = false;
     this.winOpen = false;
-    this.say(`VISI KARTU!${this.tries > 1 ? `  (${this.tries} bandymas)` : ''}`, C.yellow);
+    this.say(`VISI KARTU!${this.tries > 1 ? `  (${ORD_NOM[this.tries] || `${this.tries}-AS`} BANDYMAS)` : ''}`, C.yellow);
     const t0 = this.time.now;
     this.dabarAt = t0 + 3 * COUNT_STEP;
     const live = () => this.mode === 'sync';
@@ -376,19 +378,22 @@ export class FinalasScene extends Phaser.Scene {
     const ratio = this.orn.size ? got / n : 1;
     this.lightUp(Math.max(1, Math.round(ratio * LIGHT_ROWS.length)));
     const host = this.A.host;
+    const last = ratio >= SYNC_OK || this.tries >= MAX_TRIES || this.stageT >= FINALE_BY_S - 6;
     const by = {};
     for (const o of this.orn.values()) {
-      by[o.pid] = this.presses.has(o.pid) ? { text: 'Įžiebei! ✅', tone: 'go' } : { text: 'Nespėjai... kitą kartą - kartu!', tone: 'wait' };
+      by[o.pid] = this.presses.has(o.pid) ? { text: 'Įžiebei! ✅', tone: 'go' }
+        : last ? { text: 'Nespėjai, bet eglė vis tiek šviečia! 🎄', tone: 'wait' } : { text: 'Nespėjai! Bandom dar kartą 💡', tone: 'wait' };
     }
+    for (const t of host.teachers()) by[t.pid] = { text: 'Visi kartu įžiebia eglę! 🎄', tone: 'go' };
     host.setStatus(null, by);
     this.countText.setText(`Kartu paspaudė ${got} iš ${this.orn.size}${this.adrSync ? ' + Adriana' : ''}!`).setAlpha(1).setColor(ratio >= SYNC_OK ? C.green : C.orange);
     this.tweens.add({ targets: this.countText, alpha: 0, delay: 2000, duration: 400 });
-    const last = ratio >= SYNC_OK || this.tries >= MAX_TRIES || this.stageT >= FINALE_BY_S - 6;
     if (last) { this.time.delayedCall(700, () => this.finale()); return; }
     this.mode = 'retry';
     this.say('DAR KARTĄ - VISI KARTU!', C.orange);
     this.sub(this.A.lines.pick('finalas', 'retry'), C.orange);
-    this.phoneStatus();
+    // „Įžiebei!“ / „Nespėjai!“ telefonuose dar pabūna, tik tada - „Spausk, kai bus „DABAR!““
+    this.time.delayedCall(1500, () => { if (this.mode === 'retry') this.phoneStatus(); });
     this.time.delayedCall(2300, () => this.syncCountdown());
   }
 
@@ -471,8 +476,8 @@ export class FinalasScene extends Phaser.Scene {
     const Y0 = 925; const Y1 = 1075;
     const scaleAt = (y) => 0.48 + ((y - Y0) / (Y1 - Y0)) * 0.16;
     const heads = [
-      { x: 928, y: 911, r: 40 },  // Adriana
-      { x: 994, y: 915, r: 28 },  // mokytoja
+      { x: 920, y: 963, r: 30 },  // Adriana (vaiko dydžio)
+      { x: 1002, y: 900, r: 30 }, // mokytoja (aukščiausia)
     ];
     const spots = [];
     for (let i = 0; i < n; i++) {
@@ -506,11 +511,12 @@ export class FinalasScene extends Phaser.Scene {
       else this.tweens.add({ targets: head, y: -176, yoyo: true, repeat: -1, duration: rand(420, 620), ease: 'Sine.InOut' });
       this.photoFigs.push(fig);
     });
-    // Adriana ir mokytoja - priekyje per vidurį, tarp vaikų
+    // Adriana ir mokytoja - priekyje per vidurį, tarp vaikų. Adriana - tokio pat dydžio kaip
+    // priekinės eilės vaikai (ne didesnė už mokytoją), mokytoja - aukščiausia.
     this.adrBox.setDepth(990);
-    this.tweens.add({ targets: this.adrBox, x: 928, y: 1072, scale: 0.66, duration: 800, ease: 'Cubic.Out' });
+    this.tweens.add({ targets: this.adrBox, x: 920, y: 1072, scale: 0.48, duration: 800, ease: 'Cubic.Out' });
     this.teachBox.setDepth(986);
-    this.tweens.add({ targets: this.teachBox, x: 994, y: 1060, scale: 0.5, duration: 800, ease: 'Cubic.Out' });
+    this.tweens.add({ targets: this.teachBox, x: 1002, y: 1060, scale: 0.55, duration: 800, ease: 'Cubic.Out' });
     this.tweens.add({ targets: this.teachTag, alpha: 0, duration: 300 });
     // nuotraukai - be užrašų ir tribūnos
     this.time.delayedCall(700, () => this.setHudVisible(false));
@@ -596,21 +602,25 @@ export class FinalasScene extends Phaser.Scene {
       [`Žaisliukų ant eglės: ${list.length}${byKids < list.length ? ` (patys pakabino ${byKids})` : ''} 🎄`, C.white],
       [this.starAuto ? 'Žvaigždę nuleido dronas ⭐' : `Žvaigždę Adriana uždėjo ${ORDINAL[this.starTries] || `${this.starTries}-uoju`} bandymu ⭐`, C.white],
     ];
-    if (this.tries) rows.push([`Įžiebimas: kartu paspaudė ${this.best} iš ${list.length}${this.tries > 1 ? ` (per ${plural(this.tries, 'bandymą', 'bandymus', 'bandymų')})` : ''}`, C.green]);
+    if (this.tries) rows.push([`Įžiebimas: kartu paspaudė ${this.best} iš ${list.length}${this.tries > 1 ? ` (bandymų: ${this.tries})` : ''}`, C.green]);
     const all = [...this.stats.values()];
     const fast = all.filter((x) => x.react != null).sort((a, b) => a.react - b.react)[0];
-    if (fast) rows.push([`Greičiausias „DABAR!“: ${fast.name} (${(fast.react / 1000).toFixed(2).replace('.', ',')} s)`, C.teal]);
+    if (fast) rows.push([`Greičiausiai sureagavo: ${fast.name} (${(fast.react / 1000).toFixed(2).replace('.', ',')} s)`, C.teal]);
+    const bulbs = all.filter((x) => x.counts.lemputes).sort((a, b) => b.counts.lemputes - a.counts.lemputes)[0];
+    if (bulbs) rows.push([`Daugiausiai lempučių pakabino: ${bulbs.name} (${bulbs.counts.lemputes})`, C.teal]);
+    const tName = teacherLabel(this.teacherName);
+    rows.push([this.tMusic ? `Vakarėlį vedė ${tName}, muziką įjungė ${plural(this.tMusic, 'kartą', 'kartus', 'kartų')} 🎶` : `Vakarėlį vedė ${tName} 🌟`, C.white]);
     phoneResult(this, {
       head: 'EGLĖ ĮŽIEBTA!', last: true, foot: 'Tuoj fotosesija! 📸 Žiūrėk į ekraną',
       presses: false, // skaičiai - tik tikrai suveikę veiksmai
       rows: (p, st, role, teacher) => (teacher ? [
         this.tCount && ['🎄 Skaičiavote „3-2-1“', this.tCount],
-        this.tMusic && ['🎶 Muzika', this.tMusic],
+        this.tMusic && ['🎶 Įjungėte muziką', this.tMusic],
       ] : [
         this.orn.get(p.pid) && (st?.counts.pakabino ? ['🎄 Pakabinai savo žaisliuką', '✓'] : ['🎄 Tavo žaisliukas ant eglės', '✓']),
-        st?.react != null && ['⚡ Tavo „DABAR!“', sec(st.react, 2)],
+        st?.react != null && ['⚡ Tavo reakcija', sec(st.react, 2)],
       ]),
-      awards: [fast && [fast.pid, '⚡', 'Greičiausiai paspaudei „DABAR!“']],
+      awards: [fast && [fast.pid, '⚡', 'Greičiausiai sureagavai!'], bulbs && [bulbs.pid, '💡', 'Daugiausiai lempučių pakabinai!']],
     });
     rows.forEach(([r, c], i) => box.add(bodyText(this, 0, -130 + i * 56, r, 30, c)));
     const next = headText(this, 0, 225, 'ENTER - FOTOSESIJA 📸', 46, C.white);

@@ -146,7 +146,7 @@ export class Host extends EventBus {
     };
     this.players.set(pid, player);
     this.save();
-    reply({ ok: true, token: player.token, name, avatar: kid.avatar });
+    reply({ ok: true, token: player.token, name, avatar: kid.avatar, teacher: !!kid.teacher });
     this.assignOne(player);
     this.emit('join', player);
     this.emit('players');
@@ -166,7 +166,7 @@ export class Host extends EventBus {
     }
     p.lastSeen = Date.now();
     if (!this.roles[pid]) this.assignOne(p);
-    this.net.send('claimed', { pid, ok: true, token: p.token, name: p.name, avatar: this.avatarOf(p.name) });
+    this.net.send('claimed', { pid, ok: true, token: p.token, name: p.name, avatar: this.avatarOf(p.name), teacher: this.isTeacher(p.name) });
     this.emit('players');
     this.syncSoon();
   }

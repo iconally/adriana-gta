@@ -424,11 +424,11 @@ export const STAGES = {
         name: 'Kelio valytojas', emoji: '❄️', desc: 'Adrianos roboto kelyje - tavo pusnis! Spausk „Kasti!“, kol ją išvalysi - kitaip robotas eglės nepasieks. Išvalei? Leisk fejerverkus! 🎆',
         buttons: [
           { id: 'kasti', label: 'Kasti!', emoji: '❄️', cd: 250, ok: 'Kasu!' },
-          { id: 'fejerverkas', label: 'Fejerverkas', emoji: '🎆', cd: 700, ok: 'Bum!' },
+          { id: 'fejerverkas', label: 'Leisti fejerverką', emoji: '🎆', cd: 700, ok: 'Bum!' },
         ],
       },
       vadove: {
-        name: 'Būrelio vadovė', emoji: '👩‍💻', desc: 'Jūs - būrelio vadovė! „Padėti 🧹“ - jei vaikas per 5 s neišvalo savo pusnies, išvalote jūs. „Greičiau ⏩“ - robotas važiuoja dvigubai greičiau.',
+        name: 'Būrelio vadovė', emoji: '👩‍💻', desc: 'Jūs - būrelio vadovė! „Padėti“ - jei vaikas per 5 sekundes neišvalo savo pusnies, išvalote jūs. „Greičiau“ - robotas važiuoja dvigubai greičiau.',
         buttons: [
           { id: 'padeti', label: 'Padėti', emoji: '🧹', cd: 2500, ok: 'Padedu!' },
           { id: 'greiciau', label: 'Greičiau', emoji: '⏩', cd: 12000, ok: 'Greičiau!' },
@@ -455,7 +455,7 @@ export const STAGES = {
         ],
       },
       vedeja: {
-        name: 'Vakarėlio vedėja', emoji: '🌟', desc: 'Jūs vedate vakarėlį! Kai eglė papuošta - „3-2-1 🎄“ pradeda bendrą įžiebimą. „Muzika 🎶“ - suskamba „Skamba varpeliai“.',
+        name: 'Vakarėlio vedėja', emoji: '🌟', desc: 'Jūs vedate vakarėlį! Kai eglė papuošta, spauskite „3-2-1“ - prasidės bendras įžiebimas. „Muzika“ įjungia dainą „Skamba varpeliai“.',
         buttons: [
           { id: 'skaiciuoti', label: '3-2-1', emoji: '🎄', cd: 4000, ok: 'Skaičiuojam!' },
           { id: 'muzika', label: 'Muzika', emoji: '🎶', cd: 8000, ok: '🎶' },
