@@ -905,7 +905,7 @@ export class DubliaiScene extends Phaser.Scene {
     const bp = this.add.image(-60, -118, 'backpack_big').setScale(0.75);
     const body = this.add.image(0, 0, 'adr_pose').setOrigin(0.5, 1);
     const face = this.textures.exists('adr_face');
-    const head = this.add.image(2, -244, face ? 'adr_face' : 'adr_head').setOrigin(0.5, face ? 0.5 : 0.56);
+    const head = this.add.image(2, face ? -228 : -244, face ? 'adr_face' : 'adr_head').setOrigin(0.5, face ? 0.5 : 0.56);
     if (face) head.setDisplaySize(118, 118);
     box.add([bp, body, head, bodyText(this, 0, 24, 'Adriana', 24, C.yellow)]);
     this.on(250, () => { this.A.sfx.bell(); this.tweens.add({ targets: box, angle: 14, y: 910, duration: 380, ease: 'Sine.Out' }); });

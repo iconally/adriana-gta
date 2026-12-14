@@ -109,14 +109,28 @@ export function snow(scene, depth = 700) {
 }
 
 // Misijos įžanga ("loading screen").
+// Užduotis didžiosiomis ("NURAMINK BROLIUKUS") -> sakinio pradžia ("Nuramink broliukus").
+export function sentence(s) {
+  const t = String(s || '').toLowerCase();
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+
+// Užrašas ne platesnis nei max (ilgi pavadinimai sumažinami).
+export function fitW(text, max) {
+  if (text.width > max) text.setScale(max / text.width);
+  return text;
+}
+
+// Misijos kortelė: didelis - misijos pavadinimas, mažas - užduotis (ir vieta, jei title turi " - vieta").
 export function missionCard(scene, { nr, mission, title, tip, controls }) {
   const box = scene.add.container(0, 0).setDepth(950);
   const dim = scene.add.rectangle(960, 540, 1920, 1080, 0x0b0418, 0.78);
   const stripe = scene.add.rectangle(960, 430, 1920, 330, 0x000000, 0.45);
   const kicker = headText(scene, 960, 300, `MISIJA ${nr}`, 48, C.teal);
-  const big = headText(scene, 960, 400, mission, 130, C.yellow);
+  const [name, place] = String(title).split(' - ');
+  const big = fitW(headText(scene, 960, 400, name.toUpperCase(), 130, C.yellow), 1800);
   gradientFill(big, ['#fff07a', '#ffb03a', '#ff3ea5']);
-  const small = bodyText(scene, 960, 510, title, 36, C.white);
+  const small = bodyText(scene, 960, 510, place ? `${sentence(mission)}  ·  ${place}` : sentence(mission), 36, C.white);
   const tipT = bodyText(scene, 960, 660, tip, 34, '#f1e6ff', { wordWrap: { width: 1400 } });
   const ctrl = bodyText(scene, 960, 760, controls, 30, C.teal);
   const go = headText(scene, 960, 900, 'ENTER - PRADĖTI', 56, C.white);

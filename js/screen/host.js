@@ -93,6 +93,8 @@ export class Host extends EventBus {
   isTeacher(name) { return !!this.kid(name)?.teacher; }
 
   teachers() { return this.list().filter((p) => this.isTeacher(p.name)); }
+  // Mokytoja iš klasės sąrašo (net jei jos telefonas neprisijungęs) - kad ekrane būtų jos veidas ir vardas.
+  teacherKid() { return this.roster.kids.find((k) => k.teacher) || null; }
   // Skaičiai be mokytojos: kiek vaikų sąraše ir kiek jų prisijungė.
   counts() {
     const kidsTotal = this.roster.kids.filter((k) => !k.teacher).length;

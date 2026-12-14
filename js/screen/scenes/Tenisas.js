@@ -12,7 +12,7 @@
 // Mokytoja - teisėja ant bokštelio: „Aut! 🚩“ (kartą panaikina klasės tašką) ir
 // „Slaptas balsavimas 🤫“ (šio taško balsai slapti - Adriana nemato, kur krypsta dauguma).
 
-import { headText, bodyText, banner, subtitle, missionCard, snow, C } from '../fx.js';
+import { fitW, headText, bodyText, banner, subtitle, missionCard, snow, C } from '../fx.js';
 import { Tribune, avatarKey } from '../tribune.js';
 import { STAGES } from '../stages.js';
 import { proj } from '../art-tennis.js';
@@ -596,7 +596,7 @@ export class TenisasScene extends Phaser.Scene {
   }
 
   makeReferee() {
-    const t = this.A.host.teachers()[0];
+    const t = this.A.host.teachers()[0] || this.A.host.teacherKid();
     this.refName = t ? t.name : 'Daiva';
     this.add.image(CHAIR.x, CHAIR.y, 'tn_chair').setOrigin(0.5, 1).setScale(CHAIR.s).setDepth(320);
     const box = this.add.container(CHAIR.x, 455).setScale(0.42).setDepth(321);
@@ -622,7 +622,7 @@ export class TenisasScene extends Phaser.Scene {
     this.adrBody = this.add.image(0, 0, 'adr_back_a').setOrigin(0.5, 1);
     this.adrHeadBack = this.add.image(2, -244, 'adr_head_back').setOrigin(0.5, 0.56);
     const face = this.textures.exists('adr_face');
-    this.adrHead = this.add.image(2, -244, face ? 'adr_face' : 'adr_head').setOrigin(0.5, face ? 0.5 : 0.56).setVisible(false);
+    this.adrHead = this.add.image(2, face ? -228 : -244, face ? 'adr_face' : 'adr_head').setOrigin(0.5, face ? 0.5 : 0.56).setVisible(false);
     if (face) this.adrHead.setDisplaySize(118, 118);
     this.racket = this.add.image(46, -118, 'tn_racket').setOrigin(0.5, 0.94).setAngle(20);
     this.adrBox.add([this.adrBody, this.adrHeadBack, this.adrHead, this.racket]);
@@ -630,7 +630,7 @@ export class TenisasScene extends Phaser.Scene {
 
   makeHud() {
     const D = 1800;
-    headText(this, 40, 54, STAGE.mission, 46, C.yellow).setOrigin(0, 0.5).setDepth(D);
+    fitW(headText(this, 40, 54, STAGE.title.toUpperCase(), 46, C.yellow).setOrigin(0, 0.5).setDepth(D), 720);
     const sb = this.add.container(1010, 54).setDepth(D);
     sb.add(this.add.rectangle(0, 0, 520, 80, 0x0b0418, 0.85).setStrokeStyle(4, 0xffd23f));
     this.sbL = headText(this, -60, 2, '0', 52, C.white);

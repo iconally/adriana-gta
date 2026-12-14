@@ -12,7 +12,7 @@
 //    čiaudėti, numesti penalą, žiovauti, kelti ranką (fonas);
 //  - mokytoja: atsisukti (bando prigauti), tęsti pamoką (vėl rašo lentoje).
 
-import { headText, bodyText, banner, subtitle, missionCard, C } from '../fx.js';
+import { fitW, headText, bodyText, banner, subtitle, missionCard, C } from '../fx.js';
 import { Tribune, avatarKey } from '../tribune.js';
 import { STAGES } from '../stages.js';
 import { BOARD } from '../art-class.js';
@@ -22,13 +22,15 @@ import { phoneResult, sec, did } from '../results.js';
 const STAGE = STAGES.pamoka;
 const CAUGHT_BACK = 1;
 const FREEZE_MS = 1200;
-const HELP_MS = 3000; // tiek palaukus Adriana gali perduoti už užsižiopsojusį
+const HELP_MS = 6000; // tiek palaukus Adriana gali perduoti už užsižiopsojusį (kad kiekvienas spėtų paspausti pats)
 const WRITE = [3.5, 6.0]; // kiek sekundžių rašo lentoje
 const WARN = 0.7; // „Hmm?“ prieš atsisukant
 const FACE = [1.0, 1.3]; // kiek žiūri į klasę (su „Hmm?“ - iš viso ~2 s)
 const CALM_MS = 1500; // ką tik pradėjusios rašyti mokytojos neatsuksi
 const QUESTION_GAP = 9000;
-const TIME_LIMIT = 60; // s: tada atvirukas nuskrenda tiesiai mokytojai (40 s nespėdavo dauguma vaikų)
+// Laiko ribos nėra - atvirukas turi apkeliauti VISUS vaikus (kiekvienas gauna progą paspausti „Perduoti“).
+// Tik atsarginė riba, jei kas nors visai užstrigtų: tada atvirukas nuskrenda mokytojai.
+const TIME_LIMIT = 300;
 
 // Suolų eilės: y - suolo viršus, s - mastelis (toliau - mažesni).
 const ROWS = {
@@ -208,7 +210,7 @@ export class PamokaScene extends Phaser.Scene {
     this.add.image(x - 108, row.y + 84 * row.s * 1.1, 'backpack_big').setOrigin(0.5, 1).setScale(row.s * 0.7).setDepth(row.y + 2);
     const body = this.add.image(0, 70, 'adr_sit').setOrigin(0.5, 1);
     const face = this.textures.exists('adr_face');
-    const head = this.add.image(4, -130, face ? 'adr_face' : 'adr_head').setOrigin(0.5, face ? 0.5 : 0.56);
+    const head = this.add.image(4, face ? -110 : -130, face ? 'adr_face' : 'adr_head').setOrigin(0.5, face ? 0.5 : 0.56);
     if (face) head.setDisplaySize(124, 124);
     box.add([body, head]);
     this.namePlate(x, row, 'Adriana', C.pink);
@@ -276,7 +278,7 @@ export class PamokaScene extends Phaser.Scene {
 
   // ---------------- mokytoja ----------------
   makeTeacher() {
-    const t = this.A.host.teachers()[0];
+    const t = this.A.host.teachers()[0] || this.A.host.teacherKid();
     this.teacherName = t ? t.name : 'Daiva';
     const box = this.add.container(TEACHER.x, TEACHER.y).setScale(TEACHER.s).setDepth(TEACHER.y + 40);
     const body = this.add.image(0, 0, 'teacher_back').setOrigin(0.5, 1);
@@ -608,7 +610,7 @@ export class PamokaScene extends Phaser.Scene {
     if (this.mode !== 'play') return;
     if (action === 'atsisukti') {
       if (this.teacher.state === 'writing' && this.time.now - this.teacher.since > CALM_MS) {
-        this.maybeSub(this.A.lines.pick('pamoka', 'teacher_turn', { vardas: player.name }), C.orange, 1500);
+        this.maybeSub(this.A.lines.pick('pamoka', 'teacher_turn', { vardas: teacherLabel(player.name) }), C.orange, 1500);
         this.teacherWarn(450);
       }
     } else if (action === 'rasyti' && this.teacher.state === 'facing') {
@@ -620,9 +622,9 @@ export class PamokaScene extends Phaser.Scene {
   // ---------------- HUD ----------------
   makeHud() {
     const D = 1800;
-    headText(this, 40, 54, STAGE.mission, 46, C.yellow).setOrigin(0, 0.5).setDepth(D);
+    fitW(headText(this, 40, 54, STAGE.title.toUpperCase(), 46, C.yellow).setOrigin(0, 0.5).setDepth(D), 720);
     this.caughtText = bodyText(this, 40, 112, 'Prigavo: 0', 26, '#f1e6ff').setOrigin(0, 0.5).setDepth(D);
-    this.timerText = headText(this, 960, 70, `${Math.floor(TIME_LIMIT / 60)}:${String(TIME_LIMIT % 60).padStart(2, '0')}`, 92, C.white).setDepth(D);
+    this.timerText = headText(this, 960, 70, '0:00', 92, C.white).setDepth(D);
     const w = 560;
     this.add.rectangle(960, 140, w + 8, 22, 0x000000, 0.6).setStrokeStyle(3, 0x14081f).setDepth(D);
     this.barFill = this.add.rectangle(960 - w / 2, 140, 1, 12, 0xffd23f).setOrigin(0, 0.5).setDepth(D);
@@ -635,9 +637,9 @@ export class PamokaScene extends Phaser.Scene {
   }
 
   updateHud() {
-    // laikrodis skaičiuoja atgal nuo 0:40
-    const s = Math.ceil(Math.max(0, TIME_LIMIT - this.elapsed));
-    this.timerText.setText(`${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`).setColor(s <= 10 && this.mode === 'play' ? C.red : C.white);
+    // laikrodis skaičiuoja į priekį - kiek laiko jau keliauja atvirukas
+    const s = Math.floor(this.elapsed);
+    this.timerText.setText(`${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`);
     const total = Math.max(1, this.seq.length - 1);
     const done = this.flight ? this.flight.from + this.flight.t : this.idx;
     const f = Phaser.Math.Clamp(done / total, 0, 1);
@@ -711,15 +713,33 @@ export class PamokaScene extends Phaser.Scene {
     const rows = [
       [`Laikas: ${this.elapsed.toFixed(1).replace('.', ',')} s   ·   Perduota: ${Math.min(this.rushIdx ?? this.idx, total)}/${total}   ·   Prigavo: ${this.caught} k.`, C.white],
     ];
-    const fastest = all.filter((x) => x.best != null).sort((a, b) => a.best - b.best)[0];
-    if (fastest) rows.push([`${gx(fastest.name, 'Greičiausias perdavėjas', 'Greičiausia perdavėja')}: ${fastest.name} (${(fastest.best / 1000).toFixed(1).replace('.', ',')} s)`, C.green]);
-    const caughtMost = [...this.caughtWho.entries()].sort((a, b) => b[1] - a[1])[0];
-    if (caughtMost) rows.push([`Mokytoja prigavo: ${caughtMost[0]}${caughtMost[1] > 1 ? ` (${caughtMost[1]} k.)` : ''}`, C.red]);
     const best = (k) => all.map((x) => [x, x.counts[k] || 0]).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1])[0];
-    const asker = best('klausimai');
-    if (asker) rows.push([`${gx(asker[0].name, 'Didžiausias smalsuolis', 'Didžiausia smalsuolė')}: ${asker[0].name} (${asker[1]})`, C.orange]);
-    const sneezer = best('ciaudeti');
-    if (sneezer) rows.push([`Garsiausiai čiaudėjo: ${sneezer[0].name} (${sneezer[1]})`, C.white]);
+    // Apdovanojimai - kiekvienai rolei (antram mygtukui) po vieną, kad paminėti būtų visi.
+    const awardRows = [];
+    const awards = [];
+    const fastest = all.filter((x) => x.best != null).sort((a, b) => a.best - b.best)[0];
+    if (fastest) {
+      awardRows.push([`Greičiausiai perdavė: ${fastest.name} (${(fastest.best / 1000).toFixed(1).replace('.', ',')} s)`, C.green]);
+      awards.push([fastest.pid, '⚡', 'Greičiausiai perdavei!']);
+    }
+    const caughtMost = [...this.caughtWho.entries()].sort((a, b) => b[1] - a[1])[0];
+    if (caughtMost) awardRows.push([`Mokytoja prigavo: ${caughtMost[0]}${caughtMost[1] > 1 ? ` (${caughtMost[1]} k.)` : ''}`, C.red]);
+    const SECOND = [
+      ['klausimai', '🙋', 'Daugiausiai klausinėjo', 'Daugiausiai klausinėjai!'],
+      ['mandarinas', '🍊', 'Daugiausiai mandarinų suvalgė', 'Suvalgei daugiausiai mandarinų!'],
+      ['dainuoti', '🎵', 'Garsiausiai dainavo', 'Garsiausiai dainavai!'],
+      ['snabzdeti', '🤫', 'Daugiausiai šnabždėjo', 'Daugiausiai šnabždėjai!'],
+      ['ciaudeti', '🤧', 'Garsiausiai čiaudėjo', 'Garsiausiai čiaudėjai!'],
+      ['penalas', '✏️', 'Dažniausiai mėtė penalą', 'Dažniausiai mėtei penalą!'],
+      ['ziovauti', '🥱', 'Daugiausiai žiovavo', 'Daugiausiai žiovavai!'],
+      ['ranka', '✋', 'Dažniausiai kėlė ranką', 'Dažniausiai kėlei ranką!'],
+    ];
+    for (const [k, em, screenTxt, phoneTxt] of SECOND) {
+      const b = best(k);
+      if (!b) continue;
+      awardRows.push([`${screenTxt}: ${b[0].name} (${b[1]})`, C.orange]);
+      awards.push([b[0].pid, em, phoneTxt]);
+    }
     phoneResult(this, {
       head: ok ? 'ATVIRUKAS PAS MOKYTOJĄ!' : 'BEVEIK!', ok,
       presses: false, // skaičiai - tik tikrai suveikę veiksmai (kaip ekrane)
@@ -739,13 +759,20 @@ export class PamokaScene extends Phaser.Scene {
           n2 && [did(role, second), n2],
         ];
       },
-      awards: [
-        fastest && [fastest.pid, '⚡', gx(fastest.name, 'Greičiausias perdavėjas!', 'Greičiausia perdavėja!')],
-        asker && [asker[0].pid, '🙋', gx(asker[0].name, 'Didžiausias smalsuolis!', 'Didžiausia smalsuolė!')],
-        sneezer && [sneezer[0].pid, '🤧', 'Garsiausiai čiaudėjai!'],
-      ],
+      awards,
     });
-    rows.slice(0, 6).forEach(([r, c], i) => box.add(bodyText(this, 0, -140 + i * 54, r, 30, c)));
+    box.add(bodyText(this, 0, -150, rows[0][0], 30, rows[0][1]));
+    if (awardRows.length <= 5) {
+      awardRows.forEach(([r, c], i) => box.add(bodyText(this, 0, -86 + i * 52, r, 30, c)));
+    } else {
+      // dviem stulpeliais
+      const half = Math.ceil(awardRows.length / 2);
+      awardRows.forEach(([r, c], i) => {
+        const col = i < half ? -1 : 1;
+        const t = bodyText(this, col * 300, -90 + (i % half) * 46, r, 24, c);
+        box.add(fitW(t, 580));
+      });
+    }
     const next = headText(this, 0, 240, 'ENTER - TOLIAU', 48, C.white);
     this.tweens.add({ targets: next, alpha: 0.3, yoyo: true, repeat: -1, duration: 650 });
     box.add(next);

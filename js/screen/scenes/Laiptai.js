@@ -9,7 +9,7 @@
 //  - mokytoja (budėtoja prie 3 aukšto durų): laiko duris (+1 s),
 //    švilpukas - kelias sekundes mesti negalima, knygos atšoka.
 
-import { headText, bodyText, banner, subtitle, floatText, missionCard, C } from '../fx.js';
+import { fitW, headText, bodyText, banner, subtitle, floatText, missionCard, C } from '../fx.js';
 import { Tribune, avatarKey } from '../tribune.js';
 import { STAGES } from '../stages.js';
 import { isBoy, GIRL_COLORS, BOY_COLORS, teacherLabel, gx } from '../../common.js';
@@ -374,6 +374,11 @@ export class LaiptaiScene extends Phaser.Scene {
     return { x: this.adr.x - 40 * ADR_S, y: this.adr.y - 128 * ADR_S };
   }
 
+  // "Mokytoja Daiva" - ekrano užrašams (net jei mokytojos telefonas neprisijungęs).
+  teacherTitle() {
+    return teacherLabel((this.A.host.teachers()[0] || this.A.host.teacherKid())?.name);
+  }
+
   // Budinti mokytoja stovi prie 3 aukšto durų - aukštesnė už vaikus.
   makeTeacher() {
     this.teacher = null;
@@ -599,7 +604,7 @@ export class LaiptaiScene extends Phaser.Scene {
     this.timeLeft += 1;
     this.A.sfx.plus();
     floatText(this, 960, 200, '+1 s', { color: C.green, size: 54 });
-    this.bonusText.setText(`Budėtoja palaiko duris: +${this.bonus} s`);
+    this.bonusText.setText(`${this.teacherTitle()} laiko duris: +${this.bonus} s`);
     if (this.teacher) {
       this.tweens.add({ targets: this.teacher.box, angle: -8, yoyo: true, duration: 160 });
       this.worldText(this.door.x, this.door.y - 360, '+1 s', C.green, 40);
@@ -622,7 +627,7 @@ export class LaiptaiScene extends Phaser.Scene {
   // ---------------- HUD ----------------
   makeHud() {
     const D = 750;
-    headText(this, 40, 54, STAGE.mission, 46, C.yellow).setOrigin(0, 0.5).setDepth(D);
+    fitW(headText(this, 40, 54, STAGE.title.toUpperCase(), 46, C.yellow).setOrigin(0, 0.5).setDepth(D), 720);
     this.add.image(62, 118, 'backpack_big').setScale(0.36).setDepth(D);
     this.weightText = bodyText(this, 94, 116, '', 28, '#f1e6ff').setOrigin(0, 0.5).setDepth(D);
     this.updateWeight();
@@ -741,13 +746,17 @@ export class LaiptaiScene extends Phaser.Scene {
     if (loader) rows.push([`${gx(loader[0].name, 'Uoliausias krovikas', 'Uoliausia krovikė')}: ${loader[0].name} (${loader[1]})`, C.orange]);
     const fruit = best('mandarinai');
     if (fruit) rows.push([`${gx(fruit[0].name, 'Mandarinų karalius', 'Mandarinų karalienė')}: ${fruit[0].name} (${fruit[1]})`, C.orange]);
-    if (this.bonus) rows.push([`Budėtoja palaikė duris: +${this.bonus} s`, C.yellow]);
+    const runner = best('bego');
+    if (runner) rows.push([`${gx(runner[0].name, 'Greičiausias bėgikas', 'Greičiausia bėgikė')}: ${runner[0].name} (${runner[1]})`, C.teal]);
+    const slipper = best('slydo');
+    if (slipper) rows.push([`Daugiausiai paslydo: ${slipper[0].name} (${slipper[1]})`, C.teal]);
+    if (this.bonus) rows.push([`${this.teacherTitle()} laikė duris: +${this.bonus} s`, C.yellow]);
     phoneResult(this, {
       head: ok ? 'UŽLIPO!' : 'BEVEIK UŽLIPO!', ok,
       presses: false, // skaičiai - tik tikrai suveikę veiksmai (kaip ekrane)
       rows: (p, st, role, teacher) => {
         const c = st?.counts || {};
-        if (teacher) return [this.bonus && ['🚪 Palaikėte duris', `+${this.bonus} s`], c.svilpukas && ['📢 Švilpėte', c.svilpukas]];
+        if (teacher) return [this.bonus && ['🚪 Laikėte duris', `+${this.bonus} s`], c.svilpukas && ['📢 Švilpėte', c.svilpukas]];
         return [
           c.knygos && ['📕 Įmetei knygą', c.knygos],
           c.mandarinai && ['🍊 Įmetei mandariną', c.mandarinai],
@@ -758,6 +767,8 @@ export class LaiptaiScene extends Phaser.Scene {
       awards: [
         loader && [loader[0].pid, '📚', gx(loader[0].name, 'Uoliausias krovikas!', 'Uoliausia krovikė!')],
         fruit && [fruit[0].pid, '🍊', gx(fruit[0].name, 'Mandarinų karalius!', 'Mandarinų karalienė!')],
+        runner && [runner[0].pid, '🏃', gx(runner[0].name, 'Greičiausias bėgikas!', 'Greičiausia bėgikė!')],
+        slipper && [slipper[0].pid, '💫', 'Daugiausiai paslydai!'],
       ],
     });
     rows.slice(0, 6).forEach(([r, c], i) => box.add(bodyText(this, 0, -140 + i * 54, r, 30, c)));

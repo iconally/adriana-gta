@@ -11,7 +11,7 @@
 // Grojant savo metu kyla orkestro darna, ne laiku - netikra nata. Pabaigoje visi nusilenkia.
 // Mokytoja - dirigentė: „Visi kartu!“ (kelias sekundes groja visi) ir „Ššš!“ (nutildo).
 
-import { headText, bodyText, banner, subtitle, missionCard, C } from '../fx.js';
+import { fitW, headText, bodyText, banner, subtitle, missionCard, C } from '../fx.js';
 import { Tribune, avatarKey } from '../tribune.js';
 import { STAGES } from '../stages.js';
 import { isBoy, GIRL_COLORS, BOY_COLORS, gx } from '../../common.js';
@@ -598,7 +598,7 @@ export class KoncertasScene extends Phaser.Scene {
     // stovinti (nusilenkimui) - atsisuka į publiką
     this.adrStand = this.add.container(ADR.x - 150, ADR.y + 20).setScale(0.6).setDepth(PIANO.y + 90).setVisible(false);
     const sb = this.add.image(0, 0, 'adr_walk_a').setOrigin(0.5, 1);
-    const sh = this.add.image(2, -244, headKey).setOrigin(0.5, face ? 0.5 : 0.56);
+    const sh = this.add.image(2, face ? -228 : -244, headKey).setOrigin(0.5, face ? 0.5 : 0.56);
     if (face) sh.setDisplaySize(118, 118);
     this.adrStand.add([sb, sh]);
   }
@@ -636,7 +636,7 @@ export class KoncertasScene extends Phaser.Scene {
   }
 
   makeConductor() {
-    const t = this.A.host.teachers()[0];
+    const t = this.A.host.teachers()[0] || this.A.host.teacherKid();
     this.condName = t ? t.name : 'Daiva';
     this.add.image(COND.x, COND.y + 4, 'podium_box').setOrigin(0.5, 0.5).setScale(0.9).setDepth(COND.y - 1);
     const box = this.add.container(COND.x, COND.y).setScale(COND.s).setDepth(COND.y);
@@ -650,7 +650,7 @@ export class KoncertasScene extends Phaser.Scene {
 
   makeHud() {
     const D = 1800;
-    headText(this, 40, 54, STAGE.mission, 46, C.yellow).setOrigin(0, 0.5).setDepth(D);
+    fitW(headText(this, 40, 54, STAGE.title.toUpperCase(), 46, C.yellow).setOrigin(0, 0.5).setDepth(D), 720);
     this.phraseText = bodyText(this, 40, 108, `Frazė 1/${PHRASES.length}  ${'○'.repeat(PHRASES.length)}`, 30, C.yellow).setOrigin(0, 0.5).setDepth(D);
     this.mistakeText = bodyText(this, 40, 142, 'Klaidos: 0', 26, '#f1e6ff').setOrigin(0, 0.5).setDepth(D);
     bodyText(this, 1880, 40, 'Orkestro darna', 24, '#f1e6ff').setOrigin(1, 0.5).setDepth(D);

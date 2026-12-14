@@ -8,7 +8,7 @@
 //  - keleiviai - moja iš autobuso ir laiko duris (+1 s, daugiausia +5 s).
 // Kiekvienas turi po 2 mygtukus (žr. stages.js).
 
-import { cityBackdrop, headText, bodyText, banner, subtitle, floatText, missionCard, C } from '../fx.js';
+import { cityBackdrop, fitW, headText, bodyText, banner, subtitle, floatText, missionCard, C } from '../fx.js';
 import { Tribune, avatarKey } from '../tribune.js';
 import { STAGES } from '../stages.js';
 import { BUS_WINDOWS, BUS_DOOR, BUS_H } from '../art.js';
@@ -605,7 +605,7 @@ export class BusScene extends Phaser.Scene {
   }
 
   driverImage(container, x, y, size) {
-    const t = this.A.host.teachers()[0];
+    const t = this.A.host.teachers()[0] || this.A.host.teacherKid();
     if (!t || !this.textures.exists(avatarKey(t.name))) return null;
     const img = this.add.image(x, y, avatarKey(t.name)).setDisplaySize(size, size);
     if (container) container.add(img);
@@ -632,7 +632,7 @@ export class BusScene extends Phaser.Scene {
   // ---------------- HUD ----------------
   makeHud() {
     const D = 750;
-    headText(this, 40, 54, STAGE.mission, 46, C.yellow).setOrigin(0, 0.5).setDepth(D);
+    fitW(headText(this, 40, 54, STAGE.title.toUpperCase(), 46, C.yellow).setOrigin(0, 0.5).setDepth(D), 720);
     bodyText(this, 40, 110, 'Mamos skambučiai', 22, '#f1e6ff').setOrigin(0, 0.5).setDepth(D);
     this.stars = [0, 1, 2, 3, 4].map((i) => this.add.image(268 + i * 46, 108, 'star_off').setDepth(D).setScale(0.8));
 

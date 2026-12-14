@@ -11,7 +11,7 @@
 // Mokytoja - laoshi (老师): „Lėčiau!“ (hieroglifai krenta lėčiau) ir „Hongbao 🧧“ (per gaudymą pati numeta
 // 3 teisingas korteles šalia Adrianos; paspaudus per klausimą - numeta, kai prasidės gaudymas).
 
-import { headText, bodyText, banner, subtitle, missionCard, C } from '../fx.js';
+import { fitW, headText, bodyText, banner, subtitle, missionCard, C } from '../fx.js';
 import { Tribune, avatarKey } from '../tribune.js';
 import { STAGES } from '../stages.js';
 import { CJK_FONT, FLOOR_Y } from '../art-china.js';
@@ -600,7 +600,7 @@ export class KinuScene extends Phaser.Scene {
   }
 
   makeTeacher() {
-    const t = this.A.host.teachers()[0];
+    const t = this.A.host.teachers()[0] || this.A.host.teacherKid();
     this.teacherName = t ? t.name : 'Daiva';
     const box = this.add.container(505, 925).setScale(0.6).setDepth(925);
     const body = this.add.image(0, 0, 'teacher_body').setOrigin(0.5, 1);
@@ -621,7 +621,7 @@ export class KinuScene extends Phaser.Scene {
     this.adrBox = this.add.container(this.adrX, ADR_Y).setScale(ADR_S).setDepth(950);
     this.adrBody = this.add.image(0, 0, 'adr_walk_a').setOrigin(0.5, 1);
     const face = this.textures.exists('adr_face');
-    const head = this.add.image(2, -244, face ? 'adr_face' : 'adr_head').setOrigin(0.5, face ? 0.5 : 0.56);
+    const head = this.add.image(2, face ? -228 : -244, face ? 'adr_face' : 'adr_head').setOrigin(0.5, face ? 0.5 : 0.56);
     if (face) head.setDisplaySize(118, 118);
     const basket = this.add.image(0, -100, 'basket');
     this.adrBox.add([this.adrBody, head, basket]);
@@ -629,7 +629,7 @@ export class KinuScene extends Phaser.Scene {
 
   makeHud() {
     const D = 1800;
-    headText(this, 40, 54, STAGE.mission, 46, C.yellow).setOrigin(0, 0.5).setDepth(D);
+    fitW(headText(this, 40, 54, STAGE.title.toUpperCase(), 46, C.yellow).setOrigin(0, 0.5).setDepth(D), 720);
     this.scoreText = bodyText(this, 1880, 40, 'Pagauta: 0   Ups: 0', 26, '#f1e6ff').setOrigin(1, 0.5).setDepth(D);
     this.stateText = this.cjk(1130, 40, '', 40, C.yellow).setDepth(D);
   }

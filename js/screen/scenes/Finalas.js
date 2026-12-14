@@ -11,7 +11,7 @@
 // rodoma ekrane ir nusiunčiama į kiekvieno telefoną (išsaugoti / dalintis).
 // Žaidimo dalis nuo „3-2-1“ iki eglės įžiebimo - ne ilgiau 45 s.
 
-import { headText, bodyText, banner, subtitle, missionCard, snow, C } from '../fx.js';
+import { fitW, headText, bodyText, banner, subtitle, missionCard, snow, C } from '../fx.js';
 import { Tribune, avatarKey } from '../tribune.js';
 import { STAGES } from '../stages.js';
 import { TREE, treeHalfWidth } from '../art-final.js';
@@ -705,7 +705,7 @@ export class FinalasScene extends Phaser.Scene {
   }
 
   makeTeacher() {
-    const t = this.A.host.teachers()[0];
+    const t = this.A.host.teachers()[0] || this.A.host.teacherKid();
     this.teacherName = t ? t.name : 'Daiva';
     const box = this.add.container(TEACH.x, TEACH.y).setScale(TEACH.s).setDepth(940);
     const body = this.add.image(0, 0, 'teacher_body').setOrigin(0.5, 1);
@@ -727,7 +727,7 @@ export class FinalasScene extends Phaser.Scene {
     this.adrBox = this.add.container(ADR.x, ADR.y).setScale(ADR.s).setDepth(950);
     this.adrBody = this.add.image(0, 0, 'adr_walk_a').setOrigin(0.5, 1);
     const face = this.textures.exists('adr_face');
-    const head = this.add.image(2, -244, face ? 'adr_face' : 'adr_head').setOrigin(0.5, face ? 0.5 : 0.56);
+    const head = this.add.image(2, face ? -228 : -244, face ? 'adr_face' : 'adr_head').setOrigin(0.5, face ? 0.5 : 0.56);
     if (face) head.setDisplaySize(118, 118);
     // drono pultelis
     const remote = this.add.rectangle(4, -104, 64, 36, 0x2a1840).setStrokeStyle(5, 0x14081f);
@@ -743,7 +743,7 @@ export class FinalasScene extends Phaser.Scene {
 
   makeHud() {
     const D = 1800;
-    headText(this, 40, 54, STAGE.mission, 46, C.yellow).setOrigin(0, 0.5).setDepth(D);
+    fitW(headText(this, 40, 54, STAGE.title.toUpperCase(), 46, C.yellow).setOrigin(0, 0.5).setDepth(D), 720);
     this.counterText = headText(this, 1500, 54, '', 34, C.white).setDepth(D);
     this.timerText = bodyText(this, 1880, 40, '⏱ 0:45', 30, '#f1e6ff').setOrigin(1, 0.5).setDepth(D);
     this.stateText = headText(this, 960, 54, '', 34, C.yellow).setDepth(D); // viršuje - kad neuždengtų eglės viršūnės

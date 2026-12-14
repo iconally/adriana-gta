@@ -11,7 +11,7 @@
 // Mokytoja - komisija: „Bravo!“ (stipriai ramina) ir griežtas žvilgsnis (sutrikdo).
 // Pabaigoje komisija parodo balą.
 
-import { headText, bodyText, banner, subtitle, missionCard, snow, C } from '../fx.js';
+import { fitW, headText, bodyText, banner, subtitle, missionCard, snow, C } from '../fx.js';
 import { Tribune, avatarKey } from '../tribune.js';
 import { STAGES } from '../stages.js';
 import { runwayY, runwayHW } from '../art-show.js';
@@ -544,7 +544,7 @@ export class PodiumasScene extends Phaser.Scene {
     const now = this.time.now;
     if (v) {
       this.tweens.add({ targets: v.box, y: v.y - 12 * v.s, yoyo: true, duration: 110 });
-      this.kidBubble(v, 'Plo plo!', C.yellow, 26);
+      this.kidBubble(v, Math.random() < 0.5 ? 'Valio!' : 'Bravo!', C.yellow, 26);
     }
     if (now - this.lastClapSfx > 120) { this.lastClapSfx = now; this.A.sfx.clap(); }
     this.clapTimes = this.clapTimes.filter((t) => now - t < 1000);
@@ -704,7 +704,7 @@ export class PodiumasScene extends Phaser.Scene {
   }
 
   makeJury() {
-    const t = this.A.host.teachers()[0];
+    const t = this.A.host.teachers()[0] || this.A.host.teacherKid();
     const name = t ? t.name : 'Daiva';
     const scale = 0.72;
     const box = this.add.container(JURY.x, JURY.y - 36).setScale(scale).setDepth(JURY.y - 2);
@@ -723,7 +723,7 @@ export class PodiumasScene extends Phaser.Scene {
     this.adrInner = this.add.container(0, 0);
     this.adrBody = this.add.image(0, 0, 'adr_walk_a').setOrigin(0.5, 1);
     const face = this.textures.exists('adr_face');
-    this.adrHead = this.add.image(2, -244, face ? 'adr_face' : 'adr_head').setOrigin(0.5, face ? 0.5 : 0.56);
+    this.adrHead = this.add.image(2, face ? -228 : -244, face ? 'adr_face' : 'adr_head').setOrigin(0.5, face ? 0.5 : 0.56);
     if (face) this.adrHead.setDisplaySize(118, 118);
     this.adrHeadBack = this.add.image(2, -244, 'adr_head_back').setOrigin(0.5, 0.56).setVisible(false);
     this.adrInner.add([this.adrBody, this.adrHead, this.adrHeadBack]);
@@ -739,7 +739,7 @@ export class PodiumasScene extends Phaser.Scene {
 
   makeHud() {
     const D = 1800;
-    headText(this, 40, 54, STAGE.mission, 46, C.yellow).setOrigin(0, 0.5).setDepth(D);
+    fitW(headText(this, 40, 54, STAGE.title.toUpperCase(), 46, C.yellow).setOrigin(0, 0.5).setDepth(D), 720);
     this.stumbleText = bodyText(this, 40, 108, 'Suklupo: 0', 26, '#f1e6ff').setOrigin(0, 0.5).setDepth(D);
     this.styleText = bodyText(this, 40, 142, 'Stilius: 0', 26, '#f1e6ff').setOrigin(0, 0.5).setDepth(D);
     // pusiausvyra

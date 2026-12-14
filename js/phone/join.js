@@ -316,7 +316,9 @@ function renderMap(m) {
   $('next-lbl').textContent = n ? `KITA MISIJA · ${n.nr} IŠ ${m.done.length}` : 'VISOS MISIJOS ĮVYKDYTOS!';
   $('next-icon').textContent = n ? n.icon : '🎄';
   $('next-title').textContent = n ? n.title : (teacher ? 'Ačiū, kad žaidėte!' : 'Ačiū, kad žaidei!');
-  $('next-mission').textContent = n ? n.mission : 'LINKSMŲ KALĖDŲ!';
+  // Užduoties eilutės (didžiosiomis) prieš misiją nerodom - užtenka pavadinimo ir aprašymo.
+  $('next-mission').textContent = n ? '' : 'LINKSMŲ KALĖDŲ!';
+  $('next-mission').hidden = !!n;
   $('next-teaser').textContent = n ? n.teaser || '' : '';
   $('next-teaser').hidden = !(n && n.teaser);
   const dots = $('next-dots');
@@ -330,11 +332,10 @@ function renderMap(m) {
   const tb = $('next-teacher');
   tb.hidden = !(teacher && n && m.teacher);
   if (!tb.hidden) {
-    tb.innerHTML = '<b></b> <span></span>';
-    tb.firstChild.textContent = `Jūsų vaidmuo: ${m.teacher.emoji} ${m.teacher.name}.`;
-    tb.lastChild.textContent = m.teacher.desc;
+    tb.innerHTML = '<b></b>';
+    tb.firstChild.textContent = `Jūsų vaidmuo: ${m.teacher.emoji} ${m.teacher.name}`;
   }
-  $('role-state').textContent = n ? `Adriana keliauja - ${teacher ? 'žiūrėkite' : 'žiūrėk'} į ekraną!` : 'Žaidimas baigtas! 🎉';
+  $('role-state').textContent = n ? '' : 'Žaidimas baigtas! 🎉';
   $('role-state').className = 'state';
 }
 

@@ -36,11 +36,11 @@
     "Oi! {vardas} išbandė laiptus kitaip."
   ],
   "doors": [
-    "Mokytoja palaiko duris: +1 s!",
+    "Mokytoja laiko duris: +1 s!",
     "Durys dar atviros!"
   ],
   "doors_max": [
-    "Ilgiau durų palaikyti nebegalima!"
+    "Ilgiau durų laikyti nebegalima!"
   ],
   "whistle": [
     "FIIIT! Mesti draudžiama!",

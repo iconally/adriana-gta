@@ -11,12 +11,12 @@
 // Broliukai (2 metų) sėdi prie medinio traukinuko bėgių prieš didelį langą su TV bokštu.
 // Jų verksmas girdisi visą laiką: kuo daugiau ašarų (ir kuo daugiau gąsdina), tuo garsiau.
 
-import { headText, bodyText, banner, subtitle, floatText, missionCard, C } from '../fx.js';
+import { fitW, headText, bodyText, banner, subtitle, floatText, missionCard, C } from '../fx.js';
 import { Tribune } from '../tribune.js';
 import { STAGES } from '../stages.js';
 import { HOME_WINDOW, TOWER } from '../art-home.js';
 import { phoneResult } from '../results.js';
-import { gx } from '../../common.js';
+import { gx, teacherLabel } from '../../common.js';
 
 const STAGE = STAGES.broliai;
 const FLOOR = 905; // Adrianos pėdų linija
@@ -563,7 +563,7 @@ export class BroliaiScene extends Phaser.Scene {
     for (const b of this.crying()) this.addTears(b, -MIRACLE);
     const W = HOME_WINDOW;
     floatText(this, W.x + W.w / 2, W.y + 80, '✨ STEBUKLAS ✨', { color: C.yellow, size: 48, rise: 40, ms: 2200 }).setDepth(860);
-    this.maybeSub(this.A.lines.pick('broliai', 'miracle', { vardas: player.name }), C.yellow, 0);
+    this.maybeSub(this.A.lines.pick('broliai', 'miracle', { vardas: teacherLabel(player.name) }), C.yellow, 0);
   }
 
   // TV bokštas tampa egle: lemputės kūgiu aplink bokštą ir žvaigždė viršuje.
@@ -623,7 +623,7 @@ export class BroliaiScene extends Phaser.Scene {
   // ---------------- HUD ----------------
   makeHud() {
     const D = 750;
-    headText(this, 40, 54, STAGE.mission, 46, C.yellow).setOrigin(0, 0.5).setDepth(D);
+    fitW(headText(this, 40, 54, STAGE.title.toUpperCase(), 46, C.yellow).setOrigin(0, 0.5).setDepth(D), 720);
     bodyText(this, 40, 114, 'Čiulptukai', 26, '#f1e6ff').setOrigin(0, 0.5).setDepth(D);
     this.soskeIcons = [0, 1].map((i) => this.add.image(214 + i * 64, 112, 'soske').setDepth(D).setScale(0.75).setTint(0x4a3a66).setAlpha(0.8));
     this.timerText = headText(this, 960, 70, '0:30', 92, C.white).setDepth(D);
@@ -714,7 +714,7 @@ export class BroliaiScene extends Phaser.Scene {
     // geriausias apšvietėjas - kas daugiausiai junginėjo šviesą ir girliandą
     const lights = all.map((x) => [x, (x.counts.tamsa || 0) + (x.counts.girlianda || 0)]).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1])[0];
     if (lights) rows.push([`${gx(lights[0].name, 'Geriausias apšvietėjas', 'Geriausia apšvietėja')}: ${lights[0].name} (${lights[1]})`, C.teal]);
-    if (this.miracleBy) rows.push([`TV bokštą įžiebė: ${this.miracleBy}`, C.yellow]);
+    if (this.miracleBy) rows.push([`TV bokštą įžiebė: ${teacherLabel(this.miracleBy)}`, C.yellow]);
     const pidOf = (name) => this.A.host.playerByName(name)?.pid;
     phoneResult(this, {
       head: ok ? 'BROLIUKAI RAMŪS!' : 'BEVEIK!', ok,

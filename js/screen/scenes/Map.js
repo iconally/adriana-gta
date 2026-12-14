@@ -1,7 +1,7 @@
 // Žemėlapis tarp etapų: Adrianos dienos maršrutas per Vilnių,
 // žyma "JŪS ESATE ČIA" ir kitos misijos kortelė.
 
-import { headText, bodyText, subtitle, snow, C } from '../fx.js';
+import { headText, bodyText, subtitle, snow, sentence, C } from '../fx.js';
 import { Tribune } from '../tribune.js';
 import { LOBBY, ROUTE, STAGES } from '../stages.js';
 
@@ -367,9 +367,9 @@ export class MapScene extends Phaser.Scene {
     this.panelKicker.setText(`MISIJA ${stage.nr}  ·  ${where.toUpperCase()}`);
     const kmax = PANEL_W - 50;
     this.panelKicker.setScale(this.panelKicker.width > kmax ? kmax / this.panelKicker.width : 1);
-    this.panelTitle.setText(stage.mission);
-    // Jei tikra vieta jau pasako pavadinimą (Namai, Stotelė), rodom etapo pavadinimą.
-    this.panelDesc.setText(where.toLowerCase().includes(stage.place.toLowerCase()) ? stage.title : stage.place);
+    // Didelis - misijos pavadinimas, po juo mažiau - užduotis.
+    this.panelTitle.setText(stage.title.toUpperCase());
+    this.panelDesc.setText(sentence(stage.mission));
     const max = PANEL_W - 50;
     const fit = this.panelTitle.width > max ? max / this.panelTitle.width : 1;
     this.panelTitle.setScale(fit);

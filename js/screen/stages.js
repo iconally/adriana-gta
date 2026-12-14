@@ -36,7 +36,7 @@ export const STAGES = {
     teacherRole: 'stebukladare',
     roles: {
       ramintojas: {
-        name: 'Auklė', emoji: '🧸', desc: 'Padėk Adrianai! Mesk broliukams žaisliuką arba dainuok lopšinę - jie verks mažiau.',
+        name: 'Auklė', emoji: '🧸', desc: 'Padėk Adrianai! Mesk broliukams žaisliuką arba dainuok lopšinę - jie greičiau nurims.',
         buttons: [
           { id: 'zaislas', label: 'Mesti žaisliuką', emoji: '🧸', cd: 2500, ok: 'Pagavo!' },
           { id: 'lopsine', label: 'Lopšinė', emoji: '🎵', cd: 1500, ok: '♪ ♫' },
@@ -77,7 +77,7 @@ export const STAGES = {
     teacherRole: 'budetoja',
     roles: {
       krovikas: {
-        name: 'Kuprinės krovikas', emoji: '📚', desc: 'Adrianos kuprinė per lengva! Įmesk knygą - ji lips lėčiau. Arba mandariną - tiesiog juokui.',
+        name: 'Kuprinės krovikas', emoji: '📚', desc: 'Adrianos kuprinė per lengva! Įmesk knygą - ji lips lėčiau. Arba mandariną - dėl juoko.',
         buttons: [
           { id: 'knyga', label: 'Įmesti knygą', emoji: '📕', cd: 3500, ok: 'Sunkiau!' },
           { id: 'mandarinas', label: 'Įmesti mandariną', emoji: '🍊', cd: 1500, ok: 'Skanu!' },
@@ -91,9 +91,9 @@ export const STAGES = {
         ],
       },
       budetoja: {
-        name: 'Budinti mokytoja', emoji: '🔔', desc: 'Palaikykite duris - Adrianai +1 s. Arba švilpkite - 5 s niekas negalės mesti knygų!',
+        name: 'Budinti mokytoja', emoji: '🔔', desc: 'Laikykite duris - Adrianai +1 s. Arba švilpkite - 5 s niekas negalės mesti knygų!',
         buttons: [
-          { id: 'duris', label: 'Palaikyti duris', emoji: '🚪', cd: 2500, ok: '+1 s!' },
+          { id: 'duris', label: 'Laikyti duris', emoji: '🚪', cd: 2500, ok: '+1 s!' },
           { id: 'svilpukas', label: 'Švilpukas: nemėtyti!', emoji: '📢', cd: 10000, ok: 'FIIIT!' },
         ],
       },
@@ -104,7 +104,7 @@ export const STAGES = {
     nr: 3,
     title: 'Kai mokytoja nusisuka',
     mission: 'PERDUOK ATVIRUKĄ',
-    teaser: 'Kol mokytoja rašo lentoje, perduokite atviruką iš rankų į rankas. Tik kad neprigautų!', // telefone žemėlapio metu - apie ką misija
+    teaser: 'Kol mokytoja rašo lentoje, perduokite atviruką vienas kitam, kad ji nepamatytų!', // telefone žemėlapio metu - apie ką misija
     // Visi vaikai turi mygtuką „Perduoti“, skiriasi tik antrasis.
     // Atvirukas keliauja atsitiktine tvarka (be pasikartojimų), paskutinė gauna mokytoja.
     slots: [
@@ -172,7 +172,7 @@ export const STAGES = {
         ],
       },
       lenta: {
-        name: 'Mokytoja prie lentos', emoji: '👀', desc: 'Atsisukite ir prigaukite, pas ką atvirukas! Arba tęskite pamoką.',
+        name: 'Mokytoja prie lentos', emoji: '👀', desc: 'Atsisukite - gal pamatysite, kas perduoda atviruką! Arba tęskite pamoką.',
         buttons: [
           { id: 'atsisukti', label: 'Atsisukti!', emoji: '👀', cd: 5000, ok: 'Kas čia vyksta?' },
           { id: 'rasyti', label: 'Tęsti pamoką', emoji: '✏️', cd: 3000, ok: 'Tęsiam!' },
@@ -238,17 +238,17 @@ export const STAGES = {
         ],
       },
       vairuotoja: {
-        name: 'Autobuso vairuotoja', emoji: '🚍', desc: 'Pypsėkite ir palaikykite duris, kad Adriana spėtų!',
+        name: 'Autobuso vairuotoja', emoji: '🚍', desc: 'Pypsėkite ir laikykite duris, kad Adriana spėtų!',
         buttons: [
           { id: 'pypseti', label: 'Pypsėti', emoji: '📯', cd: 1500, ok: 'PYP PYP!' },
-          { id: 'duris', label: 'Palaikyti duris', emoji: '🚪', cd: 1200, ok: 'Laukiam!' },
+          { id: 'duris', label: 'Laikyti duris', emoji: '🚪', cd: 1200, ok: 'Laukiam!' },
         ],
       },
       keleivis: {
-        name: 'Keleivis', emoji: '🚌', desc: 'Tu jau autobuse! Mojuok pro langą ir palaikyk duris, kad Adriana spėtų.',
+        name: 'Keleivis', emoji: '🚌', desc: 'Tu jau autobuse! Mojuok pro langą ir laikyk duris, kad Adriana spėtų.',
         buttons: [
           { id: 'mojuoti', label: 'Mojuoti', emoji: '👋', cd: 1800, ok: 'Ieškok savęs lange!' },
-          { id: 'duris', label: 'Palaikyti duris', emoji: '🚪', cd: 1500, ok: 'Palaikei duris!' },
+          { id: 'duris', label: 'Laikyti duris', emoji: '🚪', cd: 1500, ok: 'Laikai duris!' },
         ],
       },
     },

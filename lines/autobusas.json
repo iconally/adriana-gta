@@ -38,7 +38,7 @@
     "{vardas} jau sėdi autobuse. Gudru."
   ],
   "doors": [
-    "{vardas} palaiko duris! +1 s",
+    "{vardas} laiko duris! +1 s",
     "{vardas} - {g:durų herojus|durų herojė}! +1 s",
     "{vardas} ir vairuotoja - {g:geriausi draugai|geriausios draugės}. +1 s"
   ],
