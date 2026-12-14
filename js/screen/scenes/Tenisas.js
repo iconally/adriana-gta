@@ -121,7 +121,7 @@ export class TenisasScene extends Phaser.Scene {
       mission: STAGE.mission,
       title: `${STAGE.title} - Sereikiškių parkas`,
       tip: A.lines.pick('tenisas', 'intro'),
-      controls: 'Klasė: balsuok telefone, kur muš Sniego senis (⬅️ ⬆️ ➡️).   Adriana: ← → bėk, TARPAS - smūgis, kai kamuoliukas pasiekia auksinį ratą.',
+      controls: 'Klasė: balsuok telefone, kur muš senis (⬅️ ⬆️ ➡️).   Adriana: ← → bėk, TARPAS - smūgis prie auksinio rato.',
     });
     this.card.setDepth(1900);
 
@@ -453,9 +453,9 @@ export class TenisasScene extends Phaser.Scene {
     this.zoneTxt.forEach((t) => t.setText(''));
     for (const m of this.voteMarks.values()) m.destroy();
     this.voteMarks.clear();
-    // tablo: laimėtas mačas 1 : 0
-    this.sbL.setText(w === 'adr' ? '1' : '0');
-    this.sbR.setText(w === 'adr' ? '0' : '1');
+    // tablo po mačo: laimėtų taškų skaičius (tas pats, kas rezultatuose „Taškai 3 : 0“)
+    this.sbL.setText(String(this.adr));
+    this.sbR.setText(String(this.klase));
     this.sbNote.setText(w === 'adr' ? 'MAČAS - ADRIANOS!' : 'MAČAS - KLASĖS!');
     this.A.host.setStatus({ text: w === 'adr' ? 'Mačą laimėjo Adriana! Žiūrėk į ekraną' : 'Mačą laimėjo klasė! 🎉 Žiūrėk į ekraną', tone: 'go' });
     this.A.sfx.win();
@@ -483,11 +483,11 @@ export class TenisasScene extends Phaser.Scene {
     ];
     const best = (k) => all.map((x) => [x, x.counts[k] || 0]).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1])[0];
     const strat = best('strateg');
-    if (strat) rows.push([`${gx(strat[0].name, 'Gudriausias strategas', 'Gudriausia strategė')}: ${strat[0].name} (${plural(strat[1], 'taškas', 'taškai', 'taškų')} klasei)`, C.teal]);
+    if (strat) rows.push([`Daugiausiai taškų atnešė: ${strat[0].name} (${plural(strat[1], 'taškas', 'taškai', 'taškų')})`, C.teal]);
     const fast = all.filter((x) => x.fast != null).sort((a, b) => a.fast - b.fast)[0];
-    if (fast) rows.push([`${gx(fast.name, 'Greičiausias balsuotojas', 'Greičiausia balsuotoja')}: ${fast.name} (${(fast.fast / 1000).toFixed(1).replace('.', ',')} s)`, C.green]);
+    if (fast) rows.push([`Greičiausiai balsavo: ${fast.name} (${(fast.fast / 1000).toFixed(1).replace('.', ',')} s)`, C.green]);
     const sw = best('persigalvojo');
-    if (sw) rows.push([`Daugiausia kartų persigalvojo: ${sw[0].name} (${sw[1]})`, C.yellow]);
+    if (sw) rows.push([`Daugiausiai kartų persigalvojo: ${sw[0].name} (${sw[1]})`, C.yellow]);
     phoneResult(this, {
       head: 'MAČAS BAIGTAS!',
       headFor: (p, role, teacher) => (teacher ? null : this.winnerSide === 'adr' ? ['ADRIANA LAIMĖJO!', false] : ['JŪS LAIMĖJOTE!', true]),
@@ -497,9 +497,9 @@ export class TenisasScene extends Phaser.Scene {
         st?.counts.persigalvojo && ['🔄 Persigalvojai', `${st.counts.persigalvojo} k.`],
       ]),
       awards: [
-        strat && [strat[0].pid, '🧠', gx(strat[0].name, 'Gudriausias strategas!', 'Gudriausia strategė!')],
+        strat && [strat[0].pid, '🧠', 'Daugiausiai taškų atnešei!'],
         fast && [fast.pid, '⚡', 'Greičiausiai balsavai!'],
-        sw && [sw[0].pid, '🔄', 'Daugiausia kartų persigalvojai!'],
+        sw && [sw[0].pid, '🔄', 'Daugiausiai kartų persigalvojai!'],
       ],
     });
     rows.slice(0, 6).forEach(([r, c], i) => box.add(bodyText(this, 0, -150 + i * 54, r, 30, c)));

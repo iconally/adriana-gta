@@ -357,8 +357,8 @@ export const STAGES = {
     id: 'kinu',
     nr: 7,
     title: 'Kinų kalbos pamoka',
-    mission: 'KINŲ KALBOS IŠŠŪKIS',
-    teaser: 'Kinų kalbos viktorina! Atspėk hieroglifą - tavo kortelė nukris Adrianai.', // telefone žemėlapio metu - apie ką misija
+    mission: 'PAGAUK HIEROGLIFUS',
+    teaser: 'Kinų kalbos viktorina! Atspėk, ką reiškia hieroglifas, o Adriana gaudys teisingus.', // telefone žemėlapio metu - apie ką misija
     // Klasės viktorina: kiekviename raunde telefone - hieroglifas ir 2 atsakymai.
     // Mygtukų užrašus ir klausimą scena keičia kiekviename raunde.
     slots: Array(17).fill('mokinys'),
@@ -373,7 +373,7 @@ export const STAGES = {
         ],
       },
       laoshi: {
-        name: 'Laoshi 老师', emoji: '🏮', desc: 'Jūs - laoshi! „Lėčiau!“ - hieroglifai krenta lėčiau. „Hongbao 🧧“ - numetate Adrianai 3 teisingus hieroglifus.',
+        name: 'Laoshi 老师', emoji: '🏮', desc: 'Jūs - laoshi! „Lėčiau!“ - hieroglifai krenta lėčiau. „Hongbao“ (raudonas vokelis su dovana) - numetate Adrianai 3 teisingus hieroglifus.',
         buttons: [
           { id: 'leciau', label: 'Lėčiau!', emoji: '🐢', cd: 12000, ok: 'Lėčiau...' },
           { id: 'hongbao', label: 'Hongbao', emoji: '🧧', cd: 11000, ok: '红包!' },
@@ -393,7 +393,7 @@ export const STAGES = {
     teacherRole: 'teiseja',
     roles: {
       senio: {
-        name: 'Senio komanda', emoji: '⛄', desc: 'Jūs - Sniego senio komanda! Kai užsidegs „Balsuok!“ - rinkis, kur senis muš kamuoliuką. Kur balsuos dauguma, ten jis ir taikysis!',
+        name: 'Senio komanda', emoji: '⛄', desc: 'Jūs - Sniego senio komanda! Kai telefone pasirodys „Balsuok!“ - rinkis, kur senis muš kamuoliuką. Kur balsuos dauguma, ten jis ir taikysis!',
         buttons: [
           { id: 'kaire', label: 'Kairė', emoji: '⬅️', cd: 300, ok: 'Balsas: kairė!' },
           { id: 'centras', label: 'Centras', emoji: '⬆️', cd: 300, ok: 'Balsas: centras!' },
@@ -401,7 +401,7 @@ export const STAGES = {
         ],
       },
       teiseja: {
-        name: 'Teisėja', emoji: '🧑‍⚖️', desc: 'Jūs - teisėja! „Aut!“ - kartą panaikinate klasės tašką (padeda Adrianai). „Slaptas balsavimas“ - Adriana nemato, kur balsuoja klasė (padeda klasei).',
+        name: 'Teisėja', emoji: '🧑‍⚖️', desc: 'Jūs - teisėja! „Aut!“ - vieną kartą per mačą panaikinate klasės tašką (padeda Adrianai). „Slaptas balsavimas“ - Adriana nemato, kur balsuoja klasė (padeda klasei).',
         buttons: [
           { id: 'aut', label: 'Aut!', emoji: '🚩', cd: 3000, ok: 'Aut!' },
           { id: 'tyla', label: 'Slaptas balsavimas', emoji: '🤫', cd: 15000, ok: 'Slapta!' },
@@ -474,7 +474,7 @@ export const ROUTE = [
   { id: 'autobusas', nr: 4, title: 'Bėgimas iki autobuso', mission: 'SPĖK Į AUTOBUSĄ', place: 'Stotelė', where: 'Stotelė', icon: '🚌', pos: [321, 232], scene: 'Bus' },
   { id: 'podiumas', nr: 5, title: 'Mados šou Vingio estradoje', mission: 'NENUGRIŪK PODIUME', place: 'Mados šou', where: 'Vingio estrada', icon: '👗', pos: [564, 625], scene: 'Podiumas' },
   { id: 'pianinas', nr: 6, title: 'Kalėdinis koncertas Filharmonijoje', mission: 'SUGROK KALĖDŲ MELODIJĄ', place: 'Fortepijono koncertas', where: 'Filharmonija', icon: '🎹', pos: [1541, 793], scene: 'Koncertas' },
-  { id: 'kinu', nr: 7, title: 'Kinų kalbos pamoka', mission: 'KINŲ KALBOS IŠŠŪKIS', place: 'Kinų kalbos pamoka', where: 'Konfucijaus institutas', icon: '🐼', pos: [1475, 692], scene: 'Kinu' },
+  { id: 'kinu', nr: 7, title: 'Kinų kalbos pamoka', mission: 'PAGAUK HIEROGLIFUS', place: 'Kinų kalbos pamoka', where: 'Konfucijaus institutas', icon: '🐼', pos: [1475, 692], scene: 'Kinu' },
   { id: 'tenisas', nr: 8, title: 'Tenisas', mission: 'ATMUŠK KAMUOLIUKUS', place: 'Teniso treniruotė', where: 'Sereikiškių parkas', icon: '🎾', pos: [1754, 592], scene: 'Tenisas' },
   { id: 'robotas', nr: 9, title: 'Dovanų robotas', mission: 'UŽPROGRAMUOK ROBOTĄ', place: 'Programavimo būrelis', where: 'Baltasis tiltas', icon: '🤖', pos: [1103, 387], scene: 'Robotas' },
   { id: 'finalas', nr: 10, title: 'Finalas: eglė', mission: 'ĮŽIEBK EGLĘ', place: 'Kalėdinis klasės vakarėlis', where: 'Katedros aikštė', icon: '🎄', pos: [1492, 575], scene: 'Finalas' },

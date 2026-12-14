@@ -132,7 +132,7 @@ export function missionCard(scene, { nr, mission, title, tip, controls }) {
   gradientFill(big, ['#fff07a', '#ffb03a', '#ff3ea5']);
   const small = bodyText(scene, 960, 510, place ? `${sentence(mission)}  ·  ${place}` : sentence(mission), 36, C.white);
   const tipT = bodyText(scene, 960, 660, tip, 34, '#f1e6ff', { wordWrap: { width: 1400 } });
-  const ctrl = bodyText(scene, 960, 760, controls, 30, C.teal);
+  const ctrl = fitW(bodyText(scene, 960, 760, controls, 30, C.teal), 1840); // ilga eilutė - sumažinama, kad neišlįstų už ekrano
   const go = headText(scene, 960, 900, 'ENTER - PRADĖTI', 56, C.white);
   scene.tweens.add({ targets: go, alpha: 0.25, yoyo: true, repeat: -1, duration: 650 });
   box.add([dim, stripe, kicker, big, small, tipT, ctrl, go]);

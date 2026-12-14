@@ -1,4 +1,4 @@
-// 7 etapas: Kinų kalbos pamoka (Konfucijaus institutas) - „KINŲ KALBOS IŠŠŪKIS“.
+// 7 etapas: Kinų kalbos pamoka (Konfucijaus institutas) - „PAGAUK HIEROGLIFUS“.
 //
 // 3 raundai, po vieną žodį (雪 sniegas, 星 žvaigždė, 树 medis):
 //  1) Viktorina: ekrane hieroglifas ir pinjinis, telefonuose - 2 atsakymai. Adriana irgi spėja (← / →).
@@ -426,7 +426,7 @@ export class KinuScene extends Phaser.Scene {
     const fast = all.filter((x) => x.fast != null).sort((a, b) => a.fast - b.fast)[0];
     if (fast) rows.push([`Greičiausiai atsakė teisingai: ${fast.name} (${(fast.fast / 1000).toFixed(1).replace('.', ',')} s)`, C.teal]);
     const helper = best('padejo');
-    if (helper) rows.push([`${gx(helper[0].name, 'Geriausias padėjėjas', 'Geriausia padėjėja')}: ${helper[0].name} (${helper[1]})`, C.yellow]);
+    if (helper) rows.push([`Daugiausiai padėjo Adrianai: ${helper[0].name} (${helper[1]})`, C.yellow]);
     phoneResult(this, {
       head: 'KINŲ KALBA ĮVEIKTA!',
       rows: (p, st) => [
@@ -438,7 +438,7 @@ export class KinuScene extends Phaser.Scene {
       awards: [
         ...topRight.map((x) => [x.pid, '✅', allRight ? `Atspėjai visus ${WORDS.length}!` : 'Daugiausiai teisingų atsakymų!']),
         fast && [fast.pid, '⚡', 'Greičiausiai atsakei teisingai!'],
-        helper && [helper[0].pid, '🏮', gx(helper[0].name, 'Geriausias padėjėjas!', 'Geriausia padėjėja!')],
+        helper && [helper[0].pid, '🏮', 'Daugiausiai padėjai Adrianai!'],
       ],
     });
     rows.slice(0, 6).forEach(([r, c], i) => box.add(bodyText(this, 0, -150 + i * 54, r, 30, c)));
@@ -630,7 +630,7 @@ export class KinuScene extends Phaser.Scene {
   makeHud() {
     const D = 1800;
     fitW(headText(this, 40, 54, STAGE.title.toUpperCase(), 46, C.yellow).setOrigin(0, 0.5).setDepth(D), 720);
-    this.scoreText = bodyText(this, 1880, 40, 'Pagauta: 0   Ups: 0', 26, '#f1e6ff').setOrigin(1, 0.5).setDepth(D);
+    this.scoreText = bodyText(this, 1880, 40, 'Pagauta: 0   Klaidos: 0', 26, '#f1e6ff').setOrigin(1, 0.5).setDepth(D);
     this.stateText = this.cjk(1130, 40, '', 40, C.yellow).setDepth(D);
   }
 
@@ -720,6 +720,6 @@ export class KinuScene extends Phaser.Scene {
     if (this.mode === 'catch' && (now >= this.catchEnd || (allDropped && now >= this.catchEnd - 2500)) && !this.items.length) this.endCatch();
     else if (this.mode === 'catch' && now >= this.catchEnd + 1800) this.endCatch();
 
-    this.scoreText.setText(`Pagauta: ${this.caught}   Ups: ${this.ups}`);
+    this.scoreText.setText(`Pagauta: ${this.caught}   Klaidos: ${this.ups}`);
   }
 }
