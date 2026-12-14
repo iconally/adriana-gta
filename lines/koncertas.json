@@ -1,9 +1,9 @@
 {
   "intro": [
-    "Adriana - tai rojalis! Spausk klavišą, kuris parašytas šviečiančioje natoje.",
+    "Adriana skambina rojaliu! Spausk klavišą, užrašytą ant šviečiančios natos.",
     "Eilė: rojalis, būgnai, rojalis, trimitai, rojalis, smuikai, rojalis, varpeliai - ir finalas!",
     "Patarimas: orkestre groja tik ta grupė, kurios telefonas žalias!",
-    "Patarimas: A S D F G - tai Do Re Mi Fa Sol."
+    "Patarimas: A S D F G - tai do re mi fa sol."
   ],
   "start": [
     "Šviesos gęsta... Koncertas prasideda!",
@@ -45,7 +45,7 @@
     "Ovacijos! Visi nusilenkia!"
   ],
   "success": [
-    "Kalėdų koncertas įvykdytas! BIS!",
+    "Kalėdų koncertas pavyko! BIS!",
     "Filharmonija ploja atsistojusi!",
     "Tikras kalėdinis stebuklas!"
   ]

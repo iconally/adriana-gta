@@ -14,7 +14,7 @@
 import { headText, bodyText, banner, subtitle, missionCard, C } from '../fx.js';
 import { Tribune, avatarKey } from '../tribune.js';
 import { STAGES } from '../stages.js';
-import { isBoy, GIRL_COLORS, BOY_COLORS } from '../../common.js';
+import { isBoy, GIRL_COLORS, BOY_COLORS, gx } from '../../common.js';
 import { phoneResult } from '../results.js';
 
 const STAGE = STAGES.pianinas;
@@ -392,9 +392,9 @@ export class KoncertasScene extends Phaser.Scene {
     const hit = best('taiku');
     if (hit) rows.push([`Daugiausiai pataikė į natas: ${hit[0].name} (${hit[1]})`, C.green]);
     const sour = best('netikra');
-    if (sour) rows.push([`Nekantriausias muzikantas: ${sour[0].name} (${sour[1]})`, C.red]);
+    if (sour) rows.push([`${gx(sour[0].name, 'Nekantriausias muzikantas', 'Nekantriausia muzikantė')}: ${sour[0].name} (${sour[1]})`, C.red]);
     const bow = best('nusilenkti');
-    if (bow) rows.push([`Mandagiausias muzikantas: ${bow[0].name} (${bow[1]})`, '#f1e6ff']);
+    if (bow) rows.push([`${gx(bow[0].name, 'Mandagiausias muzikantas', 'Mandagiausia muzikantė')}: ${bow[0].name} (${bow[1]})`, '#f1e6ff']);
     const host = this.A.host;
     phoneResult(this, {
       head: `PUBLIKA: ${this.stars()}`,
@@ -409,8 +409,8 @@ export class KoncertasScene extends Phaser.Scene {
       awards: [
         ...(bestSec ? host.list().filter((p) => host.roles[p.pid] === bestSec).map((p) => [p.pid, SECTIONS[bestSec].emoji, 'Tavo grupė grojo geriausiai!']) : []),
         hit && [hit[0].pid, '🎯', 'Daugiausiai pataikei į natas!'],
-        sour && [sour[0].pid, '😜', 'Nekantriausias muzikantas!'],
-        bow && [bow[0].pid, '🙇', 'Mandagiausias muzikantas!'],
+        sour && [sour[0].pid, '😜', gx(sour[0].name, 'Nekantriausias muzikantas!', 'Nekantriausia muzikantė!')],
+        bow && [bow[0].pid, '🙇', gx(bow[0].name, 'Mandagiausias muzikantas!', 'Mandagiausia muzikantė!')],
       ],
     });
     rows.slice(0, 6).forEach(([r, c], i) => box.add(bodyText(this, 0, -150 + i * 54, r, 30, c)));

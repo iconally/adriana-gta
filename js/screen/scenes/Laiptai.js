@@ -12,7 +12,7 @@
 import { headText, bodyText, banner, subtitle, floatText, missionCard, C } from '../fx.js';
 import { Tribune, avatarKey } from '../tribune.js';
 import { STAGES } from '../stages.js';
-import { isBoy, GIRL_COLORS, BOY_COLORS, teacherLabel } from '../../common.js';
+import { isBoy, GIRL_COLORS, BOY_COLORS, teacherLabel, gx } from '../../common.js';
 import { phoneResult } from '../results.js';
 
 const STAGE = STAGES.laiptai;
@@ -599,7 +599,7 @@ export class LaiptaiScene extends Phaser.Scene {
     this.timeLeft += 1;
     this.A.sfx.plus();
     floatText(this, 960, 200, '+1 s', { color: C.green, size: 54 });
-    this.bonusText.setText(`Budėtoja laiko duris: +${this.bonus} s`);
+    this.bonusText.setText(`Budėtoja palaiko duris: +${this.bonus} s`);
     if (this.teacher) {
       this.tweens.add({ targets: this.teacher.box, angle: -8, yoyo: true, duration: 160 });
       this.worldText(this.door.x, this.door.y - 360, '+1 s', C.green, 40);
@@ -738,16 +738,16 @@ export class LaiptaiScene extends Phaser.Scene {
       [`Laikas: ${this.elapsed.toFixed(1).replace('.', ',')} s   ·   Knygos: ${this.books}   ·   Mandarinai: ${this.mandarins}`, C.white],
     ];
     const loader = best('knygos');
-    if (loader) rows.push([`Sunkiausias krovikas: ${loader[0].name} (${loader[1]})`, C.orange]);
+    if (loader) rows.push([`${gx(loader[0].name, 'Uoliausias krovikas', 'Uoliausia krovikė')}: ${loader[0].name} (${loader[1]})`, C.orange]);
     const fruit = best('mandarinai');
-    if (fruit) rows.push([`Mandarinų karalius: ${fruit[0].name} (${fruit[1]})`, C.orange]);
-    if (this.bonus) rows.push([`Budėtoja laikė duris: +${this.bonus} s`, C.yellow]);
+    if (fruit) rows.push([`${gx(fruit[0].name, 'Mandarinų karalius', 'Mandarinų karalienė')}: ${fruit[0].name} (${fruit[1]})`, C.orange]);
+    if (this.bonus) rows.push([`Budėtoja palaikė duris: +${this.bonus} s`, C.yellow]);
     phoneResult(this, {
       head: ok ? 'UŽLIPO!' : 'BEVEIK UŽLIPO!', ok,
       presses: false, // skaičiai - tik tikrai suveikę veiksmai (kaip ekrane)
       rows: (p, st, role, teacher) => {
         const c = st?.counts || {};
-        if (teacher) return [this.bonus && ['🚪 Laikėte duris', `+${this.bonus} s`], c.svilpukas && ['📢 Švilpėte', c.svilpukas]];
+        if (teacher) return [this.bonus && ['🚪 Palaikėte duris', `+${this.bonus} s`], c.svilpukas && ['📢 Švilpėte', c.svilpukas]];
         return [
           c.knygos && ['📕 Įmetei knygą', c.knygos],
           c.mandarinai && ['🍊 Įmetei mandariną', c.mandarinai],
@@ -756,8 +756,8 @@ export class LaiptaiScene extends Phaser.Scene {
         ];
       },
       awards: [
-        loader && [loader[0].pid, '📚', 'Sunkiausias krovikas!'],
-        fruit && [fruit[0].pid, '🍊', 'Mandarinų karalius!'],
+        loader && [loader[0].pid, '📚', gx(loader[0].name, 'Uoliausias krovikas!', 'Uoliausia krovikė!')],
+        fruit && [fruit[0].pid, '🍊', gx(fruit[0].name, 'Mandarinų karalius!', 'Mandarinų karalienė!')],
       ],
     });
     rows.slice(0, 6).forEach(([r, c], i) => box.add(bodyText(this, 0, -140 + i * 54, r, 30, c)));

@@ -4,7 +4,7 @@
 // Vienas taškas (~5 s):
 //  1) klasė balsuoja 2,6 s - Adrianos pusėje šviečia trys zonos su balsų skaičiumi (keičiasi gyvai);
 //  2) senis muša į laimėjusią zoną, kamuoliukas skrenda ~1,2 s;
-//  3) Adriana ← → nubėga ir spaudžia TARPĄ, kai kamuoliukas pasiekia aukso ratą.
+//  3) Adriana ← → nubėga ir spaudžia TARPĄ, kai kamuoliukas pasiekia auksinį ratą.
 //     Atmušė - taškas Adrianai (tobulai - „ACE!“), nepataikė - taškas klasei.
 // Vienas geimas tikru teniso skaičiavimu (15 - 30 - 40, lygu, persvara), ekrane vadinamas „mačas“.
 // Visas etapas nuo „3-2-1“ iki rezultatų - ne ilgiau 40 s. Kai laiko lieka tik vienam taškui,
@@ -17,6 +17,7 @@ import { Tribune, avatarKey } from '../tribune.js';
 import { STAGES } from '../stages.js';
 import { proj } from '../art-tennis.js';
 import { phoneResult } from '../results.js';
+import { gx, plural } from '../../common.js';
 
 const STAGE = STAGES.tenisas;
 const ZONES = [
@@ -120,7 +121,7 @@ export class TenisasScene extends Phaser.Scene {
       mission: STAGE.mission,
       title: `${STAGE.title} - Sereikiškių parkas`,
       tip: A.lines.pick('tenisas', 'intro'),
-      controls: 'Klasė: balsuok telefone, kur muš Sniego senis (⬅️ ⬆️ ➡️).   Adriana: ← → bėk, TARPAS - smūgis, kai kamuoliukas pasiekia aukso ratą.',
+      controls: 'Klasė: balsuok telefone, kur muš Sniego senis (⬅️ ⬆️ ➡️).   Adriana: ← → bėk, TARPAS - smūgis, kai kamuoliukas pasiekia auksinį ratą.',
     });
     this.card.setDepth(1900);
 
@@ -198,7 +199,7 @@ export class TenisasScene extends Phaser.Scene {
     const a = this.adr; const k = this.klase;
     if (a >= 3 && k >= 3) {
       if (a === k) return { l: '40', r: '40', note: 'LYGU' };
-      return a > k ? { l: 'P', r: '40', note: 'PERSVARA - ADRIANA' } : { l: '40', r: 'P', note: 'PERSVARA - KLASĖ' };
+      return a > k ? { l: 'P', r: '40', note: 'PERSVARA - ADRIANOS' } : { l: '40', r: 'P', note: 'PERSVARA - KLASĖS' };
     }
     return { l: SCORE[Math.min(a, 3)], r: SCORE[Math.min(k, 3)], note: '' };
   }
@@ -393,7 +394,7 @@ export class TenisasScene extends Phaser.Scene {
     let text = `${i.l} : ${i.r}`;
     if (w) text = 'MAČAS!';
     else if (i.note === 'LYGU') text = 'LYGU!';
-    else if (i.note) text = this.adr > this.klase ? 'PERSVARA - ADRIANA!' : 'PERSVARA - KLASĖ!';
+    else if (i.note) text = this.adr > this.klase ? 'PERSVARA - ADRIANOS!' : 'PERSVARA - KLASĖS!';
     this.refSay(text, C.white);
   }
 
@@ -455,15 +456,15 @@ export class TenisasScene extends Phaser.Scene {
     // tablo: laimėtas mačas 1 : 0
     this.sbL.setText(w === 'adr' ? '1' : '0');
     this.sbR.setText(w === 'adr' ? '0' : '1');
-    this.sbNote.setText(w === 'adr' ? 'MAČAS - ADRIANA!' : 'MAČAS - KLASĖ!');
+    this.sbNote.setText(w === 'adr' ? 'MAČAS - ADRIANOS!' : 'MAČAS - KLASĖS!');
     this.A.host.setStatus({ text: w === 'adr' ? 'Mačą laimėjo Adriana! Žiūrėk į ekraną' : 'Mačą laimėjo klasė! 🎉 Žiūrėk į ekraną', tone: 'go' });
     this.A.sfx.win();
     this.say('', C.yellow);
     if (w === 'adr') {
-      this.bigBanner('MAČAS - ADRIANA!', '+100 RESPEKTO', { color: C.yellow, hold: 2800 });
+      this.bigBanner('MAČAS - ADRIANOS!', '+100 RESPEKTO', { color: C.yellow, hold: 2800 });
       this.celebrate();
     } else {
-      this.bigBanner('MAČAS - KLASĖ!', 'PUIKI KOVA! +100 RESPEKTO', { color: C.teal, hold: 2800 });
+      this.bigBanner('MAČAS - KLASĖS!', 'PUIKI KOVA! +100 RESPEKTO', { color: C.teal, hold: 2800 });
     }
     this.time.delayedCall(1300, () => this.sub(this.A.lines.pick('tenisas', w === 'adr' ? 'win_adr' : 'win_klase'), C.yellow, 760));
     this.time.delayedCall(3600, () => this.showResult());
@@ -482,9 +483,9 @@ export class TenisasScene extends Phaser.Scene {
     ];
     const best = (k) => all.map((x) => [x, x.counts[k] || 0]).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1])[0];
     const strat = best('strateg');
-    if (strat) rows.push([`Gudriausias strategas: ${strat[0].name} (${strat[1]} ${strat[1] === 1 ? 'taškas' : 'taškai'} klasei)`, C.teal]);
+    if (strat) rows.push([`${gx(strat[0].name, 'Gudriausias strategas', 'Gudriausia strategė')}: ${strat[0].name} (${plural(strat[1], 'taškas', 'taškai', 'taškų')} klasei)`, C.teal]);
     const fast = all.filter((x) => x.fast != null).sort((a, b) => a.fast - b.fast)[0];
-    if (fast) rows.push([`Greičiausias balsuotojas: ${fast.name} (${(fast.fast / 1000).toFixed(1).replace('.', ',')} s)`, C.green]);
+    if (fast) rows.push([`${gx(fast.name, 'Greičiausias balsuotojas', 'Greičiausia balsuotoja')}: ${fast.name} (${(fast.fast / 1000).toFixed(1).replace('.', ',')} s)`, C.green]);
     const sw = best('persigalvojo');
     if (sw) rows.push([`Daugiausia kartų persigalvojo: ${sw[0].name} (${sw[1]})`, C.yellow]);
     phoneResult(this, {
@@ -496,7 +497,7 @@ export class TenisasScene extends Phaser.Scene {
         st?.counts.persigalvojo && ['🔄 Persigalvojai', `${st.counts.persigalvojo} k.`],
       ]),
       awards: [
-        strat && [strat[0].pid, '🧠', 'Gudriausias strategas!'],
+        strat && [strat[0].pid, '🧠', gx(strat[0].name, 'Gudriausias strategas!', 'Gudriausia strategė!')],
         fast && [fast.pid, '⚡', 'Greičiausiai balsavai!'],
         sw && [sw[0].pid, '🔄', 'Daugiausia kartų persigalvojai!'],
       ],

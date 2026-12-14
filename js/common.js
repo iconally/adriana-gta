@@ -58,8 +58,36 @@ export function shuffle(arr) {
   return a;
 }
 
+// Šablonas: {vardas} - kaip yra, {vardas|s} - šauksmininkas (kreipiantis),
+// {g:taiklus|taikli} - pagal vardo (vardas, jei nėra - mokytoja) giminę.
 export function fill(template, vars = {}) {
-  return String(template).replace(/\{(\w+)\}/g, (_, k) => (vars[k] ?? `{${k}}`));
+  const who = vars.vardas ?? vars.mokytoja;
+  return String(template)
+    .replace(/\{(\w+)\|s\}/g, (_, k) => (vars[k] != null ? vocative(vars[k]) : `{${k}}`))
+    .replace(/\{g:([^|}]*)\|([^}]*)\}/g, (_, m, f) => (isBoy(who) ? m : f))
+    .replace(/\{(\w+)\}/g, (_, k) => (vars[k] ?? `{${k}}`));
+}
+
+// Šauksmininkas kreipiniui: Tomas -> Tomai, Jurgis -> Jurgi, Kajus -> Kajau, Adelė -> Adele, Ieva -> Ieva.
+export function vocative(name) {
+  return String(name || '').split(/(\s+)/).map((w) => {
+    const up = w.length > 1 && w === w.toUpperCase();
+    const r = w.replace(/as$/i, 'ai').replace(/is$/i, 'i').replace(/ys$/i, 'y').replace(/us$/i, 'au').replace(/ė$/i, 'e');
+    return up ? r.toUpperCase() : r;
+  }).join('');
+}
+
+// Žodis pagal vardo giminę: gx('Ieva', 'Geriausias padėjėjas', 'Geriausia padėjėja').
+export function gx(name, boy, girl) {
+  return isBoy(name) ? boy : girl;
+}
+
+// Daiktavardis pagal skaičių: plural(12, 'žingsnis', 'žingsniai', 'žingsnių') -> "12 žingsnių".
+export function plural(n, one, few, many) {
+  const a = Math.abs(n) % 100;
+  const b = a % 10;
+  const w = (a >= 11 && a <= 19) || b === 0 ? many : b === 1 ? one : few;
+  return `${n} ${w}`;
 }
 
 export class EventBus {

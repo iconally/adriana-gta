@@ -6,7 +6,7 @@
     "Patarimas: jei kas užsižiopsojo, Adriana gali padėti (→)."
   ],
   "start": [
-    "Atvirukas keliauja! Mokytoja neturi pamatyti.",
+    "Atvirukas keliauja! Svarbu, kad mokytoja nepamatytų.",
     "Slaptoji operacija „Atvirukas“ prasideda.",
     "Tylos... mokytoja rašo."
   ],
@@ -16,13 +16,13 @@
     "Aš viską girdžiu..."
   ],
   "caught": [
-    "PRIGAVO! Kas čia per atvirukas?!",
+    "PRIGAVO! Koks čia atvirukas?!",
     "PRIGAVO: {vardas}!",
-    "Pertraukos metu, vaikai!"
+    "Per pertrauką, vaikai!"
   ],
   "pass": [
     "{vardas} perduoda!",
-    "Greičiau, {vardas}!"
+    "Greičiau, {vardas|s}!"
   ],
   "question": [
     "{vardas}: Mokytoja, o kiek bus 2 + 2?",
@@ -78,7 +78,7 @@
   "song": [
     "Klasėje kažkas dainuoja - kalėdinė nuotaika!",
     "Din din don... Tyliau, mokytoja rašo!",
-    "Labai gražiai, bet labai tyliai!"
+    "Gražu, bet tyliau!"
   ],
   "whisper": [
     "Ššš... kas ten šnabžda?",

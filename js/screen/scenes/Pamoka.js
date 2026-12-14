@@ -16,7 +16,7 @@ import { headText, bodyText, banner, subtitle, missionCard, C } from '../fx.js';
 import { Tribune, avatarKey } from '../tribune.js';
 import { STAGES } from '../stages.js';
 import { BOARD } from '../art-class.js';
-import { isBoy, GIRL_COLORS, BOY_COLORS, shuffle, teacherLabel } from '../../common.js';
+import { isBoy, GIRL_COLORS, BOY_COLORS, shuffle, teacherLabel, gx } from '../../common.js';
 import { phoneResult, sec, did } from '../results.js';
 
 const STAGE = STAGES.pamoka;
@@ -712,12 +712,12 @@ export class PamokaScene extends Phaser.Scene {
       [`Laikas: ${this.elapsed.toFixed(1).replace('.', ',')} s   ·   Perduota: ${Math.min(this.rushIdx ?? this.idx, total)}/${total}   ·   Prigavo: ${this.caught} k.`, C.white],
     ];
     const fastest = all.filter((x) => x.best != null).sort((a, b) => a.best - b.best)[0];
-    if (fastest) rows.push([`Greičiausias perdavėjas: ${fastest.name} (${(fastest.best / 1000).toFixed(1).replace('.', ',')} s)`, C.green]);
+    if (fastest) rows.push([`${gx(fastest.name, 'Greičiausias perdavėjas', 'Greičiausia perdavėja')}: ${fastest.name} (${(fastest.best / 1000).toFixed(1).replace('.', ',')} s)`, C.green]);
     const caughtMost = [...this.caughtWho.entries()].sort((a, b) => b[1] - a[1])[0];
     if (caughtMost) rows.push([`Mokytoja prigavo: ${caughtMost[0]}${caughtMost[1] > 1 ? ` (${caughtMost[1]} k.)` : ''}`, C.red]);
     const best = (k) => all.map((x) => [x, x.counts[k] || 0]).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1])[0];
     const asker = best('klausimai');
-    if (asker) rows.push([`Didžiausias smalsuolis: ${asker[0].name} (${asker[1]})`, C.orange]);
+    if (asker) rows.push([`${gx(asker[0].name, 'Didžiausias smalsuolis', 'Didžiausia smalsuolė')}: ${asker[0].name} (${asker[1]})`, C.orange]);
     const sneezer = best('ciaudeti');
     if (sneezer) rows.push([`Garsiausiai čiaudėjo: ${sneezer[0].name} (${sneezer[1]})`, C.white]);
     phoneResult(this, {
@@ -740,8 +740,8 @@ export class PamokaScene extends Phaser.Scene {
         ];
       },
       awards: [
-        fastest && [fastest.pid, '⚡', 'Greičiausias perdavėjas!'],
-        asker && [asker[0].pid, '🙋', 'Didžiausias smalsuolis!'],
+        fastest && [fastest.pid, '⚡', gx(fastest.name, 'Greičiausias perdavėjas!', 'Greičiausia perdavėja!')],
+        asker && [asker[0].pid, '🙋', gx(asker[0].name, 'Didžiausias smalsuolis!', 'Didžiausia smalsuolė!')],
         sneezer && [sneezer[0].pid, '🤧', 'Garsiausiai čiaudėjai!'],
       ],
     });

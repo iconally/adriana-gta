@@ -36,14 +36,14 @@ export const STAGES = {
     teacherRole: 'stebukladare',
     roles: {
       ramintojas: {
-        name: 'Ramintojas', emoji: '🧸', desc: 'Padėk Adrianai! Mesk broliukams žaisliuką arba dainuok lopšinę - jie verks mažiau.',
+        name: 'Auklė', emoji: '🧸', desc: 'Padėk Adrianai! Mesk broliukams žaisliuką arba dainuok lopšinę - jie verks mažiau.',
         buttons: [
-          { id: 'zaislas', label: 'Duoti žaisliuką', emoji: '🧸', cd: 2500, ok: 'Pagavo!' },
+          { id: 'zaislas', label: 'Mesti žaisliuką', emoji: '🧸', cd: 2500, ok: 'Pagavo!' },
           { id: 'lopsine', label: 'Lopšinė', emoji: '🎵', cd: 1500, ok: '♪ ♫' },
         ],
       },
       gasdintojas: {
-        name: 'Gąsdintojas', emoji: '👻', desc: 'Tu - šešėlis už kampo. Gąsdink broliukus, kad verktų dar garsiau!',
+        name: 'Baubas', emoji: '👻', desc: 'Tu - baubas už kampo. Gąsdink broliukus, kad verktų dar garsiau!',
         buttons: [
           { id: 'bu', label: 'BŪ!', emoji: '👻', cd: 4000, ok: 'BŪ!' },
           { id: 'kaukti', label: 'Kaukti kaip vilkas', emoji: '🐺', cd: 2000, ok: 'AUUU!' },
@@ -57,10 +57,10 @@ export const STAGES = {
         ],
       },
       stebukladare: {
-        name: 'Kalėdų stebukladarė', emoji: '🗼', desc: 'Įžiebkite TV bokštą kaip eglę - broliukai nurims. Arba paskambinkite į duris - mažiukai pravirks!',
+        name: 'Kalėdų stebukladarė', emoji: '🗼', desc: 'Įžiebkite TV bokštą kaip eglę - broliukai nurims. Arba paskambinkite prie durų - mažiukai pravirks!',
         buttons: [
           { id: 'stebuklas', label: 'Stebuklas (1 kartą)', emoji: '🎄', cd: 30000, ok: 'Bokštas šviečia!' },
-          { id: 'skambutis', label: 'Skambinti į duris', emoji: '🔔', cd: 5000, ok: 'DING-DONG!' },
+          { id: 'skambutis', label: 'Skambinti prie durų', emoji: '🔔', cd: 5000, ok: 'DING-DONG!' },
         ],
       },
     },
@@ -69,8 +69,8 @@ export const STAGES = {
     id: 'laiptai',
     nr: 2,
     title: 'Laiptai su kuprine',
-    mission: 'UŽLIPK Į MOKYKLĄ',
-    teaser: 'Adriana lipa į mokyklą su kuprine. Vieni mes į ją knygas, kiti lėks laiptais žemyn!', // telefone žemėlapio metu - apie ką misija
+    mission: 'UŽLIPK Į KLASĘ',
+    teaser: 'Adriana su kuprine lipa mokyklos laiptais. Vieni krauna jai į kuprinę knygų, kiti lekia laiptais žemyn!', // telefone žemėlapio metu - apie ką misija
     // Rolės paeiliui pagal prisijungusių skaičių: krovikas, krovikas, bėgikas... (17 vaikų - 12 / 5, 10 vaikų - 7 / 3).
     slots: Array.from({ length: 40 }, (_, i) => (i % 3 === 2 ? 'begikas' : 'krovikas')),
     fallback: 'krovikas',
@@ -91,9 +91,9 @@ export const STAGES = {
         ],
       },
       budetoja: {
-        name: 'Budinti mokytoja', emoji: '🔔', desc: 'Laikykite duris - Adrianai +1 s. Arba švilpkite - 5 s niekas negalės mesti knygų!',
+        name: 'Budinti mokytoja', emoji: '🔔', desc: 'Palaikykite duris - Adrianai +1 s. Arba švilpkite - 5 s niekas negalės mesti knygų!',
         buttons: [
-          { id: 'duris', label: 'Laikyti duris', emoji: '🚪', cd: 2500, ok: '+1 s!' },
+          { id: 'duris', label: 'Palaikyti duris', emoji: '🚪', cd: 2500, ok: '+1 s!' },
           { id: 'svilpukas', label: 'Švilpukas: nemėtyti!', emoji: '📢', cd: 10000, ok: 'FIIIT!' },
         ],
       },
@@ -238,17 +238,17 @@ export const STAGES = {
         ],
       },
       vairuotoja: {
-        name: 'Autobuso vairuotoja', emoji: '🚍', desc: 'Pypsėkite ir laikykite duris, kad Adriana spėtų!',
+        name: 'Autobuso vairuotoja', emoji: '🚍', desc: 'Pypsėkite ir palaikykite duris, kad Adriana spėtų!',
         buttons: [
           { id: 'pypseti', label: 'Pypsėti', emoji: '📯', cd: 1500, ok: 'PYP PYP!' },
-          { id: 'duris', label: 'Laikyti duris', emoji: '🚪', cd: 1200, ok: 'Laukiam!' },
+          { id: 'duris', label: 'Palaikyti duris', emoji: '🚪', cd: 1200, ok: 'Laukiam!' },
         ],
       },
       keleivis: {
-        name: 'Keleivis', emoji: '🚌', desc: 'Tu jau autobuse! Mojuok pro langą ir laikyk duris, kad Adriana spėtų.',
+        name: 'Keleivis', emoji: '🚌', desc: 'Tu jau autobuse! Mojuok pro langą ir palaikyk duris, kad Adriana spėtų.',
         buttons: [
           { id: 'mojuoti', label: 'Mojuoti', emoji: '👋', cd: 1800, ok: 'Ieškok savęs lange!' },
-          { id: 'duris', label: 'Laikyti duris', emoji: '🚪', cd: 1500, ok: 'Duris laikai!' },
+          { id: 'duris', label: 'Palaikyti duris', emoji: '🚪', cd: 1500, ok: 'Palaikei duris!' },
         ],
       },
     },
@@ -270,7 +270,7 @@ export const STAGES = {
     teacherRole: 'komisija',
     roles: {
       fotografas: {
-        name: '', emoji: '📸', desc: 'Plok - Adrianai bus drąsiau! Kai užsidegs žalia „POZA!“ - greitai fotografuok!',
+        name: '', emoji: '📸', desc: 'Plok - Adrianai bus drąsiau! Kai užsidegs žalias užrašas „POZA!“ - greitai fotografuok!',
         buttons: [
           { id: 'ploti', label: 'Ploti', emoji: '👏', cd: 700, ok: 'Bravo!' },
           { id: 'foto', label: 'Fotografuoti', emoji: '📸', cd: 900, ok: 'Klik!' },
@@ -317,35 +317,35 @@ export const STAGES = {
     teacherRole: 'dirigente',
     roles: {
       varpeliai: {
-        name: '', emoji: '🔔', desc: 'Tu - orkestre, skambini varpeliais! Kai telefone užsidegs žalia „GROK!“ - spausk. Kol groja kiti - tyliai. Pabaigoje - nusilenk!',
+        name: '', emoji: '🔔', desc: 'Tu groji orkestre - skambini varpeliais! Kai telefone užsidegs žalias užrašas „GROK!“ - spausk. Kol groja kiti - tyliai. Pabaigoje - nusilenk!',
         buttons: [
           { id: 'groti', label: 'Skambinti varpeliais', emoji: '🔔', cd: 300, ok: 'Din din!' },
           { id: 'nusilenkti', label: 'Nusilenkti', emoji: '🙇', cd: 1500, ok: 'Bravo!' },
         ],
       },
       smuikai: {
-        name: '', emoji: '🎻', desc: 'Tu - orkestre, grieži smuiku! Kai telefone užsidegs žalia „GROK!“ - spausk. Kol groja kiti - tyliai. Pabaigoje - nusilenk!',
+        name: '', emoji: '🎻', desc: 'Tu groji orkestre - grieži smuiku! Kai telefone užsidegs žalias užrašas „GROK!“ - spausk. Kol groja kiti - tyliai. Pabaigoje - nusilenk!',
         buttons: [
           { id: 'groti', label: 'Griežti smuiku', emoji: '🎻', cd: 300, ok: 'Lia lia!' },
           { id: 'nusilenkti', label: 'Nusilenkti', emoji: '🙇', cd: 1500, ok: 'Bravo!' },
         ],
       },
       bugnai: {
-        name: '', emoji: '🥁', desc: 'Tu - orkestre, muši būgną! Kai telefone užsidegs žalia „GROK!“ - spausk. Kol groja kiti - tyliai. Pabaigoje - nusilenk!',
+        name: '', emoji: '🥁', desc: 'Tu groji orkestre - muši būgną! Kai telefone užsidegs žalias užrašas „GROK!“ - spausk. Kol groja kiti - tyliai. Pabaigoje - nusilenk!',
         buttons: [
           { id: 'groti', label: 'Mušti būgną', emoji: '🥁', cd: 300, ok: 'Bum bum!' },
           { id: 'nusilenkti', label: 'Nusilenkti', emoji: '🙇', cd: 1500, ok: 'Bravo!' },
         ],
       },
       trimitai: {
-        name: '', emoji: '🎺', desc: 'Tu - orkestre, pūti trimitą! Kai telefone užsidegs žalia „GROK!“ - spausk. Kol groja kiti - tyliai. Pabaigoje - nusilenk!',
+        name: '', emoji: '🎺', desc: 'Tu groji orkestre - pūti trimitą! Kai telefone užsidegs žalias užrašas „GROK!“ - spausk. Kol groja kiti - tyliai. Pabaigoje - nusilenk!',
         buttons: [
           { id: 'groti', label: 'Pūsti trimitą', emoji: '🎺', cd: 300, ok: 'Tu tu!' },
           { id: 'nusilenkti', label: 'Nusilenkti', emoji: '🙇', cd: 1500, ok: 'Bravo!' },
         ],
       },
       dirigente: {
-        name: 'Dirigentė', emoji: '🎼', desc: 'Jūs - dirigentė! „Visi kartu!“ - kelias sekundes groja visas orkestras. „Ššš!“ - nutildo tuos, kas groja ne savo metu.',
+        name: 'Dirigentė', emoji: '🎼', desc: 'Jūs - dirigentė! „Visi kartu!“ - kelias sekundes groja visas orkestras. „Ššš!“ - nutildo tuos, kurie groja ne laiku.',
         buttons: [
           { id: 'visi', label: 'Visi kartu!', emoji: '🎼', cd: 12000, ok: 'Groja visi!' },
           { id: 'tyliai', label: 'Ššš!', emoji: '🤫', cd: 6000, ok: 'Tyliau...' },
@@ -414,14 +414,14 @@ export const STAGES = {
     nr: 9,
     title: 'Dovanų robotas',
     mission: 'UŽPROGRAMUOK ROBOTĄ',
-    teaser: 'Kiekvienas turi savo pusnį ant roboto kelio. Išvalykite jas - kitaip robotas eglės nepasieks!', // telefone žemėlapio metu - apie ką misija
+    teaser: 'Kiekvienas turi savo pusnį roboto kelyje. Išvalykite jas - kitaip robotas eglės nepasieks!', // telefone žemėlapio metu - apie ką misija
     // Kelio valytojai: kiekvienas vaikas turi savo pusnį ant vienintelio kelio iki eglės.
     slots: Array(17).fill('kasejas'),
     fallback: 'kasejas',
     teacherRole: 'vadove',
     roles: {
       kasejas: {
-        name: 'Kelio valytojas', emoji: '❄️', desc: 'Ant Adrianos roboto kelio - tavo pusnis! Spausk „Kasti“, kol ją išvalysi - be jos robotas eglės nepasieks. Išvalei? Leisk fejerverkus! 🎆',
+        name: 'Kelio valytojas', emoji: '❄️', desc: 'Adrianos roboto kelyje - tavo pusnis! Spausk „Kasti!“, kol ją išvalysi - kitaip robotas eglės nepasieks. Išvalei? Leisk fejerverkus! 🎆',
         buttons: [
           { id: 'kasti', label: 'Kasti!', emoji: '❄️', cd: 250, ok: 'Kasu!' },
           { id: 'fejerverkas', label: 'Fejerverkas', emoji: '🎆', cd: 700, ok: 'Bum!' },
@@ -448,7 +448,7 @@ export const STAGES = {
     teacherRole: 'vedeja',
     roles: {
       puosejas: {
-        name: 'Eglės puošėjas', emoji: '🎄', desc: 'Pakabink savo žaisliuką ir pridėk lempučių! Kai ekrane bus DABAR! - spausk ĮŽIEBK!',
+        name: 'Eglės puošėjas', emoji: '🎄', desc: 'Pakabink savo žaisliuką ir pridėk lempučių! Kai ekrane pasirodys „DABAR!“ - spausk „ĮŽIEBK!“',
         buttons: [
           { id: 'zaisliukas', label: 'Pakabink!', emoji: '🎄', cd: 400, ok: 'Kabinu!' },
           { id: 'izziebk', label: 'ĮŽIEBK!', emoji: '💡', cd: 300, ok: 'Šviesa!' },
@@ -469,11 +469,11 @@ export const STAGES = {
 // (žemėlapyje toks etapas praleidžiamas). "pos" - taško vieta žemėlapyje (1920x1080).
 export const ROUTE = [
   { id: 'broliai', nr: 1, title: 'Čiulptukai broliukams', mission: 'NURAMINK BROLIUKUS', place: 'Namai', where: 'Namai', icon: '🏠', pos: [721, 212], scene: 'Broliai' },
-  { id: 'laiptai', nr: 2, title: 'Laiptai su kuprine', mission: 'UŽLIPK Į MOKYKLĄ', place: 'Mokykla', where: 'Mokykla', icon: '🎒', pos: [493, 232], scene: 'Laiptai' },
+  { id: 'laiptai', nr: 2, title: 'Laiptai su kuprine', mission: 'UŽLIPK Į KLASĘ', place: 'Mokykla', where: 'Mokykla', icon: '🎒', pos: [493, 232], scene: 'Laiptai' },
   { id: 'pamoka', nr: 3, title: 'Kai mokytoja nusisuka', mission: 'PERDUOK ATVIRUKĄ', place: 'Klasė', where: 'Klasė', icon: '✏️', pos: [407, 232], scene: 'Pamoka' },
   { id: 'autobusas', nr: 4, title: 'Bėgimas iki autobuso', mission: 'SPĖK Į AUTOBUSĄ', place: 'Stotelė', where: 'Stotelė', icon: '🚌', pos: [321, 232], scene: 'Bus' },
   { id: 'podiumas', nr: 5, title: 'Mados šou Vingio estradoje', mission: 'NENUGRIŪK PODIUME', place: 'Mados šou', where: 'Vingio estrada', icon: '👗', pos: [564, 625], scene: 'Podiumas' },
-  { id: 'pianinas', nr: 6, title: 'Kalėdinis koncertas Filharmonijoje', mission: 'SUGROK KALĖDŲ MELODIJĄ', place: 'Piano koncertas', where: 'Filharmonija', icon: '🎹', pos: [1541, 793], scene: 'Koncertas' },
+  { id: 'pianinas', nr: 6, title: 'Kalėdinis koncertas Filharmonijoje', mission: 'SUGROK KALĖDŲ MELODIJĄ', place: 'Fortepijono koncertas', where: 'Filharmonija', icon: '🎹', pos: [1541, 793], scene: 'Koncertas' },
   { id: 'kinu', nr: 7, title: 'Kinų kalbos pamoka', mission: 'KINŲ KALBOS IŠŠŪKIS', place: 'Kinų kalbos pamoka', where: 'Konfucijaus institutas', icon: '🐼', pos: [1475, 692], scene: 'Kinu' },
   { id: 'tenisas', nr: 8, title: 'Tenisas', mission: 'ATMUŠK KAMUOLIUKUS', place: 'Teniso treniruotė', where: 'Sereikiškių parkas', icon: '🎾', pos: [1754, 592], scene: 'Tenisas' },
   { id: 'robotas', nr: 9, title: 'Dovanų robotas', mission: 'UŽPROGRAMUOK ROBOTĄ', place: 'Programavimo būrelis', where: 'Baltasis tiltas', icon: '🤖', pos: [1103, 387], scene: 'Robotas' },

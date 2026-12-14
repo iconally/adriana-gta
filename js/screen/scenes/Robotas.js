@@ -16,6 +16,7 @@ import { Tribune, avatarKey } from '../tribune.js';
 import { STAGES } from '../stages.js';
 import { MAT, matProj, cellU, cellD, cellCenter } from '../art-robot.js';
 import { phoneResult, sec } from '../results.js';
+import { gx, plural, vocative } from '../../common.js';
 
 const STAGE = STAGES.robotas;
 // Kelias nuo starto iki eglės (stulpelis c 0-7, eilė r 0-5; r = 0 - tolimiausia).
@@ -46,7 +47,7 @@ const ADR = { x: 115, y: 935, s: 0.62 };
 const TEACH = { x: 1800, y: 790, s: 0.5 };
 const SKY = { x: 600, y: 240, w: 720, h: 280 }; // lango į Baltąjį tiltą vieta fone
 const FW_COLORS = [0xff3ea5, 0x2de2e6, 0xffd23f, 0x3ddc84, 0xff7a3c, 0x8a5cff, 0xffffff, 0xff2bd6];
-const ORDINAL = ['', 'pirmo', 'antro', 'trečio', 'ketvirto', 'penkto', 'šešto', 'septinto', 'aštunto', 'devinto', 'dešimto'];
+const ORDINAL = ['', 'pirmu', 'antru', 'trečiu', 'ketvirtu', 'penktu', 'šeštu', 'septintu', 'aštuntu', 'devintu', 'dešimtu'];
 
 const rand = (a, b) => a + Math.random() * (b - a);
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
@@ -117,7 +118,7 @@ export class RobotasScene extends Phaser.Scene {
       mission: STAGE.mission,
       title: `${STAGE.title} - programavimo būrelis prie Baltojo tilto`,
       tip: A.lines.pick('robotas', 'intro'),
-      controls: 'Klasė: kask savo pusnį telefone (❄️ 8 kartus) - be visų robotas eglės nepasieks!   Adriana: ← ↑ → ↓ - kodas, BACKSPACE - trinti, TARPAS - ▶ paleisti.',
+      controls: 'Klasė: kask savo pusnį telefone (❄️ 8 kartus) - kol neišvalytos visos, robotas eglės nepasieks!   Adriana: ← ↑ → ↓ - kodas, BACKSPACE - trinti, TARPAS - ▶ paleisti.',
     });
     this.card.setDepth(1900);
 
@@ -391,10 +392,10 @@ export class RobotasScene extends Phaser.Scene {
     this.cameras.main.shake(160, 0.004);
     const p = cellCenter(this.rc, this.rr);
     this.pop(p.x, p.y - 150 * p.s, 'BUG! 🐞', C.red, 60);
-    const texts = { end: 'KODAS BAIGĖSI PER ANKSTI 🐞', snow: 'ĮKLIMPO SNIEGE 🐞', wall: 'NUO KILIMĖLIO! 🐞', pile: 'PUSNIS KELYJE! 🐞' };
+    const texts = { end: 'KODAS BAIGĖSI PER ANKSTI 🐞', snow: 'ĮKLIMPO Į SNIEGĄ 🐞', wall: 'NUO KILIMĖLIO! 🐞', pile: 'PUSNIS KELYJE! 🐞' };
     this.say(texts[why], C.red);
     if (why === 'pile' && pile) {
-      this.sub(`${pile.name}, kask! Tavo pusnis dar kelyje! ❄️`, C.orange);
+      this.sub(`${vocative(pile.name)}, kask! Tavo pusnis dar kelyje! ❄️`, C.orange);
       this.tweens.add({ targets: pile.fig, angle: { from: -12, to: 12 }, yoyo: true, repeat: 3, duration: 90, onComplete: () => pile.fig.setAngle(0) });
       this.A.host.cue(pile.pid, 'Robotas atsitrenkė į tavo pusnį - kask! ❄️', { tone: 'go' });
     } else this.sub(this.A.lines.pick('robotas', `bug_${why}`), C.orange);
@@ -578,13 +579,13 @@ export class RobotasScene extends Phaser.Scene {
     const rows = [
       [`Pusnys: vaikai išvalė ${byKids} iš ${n}${this.teacherCleared ? `   ·   padėjo mokytoja: ${this.teacherCleared}` : ''}`, C.white],
       [this.won
-        ? `Adrianos kodas: ${this.code.length} žingsniai - pavyko iš ${ORDINAL[this.runs] || `${this.runs}-o`} karto!`
+        ? `Adrianos kodas: ${plural(this.code.length, 'žingsnis', 'žingsniai', 'žingsnių')} - pavyko ${ORDINAL[this.runs] || `${this.runs}-uoju`} bandymu!`
         : `Adriana paleido robotą: ${this.runs} k.`, C.white],
     ];
     if (n && byKids === n) rows.push([`Komandinis darbas: visi ${n} išvalė kelią patys! 💪`, C.green]);
     const all = [...this.stats.values()];
     const fastest = all.filter((x) => x.ms != null).sort((a, b) => a.ms - b.ms)[0];
-    if (fastest) rows.push([`Greičiausias kasėjas: ${fastest.name} (${(fastest.ms / 1000).toFixed(1).replace('.', ',')} s)`, C.teal]);
+    if (fastest) rows.push([`${gx(fastest.name, 'Greičiausias kasėjas', 'Greičiausia kasėja')}: ${fastest.name} (${(fastest.ms / 1000).toFixed(1).replace('.', ',')} s)`, C.teal]);
     const fw = all.map((x) => [x, x.counts.fejerverkai || 0]).filter(([, k]) => k > 0).sort((a, b) => b[1] - a[1])[0];
     if (fw) rows.push([`Daugiausia fejerverkų: ${fw[0].name} (${fw[1]}) 🎆`, C.yellow]);
     const team = n && byKids === n ? this.piles.map((p) => [p.pid, '💪', 'Visi išvalėte kelią patys!']) : [];
@@ -607,7 +608,7 @@ export class RobotasScene extends Phaser.Scene {
       },
       awards: [
         ...team,
-        fastest && [fastest.pid, '⚡', 'Greičiausias kasėjas!'],
+        fastest && [fastest.pid, '⚡', gx(fastest.name, 'Greičiausias kasėjas!', 'Greičiausia kasėja!')],
         fw && [fw[0].pid, '🎆', 'Daugiausia fejerverkų!'],
       ],
     });

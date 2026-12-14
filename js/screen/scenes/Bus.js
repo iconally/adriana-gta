@@ -12,7 +12,7 @@ import { cityBackdrop, headText, bodyText, banner, subtitle, floatText, missionC
 import { Tribune, avatarKey } from '../tribune.js';
 import { STAGES } from '../stages.js';
 import { BUS_WINDOWS, BUS_DOOR, BUS_H } from '../art.js';
-import { shuffle, isBoy, GIRL_COLORS, BOY_COLORS } from '../../common.js';
+import { shuffle, isBoy, GIRL_COLORS, BOY_COLORS, gx } from '../../common.js';
 import { phoneResult, did } from '../results.js';
 
 const STAGE = STAGES.autobusas;
@@ -446,7 +446,7 @@ export class BusScene extends Phaser.Scene {
         b.done += 1;
         b.resetAt = this.time.now + 4500;
         this.A.sfx.plus();
-        floatText(this, YARD.lipdytojas.prop, YARD_Y - 180, '⛄ PASTATYTA!', { color: C.yellow, size: 30 });
+        floatText(this, YARD.lipdytojas.prop, YARD_Y - 180, '⛄ NULIPDYTAS!', { color: C.yellow, size: 30 });
         this.maybeSub(this.A.lines.pick('autobusas', 'built'), C.yellow, 1500);
       }
     }
@@ -792,7 +792,7 @@ export class BusScene extends Phaser.Scene {
       [`Laikas: ${this.elapsed.toFixed(1).replace('.', ',')} s   ·   Kliūtys: ${this.trips}   ·   Durų laikytojai: +${this.bonus} s`, C.white],
     ];
     const sniper = best((x) => x.hits);
-    if (sniper) rows.push([`Taikliausias metikas: ${sniper[0].name} (${sniper[1]})`, C.teal]);
+    if (sniper) rows.push([`${gx(sniper[0].name, 'Taikliausias metikas', 'Taikliausia metikė')}: ${sniper[0].name} (${sniper[1]})`, C.teal]);
     const skater = best((x) => (x.counts.ciuozti || 0) + (x.counts.griuti || 0));
     if (skater) rows.push([`Ledo žvaigždė: ${skater[0].name} (${skater[1]})`, C.teal]);
     const loud = best((x) => x.counts.skubek || 0);
@@ -810,7 +810,7 @@ export class BusScene extends Phaser.Scene {
         return out;
       },
       awards: [
-        sniper && [sniper[0].pid, '🎯', 'Taikliausias metikas!'],
+        sniper && [sniper[0].pid, '🎯', gx(sniper[0].name, 'Taikliausias metikas!', 'Taikliausia metikė!')],
         skater && [skater[0].pid, '⛸️', 'Ledo žvaigždė!'],
         loud && [loud[0].pid, '📣', 'Garsiausiai šaukei!'],
       ],

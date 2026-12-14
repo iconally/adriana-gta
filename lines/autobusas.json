@@ -3,7 +3,7 @@
     "Patarimas: autobusas niekada nelaukia. Niekada.",
     "Patarimas: balos gilesnės, nei atrodo.",
     "Patarimas: sniego senis - ne kliūtis. Bet vis tiek šok.",
-    "Patarimas: draugai stotelėje mėgsta stovėti ant kelio.",
+    "Patarimas: draugai mėgsta pastoti kelią.",
     "Patarimas: jei skrenda gniūžtė - pritūpk (↓)."
   ],
   "start": [
@@ -15,7 +15,7 @@
     "Oi! Slidu!",
     "Ups! Bet stilingai.",
     "Mama to nematė. Tikiuosi.",
-    "Sniegas pas Adrianą batuose. Vėl.",
+    "Adrianos batuose - sniegas. Vėl.",
     "Kuprinė sako: lėčiau!"
   ],
   "trip_puddle": [
@@ -24,13 +24,13 @@
     "Pliumpt! Pliūškė."
   ],
   "trip_friend": [
-    "{vardas} užstojo kelią!",
-    "Ups... {vardas} stovėjo ant kelio!",
+    "{vardas} pastojo kelią!",
+    "Ups... {vardas} stovėjo pačiame kelyje!",
     "{vardas} sako labas. Labai netikėtai."
   ],
   "snow": [
     "{vardas} paleido gniūžtę!",
-    "{vardas} taiklus kaip snaiperis!",
+    "{vardas} {g:taiklus kaip snaiperis|taikli kaip snaiperė}!",
     "{vardas}: gniūžtė skrenda!"
   ],
   "wave": [
@@ -38,24 +38,24 @@
     "{vardas} jau sėdi autobuse. Gudru."
   ],
   "doors": [
-    "{vardas} laiko duris! +1 s",
-    "{vardas} - durų herojus! +1 s",
-    "{vardas} ir vairuotojas - geriausi draugai. +1 s"
+    "{vardas} palaiko duris! +1 s",
+    "{vardas} - {g:durų herojus|durų herojė}! +1 s",
+    "{vardas} ir vairuotoja - {g:geriausi draugai|geriausios draugės}. +1 s"
   ],
   "doors_max": [
-    "Vairuotojas: daugiau laukti negaliu!",
-    "Vairuotojas: durys ne guminės!"
+    "Vairuotoja: daugiau laukti negaliu!",
+    "Vairuotoja: autobusas turi tvarkaraštį!"
   ],
   "near": [
-    "Autobusas jau matosi!",
+    "Jau matyti autobusas!",
     "Dar truputį!"
   ],
   "success": [
-    "Spėjo! Vairuotojas net nustebo.",
+    "Spėjo! Vairuotoja net nustebo.",
     "Adriana įlipo paskutinė. Kaip visada."
   ],
   "fail": [
-    "Teks bėgti pėsčiomis. Gera mankšta!",
+    "Teks eiti pėsčiomis. Gera mankšta!",
     "Kitas autobusas - po 2 min. Tikriausiai."
   ],
   "snow_tree": [
@@ -72,11 +72,11 @@
   ],
   "snow_stop": [
     "{vardas} pataikė į stotelės ženklą!",
-    "Stotelė apsnigta. Kaltas {vardas}."
+    "Stotelė apsnigta. {g:Kaltas|Kalta} {vardas}."
   ],
   "ball_hit": [
     "{vardas} pataikė Adrianai į kepurę!",
-    "Pliaukšt! {vardas} taiklus.",
+    "Pliaukšt! {vardas} {g:taiklus|taikli}.",
     "{vardas}: gniūžtė tiesiai į tikslą!"
   ],
   "ball_miss": [
@@ -95,7 +95,7 @@
     "{vardas} laukia su gniūžte..."
   ],
   "built": [
-    "Sniego senis pastatytas! Lipdytojai - čempionai.",
+    "Sniego senis nulipdytas! Lipdytojai - čempionai.",
     "Naujas Vilniaus gyventojas: sniego senis!"
   ],
   "destroyed": [
@@ -107,7 +107,7 @@
     "Sniego senis grįžo. Ir jis piktas."
   ],
   "skate_fall": [
-    "{vardas} griuvo ant ledo. Bet gražiai!",
+    "{vardas} pargriuvo ant ledo. Bet gražiai!",
     "{vardas}: ledas slidus, patikrinta."
   ],
   "shout": [
@@ -126,7 +126,7 @@
     "LOL!"
   ],
   "board": [
-    "Laukiantys stotelėje lipa kartu!",
+    "Laukiantieji stotelėje įlipa kartu!",
     "Visi į autobusą!"
   ]
 }

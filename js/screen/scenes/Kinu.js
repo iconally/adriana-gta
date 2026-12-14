@@ -15,7 +15,7 @@ import { headText, bodyText, banner, subtitle, missionCard, C } from '../fx.js';
 import { Tribune, avatarKey } from '../tribune.js';
 import { STAGES } from '../stages.js';
 import { CJK_FONT, FLOOR_Y } from '../art-china.js';
-import { shuffle } from '../../common.js';
+import { shuffle, gx } from '../../common.js';
 import { phoneResult, sec } from '../results.js';
 
 const STAGE = STAGES.kinu;
@@ -426,7 +426,7 @@ export class KinuScene extends Phaser.Scene {
     const fast = all.filter((x) => x.fast != null).sort((a, b) => a.fast - b.fast)[0];
     if (fast) rows.push([`Greičiausiai atsakė teisingai: ${fast.name} (${(fast.fast / 1000).toFixed(1).replace('.', ',')} s)`, C.teal]);
     const helper = best('padejo');
-    if (helper) rows.push([`Geriausias padėjėjas: ${helper[0].name} (${helper[1]})`, C.yellow]);
+    if (helper) rows.push([`${gx(helper[0].name, 'Geriausias padėjėjas', 'Geriausia padėjėja')}: ${helper[0].name} (${helper[1]})`, C.yellow]);
     phoneResult(this, {
       head: 'KINŲ KALBA ĮVEIKTA!',
       rows: (p, st) => [
@@ -438,7 +438,7 @@ export class KinuScene extends Phaser.Scene {
       awards: [
         ...topRight.map((x) => [x.pid, '✅', allRight ? `Atspėjai visus ${WORDS.length}!` : 'Daugiausiai teisingų atsakymų!']),
         fast && [fast.pid, '⚡', 'Greičiausiai atsakei teisingai!'],
-        helper && [helper[0].pid, '🏮', 'Geriausias padėjėjas!'],
+        helper && [helper[0].pid, '🏮', gx(helper[0].name, 'Geriausias padėjėjas!', 'Geriausia padėjėja!')],
       ],
     });
     rows.slice(0, 6).forEach(([r, c], i) => box.add(bodyText(this, 0, -150 + i * 54, r, 30, c)));

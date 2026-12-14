@@ -2,7 +2,7 @@
   "intro": [
     "Patarimas: kairė, dešinė, kairė, dešinė. Kaip šokant, tik sunkiau.",
     "Patarimas: kuprinė sveria daugiau nei Adriana. Beveik.",
-    "Patarimas: du kartus ta pati koja - ir labas, laiptelis.",
+    "Patarimas: du kartus ta pati koja - ir labas, laipteli.",
     "Patarimas: kai mokytoja švilpia, knygos atšoka. Lipk tada greičiau!"
   ],
   "start": [
@@ -18,7 +18,7 @@
   "book": [
     "{vardas} įmetė knygą!",
     "{vardas}: dar viena knyga!",
-    "Kuprinė sunkėja. Ačiū, {vardas}..."
+    "Kuprinė sunkėja. Ačiū, {vardas|s}..."
   ],
   "full": [
     "Kuprinė pilna!"
@@ -36,11 +36,11 @@
     "Oi! {vardas} išbandė laiptus kitaip."
   ],
   "doors": [
-    "Mokytoja laiko duris: +1 s!",
+    "Mokytoja palaiko duris: +1 s!",
     "Durys dar atviros!"
   ],
   "doors_max": [
-    "Duris ilgiau laikyti nebegalima!"
+    "Ilgiau durų palaikyti nebegalima!"
   ],
   "whistle": [
     "FIIIT! Mesti draudžiama!",
@@ -51,7 +51,7 @@
     "Pusė kelio!"
   ],
   "near": [
-    "Durys jau matosi!",
+    "Jau matyti durys!",
     "Dar truputį!"
   ],
   "ten": [

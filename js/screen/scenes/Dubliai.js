@@ -840,7 +840,7 @@ export class DubliaiScene extends Phaser.Scene {
       for (let i = 0; i < 4; i++) this.time.delayedCall(i * 220, () => this.A.sfx.tick());
       this.tweens.add({ targets: k.box, x: 860, duration: 900, ease: 'Quad.Out' });
     });
-    this.on(350, () => { rb.setTexture('rb_robot_bug'); code.setText('⏪ ATBULAS!').setColor(C.orange); });
+    this.on(350, () => { rb.setTexture('rb_robot_bug'); code.setText('⏪ ATBULA EIGA!').setColor(C.orange); });
     this.on(1000, () => {
       code.setVisible(false);
       k.body.setTexture('fn_kid_tada');

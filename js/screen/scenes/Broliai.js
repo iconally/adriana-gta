@@ -16,6 +16,7 @@ import { Tribune } from '../tribune.js';
 import { STAGES } from '../stages.js';
 import { HOME_WINDOW, TOWER } from '../art-home.js';
 import { phoneResult } from '../results.js';
+import { gx } from '../../common.js';
 
 const STAGE = STAGES.broliai;
 const FLOOR = 905; // Adrianos pėdų linija
@@ -707,12 +708,12 @@ export class BroliaiScene extends Phaser.Scene {
       [`Laikas: ${this.elapsed.toFixed(1).replace('.', ',')} s   ·   Žaisliukai: ${sum('zaislai')}   ·   BŪ!: ${sum('gasdino')}   ·   Tamsa: ${sum('tamsa')} k.`, C.white],
     ];
     const calm = best('zaislai');
-    if (calm) rows.push([`Geriausias ramintojas: ${calm[0].name} (${calm[1]})`, C.green]);
+    if (calm) rows.push([`Geriausia auklė: ${calm[0].name} (${calm[1]})`, C.green]);
     const scary = best('gasdino');
-    if (scary) rows.push([`Baisiausias šešėlis: ${scary[0].name} (${scary[1]})`, C.red]);
+    if (scary) rows.push([`Baisiausias baubas: ${scary[0].name} (${scary[1]})`, C.red]);
     // geriausias apšvietėjas - kas daugiausiai junginėjo šviesą ir girliandą
     const lights = all.map((x) => [x, (x.counts.tamsa || 0) + (x.counts.girlianda || 0)]).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1])[0];
-    if (lights) rows.push([`Geriausias apšvietėjas: ${lights[0].name} (${lights[1]})`, C.teal]);
+    if (lights) rows.push([`${gx(lights[0].name, 'Geriausias apšvietėjas', 'Geriausia apšvietėja')}: ${lights[0].name} (${lights[1]})`, C.teal]);
     if (this.miracleBy) rows.push([`TV bokštą įžiebė: ${this.miracleBy}`, C.yellow]);
     const pidOf = (name) => this.A.host.playerByName(name)?.pid;
     phoneResult(this, {
@@ -720,9 +721,9 @@ export class BroliaiScene extends Phaser.Scene {
       presses: false, // skaičiai - tie patys, kaip ekrane (tik tikrai suveikę veiksmai)
       rows: (p, st, role, teacher) => {
         const c = st?.counts || {};
-        if (teacher) return [c.skambutis && ['🔔 Skambinote į duris', c.skambutis]];
+        if (teacher) return [c.skambutis && ['🔔 Skambinote prie durų', c.skambutis]];
         return [
-          c.zaislai && ['🧸 Davei žaisliuką', c.zaislai],
+          c.zaislai && ['🧸 Metei žaisliuką', c.zaislai],
           c.lopsine && ['🎵 Dainavai lopšinę', c.lopsine],
           c.gasdino && ['👻 Sušukai „BŪ!“', c.gasdino],
           c.kaukti && ['🐺 Kaukei kaip vilkas', c.kaukti],
@@ -731,9 +732,9 @@ export class BroliaiScene extends Phaser.Scene {
         ];
       },
       awards: [
-        calm && [calm[0].pid, '🧸', 'Geriausias ramintojas!'],
-        scary && [scary[0].pid, '👻', 'Baisiausias šešėlis!'],
-        lights && [lights[0].pid, '💡', 'Geriausias apšvietėjas!'],
+        calm && [calm[0].pid, '🧸', 'Geriausia auklė!'],
+        scary && [scary[0].pid, '👻', 'Baisiausias baubas!'],
+        lights && [lights[0].pid, '💡', gx(lights[0].name, 'Geriausias apšvietėjas!', 'Geriausia apšvietėja!')],
         this.miracleBy && [pidOf(this.miracleBy), '🗼', 'Įžiebei TV bokštą!', 'Įžiebėte TV bokštą!'],
       ],
     });

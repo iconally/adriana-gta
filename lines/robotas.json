@@ -2,7 +2,7 @@
   "intro": [
     "Patarimas: kol klasė kasa pusnis, Adriana jau gali rašyti kodą.",
     "Patarimas: vienodos rodyklės iš eilės susijungia: ➡×4.",
-    "Patarimas: kelias vienas - be VISŲ išvalytų pusnių robotas eglės nepasieks!",
+    "Patarimas: kelias tik vienas - kol neišvalytos VISOS pusnys, robotas eglės nepasieks!",
     "Patarimas: tamsūs langeliai - kelias, balti - gilus sniegas. Saugokis aklaviečių!"
   ],
   "start": [
@@ -15,7 +15,7 @@
     "Žiūrim, ar veiks!"
   ],
   "bug_snow": [
-    "BUG! Robotas įklimpo giliame sniege!",
+    "BUG! Robotas įklimpo į gilų sniegą!",
     "Oi! Ten ne kelias!"
   ],
   "bug_wall": [
@@ -31,7 +31,7 @@
   ],
   "all_clear": [
     "Visos pusnys išvalytos! Kelias atviras!",
-    "Kelias švarus - Adriana, leisk robotą!"
+    "Kelias švarus - Adriana, paleisk robotą!"
   ],
   "help": [
     "{vadove}: kas nekasa? Padėsiu po 5 sekundžių!"

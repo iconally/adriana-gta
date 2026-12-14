@@ -62,8 +62,8 @@ export class LobbyScene extends Phaser.Scene {
       return;
     }
     this.countText.setText(`PRISIJUNGĖ: ${n} / ${total}`);
-    const tip = n ? 'Telefone spausk "Labas!" - ekrane pamatysi save.' : 'Skenuok QR kodą telefonu!';
-    const short = n ? 'Spausk "Labas!" telefone.' : 'Skenuok QR kodą!';
+    const tip = n ? 'Telefone spausk „Labas!“ - ekrane pamatysi save.' : 'Nuskenuok QR kodą telefonu!';
+    const short = n ? 'Spausk „Labas!“ telefone.' : 'Nuskenuok QR kodą!';
     this.infoText.setText(hasTeacher ? `${teacherIn ? 'Mokytoja irgi čia ✓' : 'Mokytoja dar neprisijungė'}  ·  ${short}` : tip);
   }
 
@@ -89,6 +89,26 @@ export class LobbyScene extends Phaser.Scene {
     card.fillStyle(0xffffff, 1).fillRoundedRect(x - size / 2 - 30, y - size / 2 - 30, size + 60, size + 140, 30);
     card.lineStyle(10, 0xff3ea5, 1).strokeRoundedRect(x - size / 2 - 30, y - size / 2 - 30, size + 60, size + 140, 30);
 
+    // Vietiniame bandymo režime (?net=local) telefonai prisijungti negali, todėl vietoj QR -
+    // mygtukas: paspaudus puslapis persikrauna su telefonais (be ?net=local) ir atsiranda QR.
+    if (window.AGTA.net.mode === 'local') {
+      headText(this, x, y - 130, 'TELEFONAI IŠJUNGTI', 54, C.pink, { strokeThickness: 0 }).setShadow(0, 0, 'rgba(0,0,0,0)');
+      bodyText(this, x, y - 40, 'Dabar atidarytas bandymas be telefonų\n(adrese yra ?net=local).', 25, '#14081f', { stroke: '#ffffff', strokeThickness: 0, lineSpacing: 6 });
+      const btn = this.add.graphics();
+      btn.fillStyle(0xffd23f, 1).fillRoundedRect(x - 230, y + 50, 460, 120, 24);
+      btn.lineStyle(6, 0x14081f, 1).strokeRoundedRect(x - 230, y + 50, 460, 120, 24);
+      headText(this, x, y + 110, '📱 ĮJUNGTI TELEFONUS', 44, C.ink, { stroke: '#ffd23f', strokeThickness: 0 }).setShadow(0, 0, 'rgba(0,0,0,0)');
+      bodyText(this, x, y + 230, 'Paspaudus atsiras QR kodas.', 24, '#14081f', { stroke: '#ffffff', strokeThickness: 0 });
+      this.add.zone(x, y + 110, 460, 120).setInteractive({ useHandCursor: true }).on('pointerdown', () => {
+        const u = new URL(location.href);
+        u.searchParams.delete('net');
+        location.href = u.toString();
+      });
+      bodyText(this, 30, 40, 'VIETINIS TESTAVIMO REŽIMAS - telefonai neprisijungs, atidaryk nuorodą kitame skirtuke (pulte H)', 22, C.orange)
+        .setOrigin(0, 0.5);
+      return;
+    }
+
     if (this.textures.exists('qr')) this.textures.remove('qr');
     const qr = window.qrcode(0, 'M');
     qr.addData(url);
@@ -106,12 +126,8 @@ export class LobbyScene extends Phaser.Scene {
     }
     t.refresh();
     this.add.image(x, y, 'qr');
-    headText(this, x, y + size / 2 + 48, 'SKENUOK IR PRISIJUNK!', 46, C.pink, { strokeThickness: 0 }).setShadow(0, 0, 'rgba(0,0,0,0)');
+    headText(this, x, y + size / 2 + 48, 'NUSKENUOK IR PRISIJUNK!', 46, C.pink, { strokeThickness: 0 }).setShadow(0, 0, 'rgba(0,0,0,0)');
     const short = url.replace(/^https?:\/\//, '').replace(/&net=local$/, '');
     bodyText(this, x, y + size / 2 + 150, short, 20, '#f1e6ff', { wordWrap: { width: 640, useAdvancedWrap: true } });
-    if (window.AGTA.net.mode === 'local') {
-      bodyText(this, 30, 40, 'VIETINIS TESTAVIMO REŽIMAS - telefonai neprisijungs, atidaryk nuorodą kitame skirtuke (pulte H)', 22, C.orange)
-        .setOrigin(0, 0.5);
-    }
   }
 }

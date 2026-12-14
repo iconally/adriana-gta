@@ -177,7 +177,7 @@ function showNames() {
     const b = document.createElement('button');
     b.className = `name${n.on ? ' on' : ''}`;
     b.textContent = n.n;
-    if (n.on) b.title = 'Jau prisijungęs';
+    if (n.on) b.title = 'Jau prisijungė';
     b.onclick = () => pickName(n.n);
     box.appendChild(b);
   }
@@ -331,7 +331,7 @@ function renderMap(m) {
   tb.hidden = !(teacher && n && m.teacher);
   if (!tb.hidden) {
     tb.innerHTML = '<b></b> <span></span>';
-    tb.firstChild.textContent = `Jūsų rolė: ${m.teacher.emoji} ${m.teacher.name}.`;
+    tb.firstChild.textContent = `Jūsų vaidmuo: ${m.teacher.emoji} ${m.teacher.name}.`;
     tb.lastChild.textContent = m.teacher.desc;
   }
   $('role-state').textContent = n ? `Adriana keliauja - ${teacher ? 'žiūrėkite' : 'žiūrėk'} į ekraną!` : 'Žaidimas baigtas! 🎉';

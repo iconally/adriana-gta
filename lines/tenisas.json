@@ -1,9 +1,9 @@
 {
   "intro": [
     "Patarimas: klasė balsuoja, kur muš senis - Adriana mato, kur krypsta dauguma.",
-    "Patarimas: TARPAS - smūgis, kai kamuoliukas pasiekia aukso ratą.",
+    "Patarimas: TARPAS - smūgis, kai kamuoliukas pasiekia auksinį ratą.",
     "Patarimas: vaikai gali persigalvoti paskutinę sekundę!",
-    "Patarimas: 15 - 30 - 40 - pergalė! Esant 40:40 - lygu."
+    "Patarimas: 15 - 30 - 40 - pergalė! Kai 40:40 - lygu."
   ],
   "start": [
     "Žaidimas prasideda! Adriana prieš Sniego senį!",
@@ -37,10 +37,10 @@
     "40:40 - lygu!"
   ],
   "adv_adr": [
-    "Persvara - Adriana!"
+    "Persvara - Adrianos!"
   ],
   "adv_klase": [
-    "Persvara - klasė!"
+    "Persvara - klasės!"
   ],
   "last": [
     "Laikas baigiasi - paskutinis taškas!",
@@ -59,7 +59,7 @@
   ],
   "win_adr": [
     "Adriana laimėjo mačą!",
-    "Mačas - Adriana!"
+    "Mačas - Adrianos!"
   ],
   "win_klase": [
     "Klasė laimėjo mačą! Kitą kartą Adriana atsigriebs!"

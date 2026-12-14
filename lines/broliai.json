@@ -1,6 +1,6 @@
 {
   "intro": [
-    "Patarimas: čiulptukas visada ten, kur ieškai paskutinėje vietoje.",
+    "Patarimas: čiulptukas visada atsiranda ten, kur ieškai paskiausiai.",
     "Patarimas: šaldytuve būna ne tik pienas.",
     "Patarimas: kai užgęsta šviesa - ieškok drąsiai, ratas šviečia aplink tave.",
     "Patarimas: meškiukas ramina geriau už bet kokį dainavimą.",
@@ -38,12 +38,12 @@
   "scare": [
     "{vardas} gąsdina broliukus!",
     "BŪ! Čia buvo {vardas}!",
-    "{vardas} - baisiausias šešėlis rajone."
+    "{vardas} - baisiausias baubas rajone."
   ],
   "toy": [
     "{vardas} meta žaisliuką!",
     "{vardas} ramina broliukus.",
-    "{vardas} - geriausias auklės padėjėjas."
+    "{vardas} - geriausia auklė rajone!"
   ],
   "dark": [
     "{vardas} išjungė šviesą!",

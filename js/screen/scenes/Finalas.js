@@ -15,7 +15,7 @@ import { headText, bodyText, banner, subtitle, missionCard, snow, C } from '../f
 import { Tribune, avatarKey } from '../tribune.js';
 import { STAGES } from '../stages.js';
 import { TREE, treeHalfWidth } from '../art-final.js';
-import { teacherLabel, isBoy, GIRL_COLORS, BOY_COLORS } from '../../common.js';
+import { teacherLabel, isBoy, GIRL_COLORS, BOY_COLORS, plural } from '../../common.js';
 import { phoneResult, sec } from '../results.js';
 
 const STAGE = STAGES.finalas;
@@ -35,7 +35,7 @@ const ADR = { x: 300, y: 930, s: 0.62 };
 const TEACH = { x: 1700, y: 925, s: 0.5 };
 const COLORS = [0xff3ea5, 0x2de2e6, 0xffd23f, 0x3ddc84, 0xff7a3c, 0x8a5cff, 0xff2bd6, 0x4da3ff];
 const LIGHT_COLS = [0xffd23f, 0xff3ea5, 0x2de2e6, 0xffffff, 0xff7a3c, 0x3ddc84];
-const ORDINAL = ['', 'pirmo', 'antro', 'trečio', 'ketvirto', 'penkto', 'šešto', 'septinto', 'aštunto', 'devinto', 'dešimto'];
+const ORDINAL = ['', 'pirmu', 'antru', 'trečiu', 'ketvirtu', 'penktu', 'šeštu', 'septintu', 'aštuntu', 'devintu', 'dešimtu'];
 // Žaisliukų vietos ant eglės (y ir kiekis eilėje) - 17 vietų
 const SLOT_ROWS = [[330, 1], [420, 2], [510, 3], [600, 3], [690, 4], [785, 4]];
 const LIGHT_ROWS = [292, 378, 468, 558, 650, 742, 832];
@@ -110,7 +110,7 @@ export class FinalasScene extends Phaser.Scene {
       mission: STAGE.mission,
       title: `${STAGE.title} - Katedros aikštė`,
       tip: A.lines.pick('finalas', 'intro'),
-      controls: 'Klasė: pakabink savo žaisliuką 🎄, o kai bus DABAR! - visi kartu ĮŽIEBK!   Adriana: TARPAS - paleisti žvaigždę ant viršūnės, o per DABAR! - irgi TARPAS.',
+      controls: 'Klasė: pakabink savo žaisliuką 🎄, o pasirodžius „DABAR!“ - visi kartu spauskite „ĮŽIEBK!“   Adriana: TARPAS - paleisti žvaigždę ant viršūnės, o pasirodžius „DABAR!“ - irgi TARPAS.',
     });
     this.card.setDepth(1900);
 
@@ -224,7 +224,7 @@ export class FinalasScene extends Phaser.Scene {
       if (this.mode === 'decor') {
         by[p.pid] = !o || !o.hung ? { text: 'Pakabink žaisliuką! 🎄', tone: 'go', holder: true } : { text: 'Spausk dar - lemputės 💡', tone: 'go' };
       } else if (this.mode === 'ready' || this.mode === 'retry') {
-        by[p.pid] = { text: 'Spausk per DABAR! 💡', tone: 'go', holder: true };
+        by[p.pid] = { text: 'Spausk, kai bus „DABAR!“ 💡', tone: 'go', holder: true };
       }
     }
     host.setStatus(null, by);
@@ -594,9 +594,9 @@ export class FinalasScene extends Phaser.Scene {
     const byKids = [...this.stats.values()].filter((x) => x.counts.pakabino).length;
     const rows = [
       [`Žaisliukų ant eglės: ${list.length}${byKids < list.length ? ` (patys pakabino ${byKids})` : ''} 🎄`, C.white],
-      [this.starAuto ? 'Žvaigždę nuleido dronas ⭐' : `Žvaigždę Adriana uždėjo iš ${ORDINAL[this.starTries] || `${this.starTries}-o`} karto ⭐`, C.white],
+      [this.starAuto ? 'Žvaigždę nuleido dronas ⭐' : `Žvaigždę Adriana uždėjo ${ORDINAL[this.starTries] || `${this.starTries}-uoju`} bandymu ⭐`, C.white],
     ];
-    if (this.tries) rows.push([`Įžiebimas: kartu paspaudė ${this.best} iš ${list.length}${this.tries > 1 ? ` (per ${this.tries} bandymus)` : ''}`, C.green]);
+    if (this.tries) rows.push([`Įžiebimas: kartu paspaudė ${this.best} iš ${list.length}${this.tries > 1 ? ` (per ${plural(this.tries, 'bandymą', 'bandymus', 'bandymų')})` : ''}`, C.green]);
     const all = [...this.stats.values()];
     const fast = all.filter((x) => x.react != null).sort((a, b) => a.react - b.react)[0];
     if (fast) rows.push([`Greičiausias „DABAR!“: ${fast.name} (${(fast.react / 1000).toFixed(2).replace('.', ',')} s)`, C.teal]);

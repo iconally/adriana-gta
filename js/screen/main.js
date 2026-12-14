@@ -171,7 +171,13 @@ function renderClass() {
     ? `${r.className ? `${r.className} klasė, ` : ''}${host.counts().kidsTotal} vaikų${host.counts().hasTeacher ? ' + mokytoja' : ''}${r.adriana ? ', yra Adrianos galva' : ''}`
     : 'Sąrašas neįkeltas';
   const m = getClassMusic();
-  $('p-music').textContent = m ? `🎵 Dubliams: ${m.name}` : '';
+  const kids = r.kids.filter((k) => !k.teacher);
+  const cast = kids.filter((k) => k.dublis).length;
+  // Jei sąrašas įkeltas anksčiau (be „dublis“), dubliuose vaikai būtų sumaišyti - primenam įkelti iš naujo.
+  $('p-music').textContent = [
+    kids.length ? (cast ? `🎬 Dubliai: vaidmenys ${cast} iš ${kids.length}` : '🎬 Dubliai: vaidmenų nėra - įkelk aplanką klase iš naujo') : '',
+    m ? `🎵 Daina: ${m.name}` : '',
+  ].filter(Boolean).join(' · ');
   $('p-problems').innerHTML = (r.problems || []).map((x) => `<div>⚠ ${x}</div>`).join('');
 }
 

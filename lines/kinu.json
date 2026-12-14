@@ -3,7 +3,7 @@
     "Patarimas: pirma visa klasė spėja telefonuose, ką reiškia hieroglifas - tada Adriana gaudo!",
     "Patarimas: ką vaikas atsakė, tas hieroglifas ir krenta iš jo žibinto.",
     "Patarimas: Adriana irgi spėja - ← arba →, kol klasė galvoja.",
-    "Patarimas: daugelis hieroglifų panašūs į tai, ką reiškia. Pažiūrėk atidžiai!"
+    "Patarimas: daug hieroglifų primena tai, ką reiškia. Pažiūrėk atidžiai!"
   ],
   "start": [
     "你好! Nǐ hǎo! Pamoka prasideda!",
@@ -53,6 +53,6 @@
   ],
   "success": [
     "圣诞快乐! Shèngdàn kuàilè - Linksmų Kalėdų!",
-    "Kinų kalbos pamoka įvykdyta!"
+    "Kinų kalbos pamoka baigta!"
   ]
 }
