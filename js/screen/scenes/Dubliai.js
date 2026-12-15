@@ -72,43 +72,42 @@ export class DubliaiScene extends Phaser.Scene {
   }
 
   // ---------------- scenarijus ----------------
+  // Dubliai sumaišyti: dvi to paties vietos scenos neina viena po kitos, mokytoja - paskutinė.
   buildShots() {
     const c = this.cast;
-    const groups = [
-      [{ who: [c['laiptai-1'], c['laiptai-2']], cap: 'Mandarinas laimėjo', fn: this.gLaiptai }],
-      [{ who: [c['pamoka-perduoda'], c['pamoka-deda']], cap: 'Dėjimas! ...į mokytojos rankas', fn: this.gPamoka }],
-      [{ who: [c.balos], cap: '50 m laisvuoju stiliumi. Baloje.', fn: this.gBalos }],
-      [{ who: [c['ledas-ciuozia'], c['ledas-ritulys']], cap: 'Dailusis čiuožimas - 10. Ledo ritulys - 0.', fn: this.gLedas }],
-      [{ who: [c.podiumas], cap: 'Per daug disko', fn: this.gPodiumas }],
-      [
-        { who: [c.smuikas], cap: 'Per karštas solo', fn: this.gSmuikas },
-        { who: [c.gitara], cap: 'Roko žvaigždė... numušta', fn: this.gGitara },
-        { who: [c.solo], cap: 'Per aukšta nata', fn: this.gSolo },
-      ],
-      [{ who: [c.panda], cap: 'Pagauta: 1 panda', fn: this.gPanda }],
-      [
-        { who: [c['tenisas-ace']], cap: 'Ace... aplink Žemę', fn: this.gAce },
-        { who: [c['tenisas-padavimas']], cap: 'Kamuoliukas liko girliandoje', fn: this.gPadavimas },
-        { who: [c['tenisas-rakete']], cap: 'Raketė išskrido, kamuoliukas - ne', fn: this.gRakete },
-        { who: [c['tenisas-tinklas']], cap: 'Tenisas ant ledo', fn: this.gTinklas },
-      ],
-      [{ who: [c.robotas], cap: 'Ippon! ...eglutei irgi', fn: this.gRobotas }],
-      [{ who: [this.teacherName], cap: 'Visi labai uoliai rašo...', fn: this.gDaiva }],
-      [{ who: ['Adriana'], cap: 'Žvaigždė nusileido... į pusnį', fn: this.gAdriana }],
-    ];
-    const shots = [];
-    let n = 0;
-    for (const g of groups) {
-      const present = g.filter((s) => s.who.some(Boolean));
-      if (!present.length) continue;
-      n += 1;
-      present.forEach((s, i) => shots.push({
-        ...s,
-        label: `DUBLIS ${n}${present.length > 1 ? 'ABCD'[i] : ''}`,
-        sub: i > 0,
-      }));
+    const all = [
+      { loc: 'mokykla', who: [c['laiptai-1'], c['laiptai-2']], cap: 'Mandarinas laimėjo', fn: this.gLaiptai },
+      { loc: 'mokykla', who: [c['pamoka-perduoda'], c['pamoka-deda']], cap: 'Dėjimas! ...į mokytojos rankas', fn: this.gPamoka },
+      { loc: 'gatve', who: [c.balos], cap: '50 m laisvuoju stiliumi. Baloje.', fn: this.gBalos },
+      { loc: 'gatve', who: [c['ledas-ciuozia'], c['ledas-ritulys']], cap: 'Dailusis čiuožimas - 10. Ledo ritulys - 0.', fn: this.gLedas },
+      { loc: 'sou', who: [c.podiumas], cap: 'Per daug disko', fn: this.gPodiumas },
+      { loc: 'koncertas', who: [c.smuikas], cap: 'Per karštas solo', fn: this.gSmuikas },
+      { loc: 'koncertas', who: [c.gitara], cap: 'Roko žvaigždė... numušta', fn: this.gGitara },
+      { loc: 'koncertas', who: [c.solo], cap: 'Per aukšta nata', fn: this.gSolo },
+      { loc: 'kinu', who: [c.panda], cap: 'Pagauta: 1 panda', fn: this.gPanda },
+      { loc: 'tenisas', who: [c['tenisas-ace']], cap: 'Ace... aplink Žemę', fn: this.gAce },
+      { loc: 'tenisas', who: [c['tenisas-padavimas']], cap: 'Kamuoliukas liko girliandoje', fn: this.gPadavimas },
+      { loc: 'tenisas', who: [c['tenisas-rakete']], cap: 'Raketė išskrido, kamuoliukas - ne', fn: this.gRakete },
+      { loc: 'tenisas', who: [c['tenisas-tinklas']], cap: 'Tenisas ant ledo', fn: this.gTinklas },
+      { loc: 'robotas', who: [c.robotas], cap: 'Ippon! ...eglutei irgi', fn: this.gRobotas },
+      { loc: 'sou', who: ['Adriana'], cap: 'Žvaigždė nusileido... į pusnį', fn: this.gAdriana },
+    ].filter((x) => x.who.some(Boolean));
+    const last = { loc: 'mokykla', who: [this.teacherName], cap: 'Visi labai uoliai rašo...', fn: this.gDaiva };
+    const ok = (list) => list.every((x, i) => i === 0 || x.loc !== list[i - 1].loc) && (!list.length || list[list.length - 1].loc !== last.loc);
+    let order = null;
+    for (let t = 0; t < 2000 && !order; t++) { const o = shuffle([...all]); if (ok(o)) order = o; }
+    if (!order) {
+      // atsarginis variantas: kas kartą imama vieta, kurios liko daugiausiai (ir ne ta pati kaip ką tik)
+      const left = [...all]; order = [];
+      while (left.length) {
+        const prev = order.length ? order[order.length - 1].loc : null;
+        const cnt = {}; left.forEach((x) => { cnt[x.loc] = (cnt[x.loc] || 0) + 1; });
+        const cand = left.filter((x) => x.loc !== prev).sort((p, q) => cnt[q.loc] - cnt[p.loc]);
+        const pickOne = cand[0] || left[0];
+        order.push(pickOne); left.splice(left.indexOf(pickOne), 1);
+      }
     }
-    return shots;
+    return [...order, last].map((x, i) => ({ ...x, label: `DUBLIS ${i + 1}`, sub: false }));
   }
 
   // ---------------- muzika ----------------
@@ -1029,7 +1028,9 @@ export class DubliaiScene extends Phaser.Scene {
       row.forEach((n, i) => {
         const x = 960 + (i - (row.length - 1) / 2) * 400;
         const key = n === 'Adriana' ? adrKey : (this.textures.exists(avatarKey(n)) ? avatarKey(n) : 'dot');
-        add(this.add.image(x, y, key).setDisplaySize(n === 'Adriana' ? 190 : 150, n === 'Adriana' ? 190 : 150));
+        // Adrianos nuotraukoje veidas aukščiau (daugiau plaukų apačioje) - nuleidžiam, kad smakras būtų kaip kitų
+        if (n === 'Adriana') add(this.add.image(x, y + 18, key).setDisplaySize(168, 168));
+        else add(this.add.image(x, y, key).setDisplaySize(150, 150));
         add(bodyText(this, x, y + 108, n, 36, C.white));
       });
       y += 260;
