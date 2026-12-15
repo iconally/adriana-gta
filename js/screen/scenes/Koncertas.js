@@ -642,7 +642,7 @@ export class KoncertasScene extends Phaser.Scene {
     const box = this.add.container(COND.x, COND.y).setScale(COND.s).setDepth(COND.y);
     const body = this.add.image(0, 0, 'teacher_back').setOrigin(0.5, 1);
     const hair = this.add.image(0, -292, 'teacher_hair').setTint(0x8a5a33).setScale(0.95);
-    this.baton = this.add.rectangle(56, -200, 110, 7, 0xffffff).setOrigin(0, 0.5).setStrokeStyle(2, 0x14081f).setAngle(-30);
+    this.baton = this.add.rectangle(57, -234, 110, 7, 0xffffff).setOrigin(0.04, 0.5).setStrokeStyle(2, 0x14081f).setAngle(-30);
     box.add([this.baton, body, hair]);
     this.condBox = box;
     bodyText(this, COND.x, COND.y + 6, conductorLabel(this.condName), 26, C.yellow).setDepth(COND.y + 1);

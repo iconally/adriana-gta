@@ -130,6 +130,20 @@ export function generateBlooperArt(scene) {
     c.beginPath(); c.ellipse(120, 150, 112, 142, 0, 0, Math.PI * 2); c.stroke();
   });
 
+  // ---------- disko rutulys ----------
+  tex(scene, 'disco_ball', 128, 128, (c) => {
+    c.save();
+    c.beginPath(); c.arc(64, 64, 58, 0, Math.PI * 2); c.clip();
+    c.fillStyle = '#b8bfd6'; c.fillRect(0, 0, 128, 128);
+    const cols = ['#e8ecff', '#9aa3c4', '#d6dcf2', '#7e88ad', '#ffffff', '#c3c9e3'];
+    for (let y = 0; y < 128; y += 14) {
+      for (let x = (y / 14) % 2 ? -7 : 0; x < 128; x += 14) { c.fillStyle = cols[(x * 7 + y * 3) % cols.length]; c.fillRect(x + 1, y + 1, 12, 12); }
+    }
+    c.fillStyle = 'rgba(255,255,255,.7)'; c.beginPath(); c.ellipse(42, 38, 16, 10, -0.6, 0, Math.PI * 2); c.fill();
+    c.restore();
+    c.lineWidth = 5; c.strokeStyle = OUT; c.beginPath(); c.arc(64, 64, 58, 0, Math.PI * 2); c.stroke();
+  });
+
   // ---------- popierinis lėktuvėlis ----------
   tex(scene, 'paper_plane', 96, 52, (c) => {
     shape(c, (p) => { p.moveTo(92, 8); p.lineTo(6, 22); p.lineTo(34, 30); p.closePath(); }, '#ffffff', 4);

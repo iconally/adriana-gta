@@ -389,7 +389,7 @@ export function generateArt(scene) {
     c.font = 'bold 20px Rubik, Arial, sans-serif';
     c.fillStyle = '#ffb000';
     c.textAlign = 'center';
-    c.fillText('4  BŪRELIAI', 270, 55);
+    c.fillText('5  BŪRELIAI', 270, 55);
     shape(c, (p) => p.arc(708, 230, 12, 0, Math.PI * 2), '#fff6b0', 4);
     for (const x of [150, 600]) {
       shape(c, (p) => p.arc(x, 274, 40, 0, Math.PI * 2), '#1b1b28');

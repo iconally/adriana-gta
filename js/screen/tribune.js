@@ -61,8 +61,20 @@ export class Tribune {
     this.refresh();
   }
 
+  // Ilgi vardai - tarp trumpų (kad užrašai nepersidengtų): ilgiausias, trumpiausias, antras ilgiausias...
+  static order(list) {
+    const byLen = [...list].sort((a, b) => (b.name.length - a.name.length) || a.name.localeCompare(b.name, 'lt'));
+    const out = [];
+    let i = 0; let j = byLen.length - 1;
+    while (i <= j) {
+      out.push(byLen[i++]);
+      if (i <= j) out.push(byLen[j--]);
+    }
+    return out;
+  }
+
   refresh() {
-    const list = this.host.list();
+    const list = Tribune.order(this.host.list());
     const alive = new Set(list.map((p) => p.pid));
     for (const [pid, it] of this.items) {
       if (!alive.has(pid)) { it.box.destroy(); this.items.delete(pid); }
@@ -85,7 +97,9 @@ export class Tribune {
       if (it.label) {
         it.label.setY(this.size / 2 + 14);
         it.label.setVisible(this.size >= 56);
-        it.label.setFontSize(this.size >= 76 ? 18 : 15);
+        it.label.setFontSize(this.size >= 76 ? 18 : 15).setScale(1);
+        const room = this.size + gap - 4; // užrašas neplatesnis už savo vietą
+        if (it.label.width > room) it.label.setScale(room / it.label.width);
       }
       it.box.setAlpha(this.host.isOnline(p) || !p.lastSeen ? 1 : 0.45);
       x += this.size + gap;

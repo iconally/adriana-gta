@@ -79,7 +79,7 @@ export class DubliaiScene extends Phaser.Scene {
       [{ who: [c['pamoka-perduoda'], c['pamoka-deda']], cap: 'Dėjimas! ...į mokytojos rankas', fn: this.gPamoka }],
       [{ who: [c.balos], cap: '50 m laisvuoju stiliumi. Baloje.', fn: this.gBalos }],
       [{ who: [c['ledas-ciuozia'], c['ledas-ritulys']], cap: 'Dailusis čiuožimas - 10. Ledo ritulys - 0.', fn: this.gLedas }],
-      [{ who: [c.podiumas], cap: 'Šokis... su pakilimu', fn: this.gPodiumas }],
+      [{ who: [c.podiumas], cap: 'Per daug disko', fn: this.gPodiumas }],
       [
         { who: [c.smuikas], cap: 'Per karštas solo', fn: this.gSmuikas },
         { who: [c.gitara], cap: 'Roko žvaigždė... numušta', fn: this.gGitara },
@@ -88,9 +88,9 @@ export class DubliaiScene extends Phaser.Scene {
       [{ who: [c.panda], cap: 'Pagauta: 1 panda', fn: this.gPanda }],
       [
         { who: [c['tenisas-ace']], cap: 'Ace... aplink Žemę', fn: this.gAce },
-        { who: [c['tenisas-padavimas']], cap: 'Padavimas... vis dar laukiam', fn: this.gPadavimas },
+        { who: [c['tenisas-padavimas']], cap: 'Kamuoliukas liko girliandoje', fn: this.gPadavimas },
         { who: [c['tenisas-rakete']], cap: 'Raketė išskrido, kamuoliukas - ne', fn: this.gRakete },
-        { who: [c['tenisas-tinklas']], cap: 'Tinklo pinklėse', fn: this.gTinklas },
+        { who: [c['tenisas-tinklas']], cap: 'Tenisas ant ledo', fn: this.gTinklas },
       ],
       [{ who: [c.robotas], cap: 'Ippon! ...eglutei irgi', fn: this.gRobotas }],
       [{ who: [this.teacherName], cap: 'Visi labai uoliai rašo...', fn: this.gDaiva }],
@@ -325,9 +325,8 @@ export class DubliaiScene extends Phaser.Scene {
 
   tennisSet() {
     this.bg('tennis_bg');
-    const net = this.add.image(960, 965, 'tn_net').setOrigin(0.5, 1).setDepth(8);
     const man = this.add.image(1480, 950, 'tn_snowman').setOrigin(0.5, 1).setDepth(6);
-    return { net, man };
+    return { man };
   }
 
   tennisKid(name) {
@@ -529,41 +528,51 @@ export class DubliaiScene extends Phaser.Scene {
   // Podiumas: sukasi kaip sraigtasparnis ir nusileidžia už podiumo
   gPodiumas([A]) {
     this.bg('show_bg');
-    const k = this.kid(A, 960, 850, 1.6, 'tada');
-    k.tag.setVisible(false); // sukantis vardas atsivers veidrodiškai - vardas yra ant klaptuko
-    const prop = this.add.container(0, -250).setVisible(false);
-    prop.add([this.add.rectangle(0, 0, 180, 12, 0xf5f0ff), this.add.rectangle(0, 0, 180, 12, 0xf5f0ff).setAngle(90)]);
-    k.box.add(prop);
-    let turns = 0;
-    let spinTw = null;
-    const spinFor = (dur, from, to) => this.tweens.addCounter({
-      from: 0, to: 1, duration: dur,
-      onUpdate: (tw) => {
-        const p = tw.getValue();
-        turns = from + (to - from) * p * p;
-        const c = Math.cos(turns * Math.PI * 2);
-        k.box.scaleX = 1.6 * (Math.abs(c) < 0.12 ? Math.sign(c || 1) * 0.12 : c);
-      },
+    // disko šviesos taškai ant fono
+    const DOTS = [0xff3ea5, 0x2de2e6, 0xffd23f, 0x3ddc84, 0x8a5cff, 0xffffff];
+    for (let i = 0; i < 16; i++) {
+      const d = this.add.circle(rand(100, 1820), rand(120, 760), rand(8, 16), pick(DOTS), 0.55).setDepth(-50);
+      this.tweens.add({ targets: d, x: d.x + rand(-160, 160), y: d.y + rand(-60, 60), yoyo: true, repeat: -1, duration: rand(700, 1300) });
+    }
+    const k = this.kid(A, 960, 850, 1.6, 'peace');
+    const string = this.add.rectangle(960, 0, 4, 200, 0xd6dcf2).setOrigin(0.5, 0).setDepth(30);
+    const ball = this.add.image(960, 260, 'disco_ball').setScale(1.1).setDepth(31);
+    this.tweens.add({ targets: ball, angle: 360, duration: 2400, repeat: -1 });
+    // disko šokis: ranka aukštyn - žemyn
+    let dance = null;
+    this.on(0, () => {
+      this.A.sfx.twinkle();
+      let up = true;
+      dance = this.time.addEvent({ delay: 280, loop: true, callback: () => {
+        up = !up;
+        k.body.setTexture(up ? 'fn_kid_peace' : 'fn_kid_hips');
+        k.box.setAngle(up ? -8 : 8);
+        this.A.sfx.tick();
+      } });
+      this.tweens.add({ targets: k.box, y: 830, yoyo: true, repeat: -1, duration: 140 });
     });
-    this.on(0, () => { spinTw = spinFor(1500, 0, 6); this.A.sfx.spin(); });
-    this.on(800, () => { prop.setVisible(true); this.tweens.add({ targets: prop, angle: 3600, duration: 2600 }); this.A.sfx.spin(); });
+    // virvutė nutrūksta - rutulys nukrenta tiesiai ant galvos
     this.on(1500, () => {
-      k.tag.setVisible(false);
-      spinTw = spinFor(1300, 6, 20);
-      this.A.sfx.whoosh();
-      this.tweens.add({ targets: k.box, y: 330, x: 1220, duration: 750, ease: 'Sine.InOut' });
+      this.A.sfx.click();
+      this.pop('TRŪKT!', 1180, 200, 70, C.orange);
+      string.setVisible(false);
+      this.tweens.add({ targets: ball, y: 490, duration: 420, ease: 'Quad.In', onComplete: () => {
+        this.A.sfx.thud();
+        this.cameras.main.shake(160, 0.008);
+        if (dance) dance.remove();
+        this.tweens.killTweensOf(k.box);
+        this.tweens.killTweensOf(ball);
+        k.box.setAngle(0).setY(850);
+        k.body.setTexture('fn_kid_hips');
+        // rutulys - kaip šalmas ant galvos, juda kartu su ja
+        ball.destroy();
+        const helmet = this.add.image(0, -225, 'disco_ball').setDisplaySize(88, 88);
+        k.box.add(helmet);
+        this.tweens.add({ targets: k.box, angle: { from: -6, to: 6 }, yoyo: true, repeat: 3, duration: 120 });
+        this.pop('BUMS!', 1220, 420, 100, C.yellow);
+      } });
     });
-    this.on(2250, () => this.tweens.add({ targets: k.box, x: 1560, y: 930, duration: 450, ease: 'Quad.In' }));
-    this.on(2700, () => {
-      this.A.sfx.thud();
-      prop.setVisible(false);
-      if (spinTw) spinTw.stop();
-      this.tweens.killTweensOf(k.box);
-      k.box.setScale(1.6).setAngle(75);
-      this.add.image(1560, 900, 'snow_puff').setScale(2).setDepth(40);
-      this.pop('BUM!', 1560, 660, 100, C.yellow);
-    });
-    return 3100;
+    return 2900;
   }
 
   // Smuikas: taip greitai, kad strykas pradeda rūkti
@@ -767,23 +776,35 @@ export class DubliaiScene extends Phaser.Scene {
 
   // Tenisas B: padavimas, o kamuoliukas užstrigo girliandoje
   gPadavimas([A]) {
-    this.tennisSet();
+    const { man } = this.tennisSet();
     this.garland(110);
     const k = this.tennisKid(A);
-    const ball = this.add.image(590, 700, 'tn_ball').setScale(1.1).setDepth(40);
-    this.on(250, () => {
-      this.tweens.add({ targets: ball, y: 120, duration: 480, ease: 'Quad.Out' });
-      this.tweens.add({ targets: k.racket, angle: -50, duration: 300 });
+    const BX = 560;
+    const ball = this.add.image(BX, 700, 'tn_ball').setScale(1.1).setDepth(40);
+    // meta per aukštai - kamuoliukas įstringa girliandoje
+    this.on(200, () => {
       this.A.sfx.jump();
+      this.tweens.add({ targets: k.racket, angle: -50, duration: 300 });
+      this.tweens.add({ targets: ball, y: 110 + Math.sin(BX / 160) * 30, duration: 520, ease: 'Quad.Out', onComplete: () => {
+        this.A.sfx.boing();
+        this.tweens.add({ targets: ball, angle: { from: -25, to: 25 }, yoyo: true, repeat: -1, duration: 150 });
+        this.pop('ĮSTRIGO!', BX + 260, 240, 70, C.orange);
+      } });
     });
-    this.on(760, () => this.tweens.add({ targets: ball, angle: { from: -20, to: 20 }, yoyo: true, repeat: -1, duration: 180 }));
-    [1000, 1350, 1700].forEach((t, i) => this.on(t, () => {
-      this.A.sfx.tick();
-      bodyText(this, 470 + i * 50, 520, '.', 90, C.white).setDepth(60);
-    }));
-    this.on(1000, () => this.tweens.add({ targets: k.box, angle: { from: -3, to: 3 }, yoyo: true, repeat: -1, duration: 160 }));
-    this.on(2050, () => this.pop('?', 640, 210, 90, C.yellow));
-    return 2600;
+    // šokinėja, bet nepasiekia
+    this.on(950, () => {
+      k.tag.setVisible(false);
+      k.body.setTexture('fn_kid_jump');
+      k.racket.setAngle(-150);
+      this.tweens.add({ targets: k.box, y: 800, yoyo: true, repeat: 2, duration: 230, ease: 'Quad.Out' });
+      for (let i = 0; i < 3; i++) this.time.delayedCall(i * 460, () => this.A.sfx.jump());
+    });
+    this.on(1300, () => this.tweens.add({ targets: man, angle: { from: -6, to: 6 }, yoyo: true, repeat: 3, duration: 140 }));
+    this.on(2200, () => {
+      k.body.setTexture('fn_kid_hips');
+      this.pop('Nepasiekiu!', BX + 160, 480, 64, C.yellow);
+    });
+    return 2800;
   }
 
   // Tenisas C: raketė išskrenda, kamuoliukas - ant galvos
@@ -813,31 +834,36 @@ export class DubliaiScene extends Phaser.Scene {
 
   // Tenisas D: nėrimas prie kamuoliuko - tiesiai į tinklą
   gTinklas([A]) {
-    const { net } = this.tennisSet();
+    const { man } = this.tennisSet();
+    man.setVisible(false);
+    // ledo lopas aikštelėje
+    this.add.ellipse(860, 955, 420, 56, 0xbfe9ff, 0.85).setStrokeStyle(4, 0x7fc8f0).setDepth(5);
+    this.add.ellipse(800, 948, 120, 12, 0xffffff, 0.8).setDepth(5);
     const k = this.tennisKid(A);
-    const ball = this.add.image(1500, 640, 'tn_ball').setScale(1.1).setDepth(40);
-    // kamuoliukas skrenda link tinklo, ji bėga jo atmušti
+    const ball = this.add.image(1300, 640, 'tn_ball').setScale(1.1).setDepth(40);
+    // kamuoliukas atskrenda, ji bėga jo pasitikti
     this.on(0, () => {
-      this.arc(ball, 1010, 560, 160, 650);
-      this.tweens.add({ targets: k.box, x: 900, duration: 650, ease: 'Quad.In' });
-      this.tweens.add({ targets: k.box, angle: { from: -5, to: 5 }, yoyo: true, repeat: 2, duration: 110 });
-      for (let i = 0; i < 3; i++) this.time.delayedCall(i * 200, () => this.A.sfx.step());
+      this.arc(ball, 1150, 930, 200, 600);
+      this.tweens.add({ targets: k.box, x: 700, duration: 450, ease: 'Quad.In' });
+      for (let i = 0; i < 3; i++) this.time.delayedCall(i * 150, () => this.A.sfx.step());
     });
-    // įbėga į tinklą ir įsipainioja, o kamuoliukas praskrenda pro šalį
-    this.on(650, () => {
-      this.A.sfx.boing();
+    // paslysta ant ledo ir pilvu čiuožia iki ekrano krašto
+    this.on(450, () => {
+      this.A.sfx.whoosh();
       k.tag.setVisible(false);
       k.body.setTexture('fn_kid_jump');
-      k.box.setAngle(0).setDepth(7).setX(930); // už tinklo - tinklas dengia kojas
-      const wrap = this.add.image(0, -150, 'tn_net_wrap').setDisplaySize(200, 250);
-      k.box.add(wrap); // tinklas apvynioja visą vaiką ir juda kartu
-      this.tweens.add({ targets: net, scaleX: 1.06, scaleY: 1.1, yoyo: true, duration: 140 });
-      this.tweens.add({ targets: k.box, angle: { from: -7, to: 7 }, yoyo: true, repeat: 6, duration: 130 });
-      this.tweens.add({ targets: k.racket, angle: 150, y: -10, duration: 300 });
-      this.arc(ball, 520, 950, 220, 750, { spin: 540 });
+      this.tweens.add({ targets: k.box, angle: 90, y: 905, duration: 220, ease: 'Quad.Out' });
+      this.tweens.add({ targets: k.box, x: 1540, duration: 1500, ease: 'Quad.Out' });
+      this.pop('VŽIUUU!', 1150, 700, 90, C.teal);
     });
-    this.on(1350, () => this.pop('ĮSTRIGAU!', 930, 380, 90, C.orange));
-    return 2500;
+    // kamuoliukas lengvai nurieda pro šalį
+    this.on(650, () => this.tweens.add({ targets: ball, x: 560, y: 940, angle: -720, duration: 1600, ease: 'Sine.Out' }));
+    this.on(2000, () => {
+      this.A.sfx.thud();
+      this.tweens.add({ targets: k.box, angle: { from: 84, to: 96 }, yoyo: true, repeat: 3, duration: 120 });
+      this.pop('Ups!', 1640, 640, 80, C.pink);
+    });
+    return 2700;
   }
 
   // Robotas: atbulas link eglutės, dziudo metimas, bet eglutė vis tiek nuvirsta
@@ -935,7 +961,7 @@ export class DubliaiScene extends Phaser.Scene {
     });
     this.on(2000, () => {
       this.tweens.add({ targets: t.face, angle: { from: -6, to: 6 }, yoyo: true, repeat: 2, duration: 110 });
-      this.pop('Hmm...', t.box.x + 240, 380, 70, C.yellow);
+      this.pop('Kokie šaunuoliai, taip uoliai dirba!', 860, 150, 54, C.yellow);
     });
     return 2900;
   }
@@ -1003,7 +1029,7 @@ export class DubliaiScene extends Phaser.Scene {
       row.forEach((n, i) => {
         const x = 960 + (i - (row.length - 1) / 2) * 400;
         const key = n === 'Adriana' ? adrKey : (this.textures.exists(avatarKey(n)) ? avatarKey(n) : 'dot');
-        add(this.add.image(x, y, key).setDisplaySize(150, 150));
+        add(this.add.image(x, y, key).setDisplaySize(n === 'Adriana' ? 190 : 150, n === 'Adriana' ? 190 : 150));
         add(bodyText(this, x, y + 108, n, 36, C.white));
       });
       y += 260;

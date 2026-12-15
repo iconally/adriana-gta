@@ -275,15 +275,25 @@ export class LaiptaiScene extends Phaser.Scene {
     this.makeTeacher();
 
     // turėklas ant sienos
+    // (per duris turėklas neina - nutrūksta prieš jas ir tęsiasi už jų)
     const rail = this.add.graphics();
-    const pts = [];
-    for (let u = -2; u <= to - 2; u += 0.5) pts.push([xAt(u), yAt(Math.min(u, lastU)) - 120]);
-    rail.lineStyle(14, 0x14081f, 1);
-    rail.beginPath(); rail.moveTo(pts[0][0], pts[0][1]); for (const [x, y] of pts) rail.lineTo(x, y); rail.strokePath();
-    rail.lineStyle(7, 0xffd23f, 1);
-    rail.beginPath(); rail.moveTo(pts[0][0], pts[0][1]); for (const [x, y] of pts) rail.lineTo(x, y); rail.strokePath();
+    const doorX = xAt(DOOR_U);
+    const atDoor = (x) => Math.abs(x - doorX) < 150;
+    const segs = [[]];
+    for (let u = -2; u <= to - 2; u += 0.25) {
+      const x = xAt(u);
+      if (atDoor(x)) { if (segs[segs.length - 1].length) segs.push([]); continue; }
+      segs[segs.length - 1].push([x, yAt(Math.min(u, lastU)) - 120]);
+    }
+    for (const [w, col] of [[14, 0x14081f], [7, 0xffd23f]]) {
+      rail.lineStyle(w, col, 1);
+      for (const pts of segs) {
+        if (pts.length < 2) continue;
+        rail.beginPath(); rail.moveTo(pts[0][0], pts[0][1]); for (const [x, y] of pts) rail.lineTo(x, y); rail.strokePath();
+      }
+    }
     for (let u = -1; u < to - 2; u += 2.5) {
-      rail.fillStyle(0x14081f, 1).fillRect(xAt(u) - 4, yAt(u) - 120, 8, 26);
+      if (!atDoor(xAt(u))) rail.fillStyle(0x14081f, 1).fillRect(xAt(u) - 4, yAt(u) - 120, 8, 26);
     }
     bg.add(rail);
 

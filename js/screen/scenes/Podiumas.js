@@ -62,7 +62,7 @@ const rand = (a, b) => a + Math.random() * (b - a);
 const other = (f) => (f === 'L' ? 'R' : 'L');
 // Adrianos „choreografija“: kiekvienas žingsnis - viena iš 4 rodyklių (be pasikartojimo iš eilės).
 const MOVES = ['L', 'R', 'U', 'N'];
-const MOVE_TXT = { L: '←', R: '→', U: '↑', N: '↓' };
+const MOVE_ANG = { R: 0, L: 180, U: -90, N: 90 }; // rodyklė piešiama į dešinę ir pasukama
 const MOVE_COL = { L: 0x2de2e6, R: 0xff3ea5, U: 0xffb000, N: 0x8a5cff };
 function choreo(n) {
   const out = [];
@@ -71,6 +71,17 @@ function choreo(n) {
     out.push(free[Math.floor(Math.random() * free.length)]);
   }
   return out;
+}
+// Rodyklė - nupiešta (šrifto ↑ atrodė kaip rakto skylutė)
+function arrowTex(scene) {
+  if (scene.textures.exists('pd_arrow')) return;
+  const t = scene.textures.createCanvas('pd_arrow', 44, 44);
+  const c = t.getContext();
+  c.fillStyle = '#14081f';
+  c.beginPath();
+  c.moveTo(41, 22); c.lineTo(22, 4); c.lineTo(22, 15); c.lineTo(4, 15); c.lineTo(4, 29); c.lineTo(22, 29); c.lineTo(22, 40);
+  c.closePath(); c.fill();
+  t.refresh();
 }
 function tintOf(name) {
   let h = 0;
@@ -83,6 +94,7 @@ export class PodiumasScene extends Phaser.Scene {
   constructor() { super('Podiumas'); }
 
   create() {
+    arrowTex(this);
     const A = window.AGTA;
     this.A = A;
     this.mode = 'intro'; // intro -> count -> out -> pose -> back -> end -> result
@@ -102,6 +114,7 @@ export class PodiumasScene extends Phaser.Scene {
     this.lastFoot = null;
     this.moves = choreo(400);
     this.moveIdx = 0;
+    this.hitBeats = new Set();
     this.lastStepBeat = COUNT_IN - 1;
     this.wobble = 0;
     this.lean = 0;
@@ -270,7 +283,7 @@ export class PodiumasScene extends Phaser.Scene {
     this.A.host.setPhase('play', STAGE);
     this.startedAt = this.time.now;
     this.idleSince = this.time.now;
-    this.say('EIK PAGAL MUZIKĄ: ← → ↑ ↓', C.white);
+    this.say('EIK PAGAL MUZIKĄ!', C.white);
     this.sub(this.A.lines.pick('podiumas', 'start'), C.yellow);
   }
 
@@ -280,8 +293,13 @@ export class PodiumasScene extends Phaser.Scene {
     this.step(move, this.pressTime(ev));
   }
 
-  // kuri rodyklė laukiama dabar (ir po n žingsnių)
-  expected(n = 0) { return this.moves[(this.moveIdx + n) % this.moves.length]; }
+  // Kiekvienas taktas turi savo rodyklę (nekinta). Spausti reikia tos rodyklės, kuri tuo metu apskritime.
+  chartAt(k) { const n = this.moves.length; return this.moves[((k % n) + n) % n]; }
+  nextBeat() {
+    const cur = Math.round((this.clock() - this.lat - this.t0) / BEAT);
+    return Math.max(this.lastStepBeat + 1, cur, COUNT_IN);
+  }
+  expected() { return this.chartAt(this.nextBeat()); }
 
   step(move, press) {
     this.idleSince = this.time.now;
@@ -289,18 +307,19 @@ export class PodiumasScene extends Phaser.Scene {
     const k = Math.round(kf);
     const err = (kf - k) * BEAT;
     if (k < COUNT_IN) { this.feedback('DAR NE!', C.orange); return; }
-    if (move !== this.expected()) {
-      this.shake(W.foot);
-      this.feedback(`NE TA! ${MOVE_TXT[this.expected()]}`, C.orange);
-      return;
-    }
-    const foot = this.lastFoot ? other(this.lastFoot) : 'L';
     if (k <= this.lastStepBeat) {
       this.shake(W.fast);
       this.feedback('PER GREITAI!', C.red);
       return;
     }
+    if (move !== this.chartAt(k)) {
+      this.shake(W.foot);
+      this.feedback('NE TA RODYKLĖ!', C.orange);
+      return;
+    }
+    const foot = this.lastFoot ? other(this.lastFoot) : 'L';
     this.lastStepBeat = k;
+    this.hitBeats.add(k);
     this.lastFoot = foot;
     this.moveIdx += 1;
     this.steps += 1;
@@ -369,7 +388,7 @@ export class PodiumasScene extends Phaser.Scene {
     this.A.sfx.ooo();
     this.cameras.main.shake(220, 0.006);
     this.say('OI! KELIASI...', C.red);
-    this.time.delayedCall(FALL_MS, () => { if (this.mode === 'out' || this.mode === 'back') this.say(this.mode === 'out' ? 'EIK PAGAL MUZIKĄ: ← → ↑ ↓' : 'ATGAL Į SCENĄ: ← → ↑ ↓', C.white); });
+    this.time.delayedCall(FALL_MS, () => { if (this.mode === 'out' || this.mode === 'back') this.say(this.mode === 'out' ? 'EIK PAGAL MUZIKĄ!' : 'ATGAL Į SCENĄ!', C.white); });
     this.maybeSub(this.A.lines.pick('podiumas', 'stumble'), C.orange, 0);
   }
 
@@ -439,7 +458,7 @@ export class PodiumasScene extends Phaser.Scene {
     this.adrHead.setVisible(false);
     this.adrHeadBack.setVisible(true);
     this.tweens.add({ targets: this.adrInner, scaleX: -1, yoyo: true, duration: 120 });
-    this.say('ATGAL Į SCENĄ: ← → ↑ ↓', C.white);
+    this.say('ATGAL Į SCENĄ!', C.white);
     this.sub(this.A.lines.pick('podiumas', 'back'), C.teal);
   }
 
@@ -764,9 +783,10 @@ export class PodiumasScene extends Phaser.Scene {
     for (let i = 0; i < 8; i++) {
       const c = this.add.container(0, TRACK.y).setDepth(D - 1).setVisible(false);
       const disc = this.add.circle(0, 0, 25, 0x2de2e6).setStrokeStyle(4, 0x14081f);
-      const txt = headText(this, 0, -1, '←', 34, '#14081f', { strokeThickness: 0 });
-      c.add([disc, txt]);
-      this.marks.push({ c, disc, txt });
+      const txt = headText(this, 0, -1, '', 34, '#14081f', { strokeThickness: 0 });
+      const arr = this.add.image(0, 0, 'pd_arrow');
+      c.add([disc, txt, arr]);
+      this.marks.push({ c, disc, txt, arr });
     }
     this.fb = headText(this, TRACK.target, TRACK.y + 64, '', 36, C.green).setDepth(D);
   }
@@ -798,7 +818,6 @@ export class PodiumasScene extends Phaser.Scene {
   updateTrack(now) {
     const walking = this.mode === 'out' || this.mode === 'back' || this.mode === 'count';
     const k0 = Math.max(COUNT_IN, Math.ceil((now - this.lat - this.t0 - 0.25) / BEAT));
-    const firstFree = Math.max(k0, this.lastStepBeat + 1);
     this.marks.forEach((m, i) => {
       const k = k0 + i;
       const x = TRACK.target + (this.heardTime(k) - now) / BEAT * TRACK.px;
@@ -811,13 +830,16 @@ export class PodiumasScene extends Phaser.Scene {
       if (this.mode === 'pose') {
         m.disc.setFillStyle(0xffd23f).setRadius(32);
         m.txt.setText('★');
-      } else if (k <= this.lastStepBeat) {
+        m.arr.setVisible(false);
+      } else if (this.hitBeats.has(k)) {
         m.disc.setFillStyle(0x3ddc84).setRadius(25);
         m.txt.setText('✓');
+        m.arr.setVisible(false);
       } else {
-        const mv = this.expected(k - firstFree);
+        const mv = this.chartAt(k);
         m.disc.setFillStyle(MOVE_COL[mv]).setRadius(25);
-        m.txt.setText(MOVE_TXT[mv]);
+        m.txt.setText('');
+        m.arr.setVisible(true).setAngle(MOVE_ANG[mv]);
       }
       m.c.setAlpha(x < TRACK.target - 10 ? 0.4 : 1);
     });
@@ -855,8 +877,8 @@ export class PodiumasScene extends Phaser.Scene {
     // autoplay (testams): žingsniai tiksliai į taktą ir tobula poza
     if ((this.autoplay || this.rush) && live) {
       if (moving && !this.walking && tnow >= this.fallUntil) {
-        const k = this.lastStepBeat + 1;
-        if (k >= COUNT_IN && now >= this.heardTime(k)) this.step(this.expected(), this.heardTime(k));
+        const k = Math.max(this.lastStepBeat + 1, Math.ceil((now - this.lat - this.t0) / BEAT - 0.05));
+        if (k >= COUNT_IN && now >= this.heardTime(k)) this.step(this.chartAt(k), this.heardTime(k));
       } else if (this.mode === 'pose' && !this.poseQ && now >= this.heardTime(this.poseBeat)) {
         this.doPose(0);
       }
@@ -911,7 +933,7 @@ export class PodiumasScene extends Phaser.Scene {
     // jei Adriana ilgai nežengia - priminimas
     if (moving && tnow - this.idleSince > 5000 && tnow >= this.fallUntil) {
       this.idleSince = tnow;
-      this.feedback(`SPAUSK ${MOVE_TXT[this.expected()]}!`, C.yellow);
+      this.feedback('SPAUSK RODYKLĘ APSKRITIME!', C.yellow);
     }
 
     if (live && this.mode !== 'result') this.updateTrack(now);

@@ -131,10 +131,10 @@ export function missionCard(scene, { nr, mission, title, tip, controls }) {
   const big = fitW(headText(scene, 960, 400, name.toUpperCase(), 130, C.yellow), 1800);
   gradientFill(big, ['#fff07a', '#ffb03a', '#ff3ea5']);
   const small = bodyText(scene, 960, 510, place ? `${sentence(mission)}  ·  ${place}` : sentence(mission), 36, C.white);
-  const tipT = bodyText(scene, 960, 660, tip, 34, '#f1e6ff', { wordWrap: { width: 1400 } });
-  const ctrl = fitW(bodyText(scene, 960, 760, controls, 30, C.teal), 1840); // ilga eilutė - sumažinama, kad neišlįstų už ekrano
+  // patarimų (tip) nebe rodome - per daug skaityti; lieka tik valdymas
+  const ctrl = fitW(bodyText(scene, 960, 700, controls, 32, C.teal), 1840); // ilga eilutė - sumažinama, kad neišlįstų už ekrano
   const go = headText(scene, 960, 900, 'ENTER - PRADĖTI', 56, C.white);
   scene.tweens.add({ targets: go, alpha: 0.25, yoyo: true, repeat: -1, duration: 650 });
-  box.add([dim, stripe, kicker, big, small, tipT, ctrl, go]);
+  box.add([dim, stripe, kicker, big, small, ctrl, go]);
   return box;
 }
