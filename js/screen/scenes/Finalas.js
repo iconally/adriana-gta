@@ -47,8 +47,8 @@ const tintOf = (name) => { let h = 0; for (const ch of String(name)) h = (h * 31
 const PHOTO_CHUNK = 45000; // nuotrauka telefonams siunčiama dalimis (Supabase žinutės dydžio riba)
 const PHOTO_GAP = 300;      // ms tarp dalių - kad neviršytume Supabase žinučių per sekundę ribos
 const PHOTO_W = 1920; const PHOTO_H = 1080; const PHOTO_Q = 0.85; // visas kadras pilna raiška
-const ADR_PHOTO = { x: 900, y: 1072, s: 0.82 };    // Adriana nuotraukoje - priekinės eilės vaikų dydžio
-const TEACH_PHOTO = { x: 1020, y: 1062, s: 0.88 }; // mokytoja - aukščiausia
+const ADR_PHOTO = { x: 910, y: 1072, s: 0.62 };    // Adriana nuotraukoje - priekinės eilės vaikų dydžio
+const TEACH_PHOTO = { x: 1010, y: 1062, s: 0.66 }; // mokytoja - aukščiausia
 const hashCol = (name) => { let h = 0; for (const ch of String(name)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return COLORS[h % COLORS.length]; };
 
 function slotList() {
@@ -478,8 +478,8 @@ export class FinalasScene extends Phaser.Scene {
     const n = kids.length;
     const poses = ['cheer', 'wave', 'hips', 'tada', 'peace', 'jump'];
     // Visas vaizdas (eglė, Katedra) lieka nuotraukoje, o žmonės stovi dideli priekyje - kad matytųsi veidukai.
-    const Y0 = 800; const Y1 = 1075;
-    const scaleAt = (y) => 0.82 + ((y - Y0) / (Y1 - Y0)) * 0.26;
+    const Y0 = 860; const Y1 = 1075;
+    const scaleAt = (y) => 0.62 + ((y - Y0) / (Y1 - Y0)) * 0.2;
     const heads = [
       { x: ADR_PHOTO.x, y: ADR_PHOTO.y - 228 * ADR_PHOTO.s, r: 59 * ADR_PHOTO.s },          // Adriana (vaiko dydžio)
       { x: TEACH_PHOTO.x, y: TEACH_PHOTO.y - 290 * TEACH_PHOTO.s, r: 52 * TEACH_PHOTO.s }, // mokytoja (aukščiausia)
@@ -488,17 +488,17 @@ export class FinalasScene extends Phaser.Scene {
     for (let i = 0; i < n; i++) {
       let best = null;
       for (let t = 0; t < 500; t++) {
-        const x = rand(260, 1660);
+        const x = rand(380, 1540);
         const y = rand(Y0, Y1);
         // priešais Adrianą ir mokytoją nestovim (gale - galima, jei galva virš jų)
-        if (x > 790 && x < 1120 && y > 955) continue;
+        if (x > 830 && x < 1090 && y > 975) continue;
         const sc = scaleAt(y);
         const h = { x, y: y - 170 * sc, r: 48 * sc };
         if (heads.some((o) => Math.hypot(o.x - h.x, o.y - h.y) < (o.r + h.r) * 0.96)) continue;
         const score = Math.hypot((x - 960) * 1, (y - 960) * 1.3) + rand(0, 40);
         if (!best || score < best.score) best = { x, y, sc, h, score };
       }
-      if (!best) { const y = rand(Y0, Y1); best = { x: i % 2 ? rand(1660, 1780) : rand(140, 260), y, sc: scaleAt(y) }; best.h = { x: best.x, y: y - 170 * best.sc, r: 48 * best.sc }; }
+      if (!best) { const y = rand(Y0, Y1); best = { x: i % 2 ? rand(1540, 1660) : rand(260, 380), y, sc: scaleAt(y) }; best.h = { x: best.x, y: y - 170 * best.sc, r: 48 * best.sc }; }
       heads.push(best.h);
       spots.push({ x: best.x, y: best.y, s: best.sc, depth: 960 + (best.y - Y0) * 0.2 });
     }
