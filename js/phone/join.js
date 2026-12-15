@@ -118,27 +118,43 @@ async function start() {
 
 function showPhoto(url) {
   const box = $('photo');
+  const save = $('photo-save');
+  const share = $('photo-share');
+  const hint = $('photo-hint');
+  const jus = !!state.me?.teacher;
   $('photo-img').src = url;
-  $('photo-save').href = url;
   box.hidden = false;
   box.scrollTop = 0;
   $('photo-close').onclick = () => { box.hidden = true; };
-  $('photo-hint').textContent = state.me?.teacher
-    ? 'Jei nepavyksta išsaugoti - ilgai paspauskite nuotrauką ir pasirinkite „Išsaugoti“.'
-    : 'Jei nepavyksta išsaugoti - ilgai paspausk nuotrauką ir pasirink „Išsaugoti“.';
-  // „Dalintis“ - tik jei telefonas moka dalintis failais
-  const share = $('photo-share');
-  share.hidden = true;
+  let file = null;
   try {
     const bin = atob(url.split(',')[1]);
     const arr = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-    const file = new File([arr], 'Kaledos-2026.jpg', { type: 'image/jpeg' });
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      share.hidden = false;
-      share.onclick = () => navigator.share({ files: [file], title: 'Klasės kalėdinė nuotrauka' }).catch(() => {});
-    }
-  } catch { /* nieko */ }
+    file = new File([arr], 'Kaledos-2026.jpg', { type: 'image/jpeg' });
+  } catch { file = null; }
+  const canShare = !!(file && navigator.canShare && navigator.canShare({ files: [file] }));
+  // iPhone/iPad: atsisiuntimas atidaro keistą „Download?“ langą, todėl „Išsaugoti“ atidaro bendrinimo
+  // langą, kuriame yra „Išsaugoti vaizdą“ (nuotrauka iškart patenka į Nuotraukas).
+  const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios && canShare) {
+    save.removeAttribute('download');
+    save.href = '#';
+    save.onclick = (e) => { e.preventDefault(); navigator.share({ files: [file] }).catch(() => {}); };
+    share.hidden = true;
+    hint.textContent = jus
+      ? 'Atsidariusiame lange pasirinkite „Išsaugoti vaizdą“ (Save Image).'
+      : 'Atsidariusiame lange pasirink „Išsaugoti vaizdą“ (Save Image).';
+    return;
+  }
+  save.setAttribute('download', 'Kaledos-2026.jpg');
+  save.href = url;
+  save.onclick = null;
+  share.hidden = !canShare;
+  share.onclick = canShare ? () => navigator.share({ files: [file], title: 'Klasės kalėdinė nuotrauka' }).catch(() => {}) : null;
+  hint.textContent = jus
+    ? 'Jei nepavyksta išsaugoti - ilgai paspauskite nuotrauką ir pasirinkite „Išsaugoti“.'
+    : 'Jei nepavyksta išsaugoti - ilgai paspausk nuotrauką ir pasirink „Išsaugoti“.';
 }
 
 function hello() {

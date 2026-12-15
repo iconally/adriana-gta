@@ -45,6 +45,10 @@ const rand = (a, b) => a + Math.random() * (b - a);
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const tintOf = (name) => { let h = 0; for (const ch of String(name)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; const c = isBoy(name) ? BOY_COLORS : GIRL_COLORS; return c[h % c.length]; };
 const PHOTO_CHUNK = 45000; // nuotrauka telefonams siunčiama dalimis (Supabase žinutės dydžio riba)
+const PHOTO_GAP = 300;      // ms tarp dalių - kad neviršytume Supabase žinučių per sekundę ribos
+const PHOTO_W = 1920; const PHOTO_H = 1080; const PHOTO_Q = 0.85; // visas kadras pilna raiška
+const ADR_PHOTO = { x: 900, y: 1072, s: 0.82 };    // Adriana nuotraukoje - priekinės eilės vaikų dydžio
+const TEACH_PHOTO = { x: 1020, y: 1062, s: 0.88 }; // mokytoja - aukščiausia
 const hashCol = (name) => { let h = 0; for (const ch of String(name)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return COLORS[h % COLORS.length]; };
 
 function slotList() {
@@ -473,27 +477,28 @@ export class FinalasScene extends Phaser.Scene {
     const kids = Phaser.Utils.Array.Shuffle(this.kids());
     const n = kids.length;
     const poses = ['cheer', 'wave', 'hips', 'tada', 'peace', 'jump'];
-    const Y0 = 925; const Y1 = 1075;
-    const scaleAt = (y) => 0.48 + ((y - Y0) / (Y1 - Y0)) * 0.16;
+    // Visas vaizdas (eglė, Katedra) lieka nuotraukoje, o žmonės stovi dideli priekyje - kad matytųsi veidukai.
+    const Y0 = 800; const Y1 = 1075;
+    const scaleAt = (y) => 0.82 + ((y - Y0) / (Y1 - Y0)) * 0.26;
     const heads = [
-      { x: 920, y: 963, r: 30 },  // Adriana (vaiko dydžio)
-      { x: 1002, y: 900, r: 30 }, // mokytoja (aukščiausia)
+      { x: ADR_PHOTO.x, y: ADR_PHOTO.y - 228 * ADR_PHOTO.s, r: 59 * ADR_PHOTO.s },          // Adriana (vaiko dydžio)
+      { x: TEACH_PHOTO.x, y: TEACH_PHOTO.y - 290 * TEACH_PHOTO.s, r: 52 * TEACH_PHOTO.s }, // mokytoja (aukščiausia)
     ];
     const spots = [];
     for (let i = 0; i < n; i++) {
       let best = null;
       for (let t = 0; t < 500; t++) {
-        const x = rand(540, 1380);
+        const x = rand(260, 1660);
         const y = rand(Y0, Y1);
         // priešais Adrianą ir mokytoją nestovim (gale - galima, jei galva virš jų)
-        if (x > 878 && x < 1040 && y > 938) continue;
+        if (x > 790 && x < 1120 && y > 955) continue;
         const sc = scaleAt(y);
         const h = { x, y: y - 170 * sc, r: 48 * sc };
-        if (heads.some((o) => Math.hypot(o.x - h.x, o.y - h.y) < (o.r + h.r) * 1.0)) continue;
-        const score = Math.hypot((x - 961) * 1, (y - 990) * 1.6) + rand(0, 40);
+        if (heads.some((o) => Math.hypot(o.x - h.x, o.y - h.y) < (o.r + h.r) * 0.96)) continue;
+        const score = Math.hypot((x - 960) * 1, (y - 960) * 1.3) + rand(0, 40);
         if (!best || score < best.score) best = { x, y, sc, h, score };
       }
-      if (!best) { const y = rand(Y0, Y1); best = { x: i % 2 ? rand(1380, 1500) : rand(420, 540), y, sc: scaleAt(y) }; best.h = { x: best.x, y: y - 170 * best.sc, r: 48 * best.sc }; }
+      if (!best) { const y = rand(Y0, Y1); best = { x: i % 2 ? rand(1660, 1780) : rand(140, 260), y, sc: scaleAt(y) }; best.h = { x: best.x, y: y - 170 * best.sc, r: 48 * best.sc }; }
       heads.push(best.h);
       spots.push({ x: best.x, y: best.y, s: best.sc, depth: 960 + (best.y - Y0) * 0.2 });
     }
@@ -514,9 +519,9 @@ export class FinalasScene extends Phaser.Scene {
     // Adriana ir mokytoja - priekyje per vidurį, tarp vaikų. Adriana - tokio pat dydžio kaip
     // priekinės eilės vaikai (ne didesnė už mokytoją), mokytoja - aukščiausia.
     this.adrBox.setDepth(990);
-    this.tweens.add({ targets: this.adrBox, x: 920, y: 1072, scale: 0.48, duration: 800, ease: 'Cubic.Out' });
+    this.tweens.add({ targets: this.adrBox, x: ADR_PHOTO.x, y: ADR_PHOTO.y, scale: ADR_PHOTO.s, duration: 800, ease: 'Cubic.Out' });
     this.teachBox.setDepth(986);
-    this.tweens.add({ targets: this.teachBox, x: 1002, y: 1060, scale: 0.55, duration: 800, ease: 'Cubic.Out' });
+    this.tweens.add({ targets: this.teachBox, x: TEACH_PHOTO.x, y: TEACH_PHOTO.y, scale: TEACH_PHOTO.s, duration: 800, ease: 'Cubic.Out' });
     this.tweens.add({ targets: this.teachTag, alpha: 0, duration: 300 });
     // nuotraukai - be užrašų ir tribūnos
     this.time.delayedCall(700, () => this.setHudVisible(false));
@@ -542,11 +547,13 @@ export class FinalasScene extends Phaser.Scene {
   snap() {
     this.A.sfx.shutter();
     this.game.renderer.snapshot((img) => {
-      // mažesnė JPEG kopija - kad greitai pasiektų telefonus
+      // JPEG kopija telefonams (pakankamai didelė, kad matytųsi veidukai)
       const cv = document.createElement('canvas');
-      cv.width = 960; cv.height = 540;
-      cv.getContext('2d').drawImage(img, 0, 0, 960, 540);
-      const url = cv.toDataURL('image/jpeg', 0.78);
+      cv.width = PHOTO_W; cv.height = PHOTO_H;
+      const g = cv.getContext('2d');
+      g.imageSmoothingQuality = 'high';
+      g.drawImage(img, 0, 0, PHOTO_W, PHOTO_H);
+      const url = cv.toDataURL('image/jpeg', PHOTO_Q);
       this.cameras.main.flash(260, 255, 255, 255);
       this.time.delayedCall(350, () => this.showPhoto(url));
     }, 'image/jpeg', 0.9);
@@ -581,9 +588,9 @@ export class FinalasScene extends Phaser.Scene {
     const parts = [];
     for (let i = 0; i < url.length; i += PHOTO_CHUNK) parts.push(url.slice(i, i + PHOTO_CHUNK));
     this.photoMsg = { id, parts };
-    const send = () => parts.forEach((part, i) => this.time.delayedCall(i * 120, () => this.A.net.send('photo', { id, i, n: parts.length, part })));
+    const send = () => parts.forEach((part, i) => this.time.delayedCall(i * PHOTO_GAP, () => this.A.net.send('photo', { id, i, n: parts.length, part })));
     send();
-    this.time.delayedCall(4000, send); // dar kartą - jei kas nors praleido
+    this.time.delayedCall(parts.length * PHOTO_GAP + 5000, send); // dar kartą - jei kas nors praleido
     this.A.host.setStatus({ text: 'Nuotrauka tavo telefone! 📸', tone: 'go' });
     if (!this.photoJoinOff) this.photoJoinOff = this.A.host.on('join', () => { if (this.mode === 'photoDone') send(); });
     this.events.once('shutdown', () => { if (this.photoJoinOff) { this.photoJoinOff(); this.photoJoinOff = null; } });
