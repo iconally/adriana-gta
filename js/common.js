@@ -43,7 +43,7 @@ export function isBoy(name) {
 export const GIRL_COLORS = [0xff3ea5, 0xff2bd6, 0xff5c8a, 0xd23cff, 0xff7ac4, 0xff1f6b];
 export const BOY_COLORS = [0x2f8bff, 0x2de2e6, 0x3ddc84, 0xffd23f, 0xff7a3c, 0x8a5cff];
 
-// Mokytojos užrašas ekrane: "Daiva" -> "Mokytoja Daiva" (jei sąraše jau parašyta "Mokytoja ..." - paliekam).
+// Mokytojos užrašas ekrane: "Rūta" -> "Mokytoja Rūta" (jei sąraše jau parašyta "Mokytoja ..." - paliekam).
 export function teacherLabel(name) {
   if (!name) return 'Mokytoja';
   return /mokytoj/i.test(name) ? name : `Mokytoja ${name}`;

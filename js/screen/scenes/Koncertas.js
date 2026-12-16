@@ -637,7 +637,7 @@ export class KoncertasScene extends Phaser.Scene {
 
   makeConductor() {
     const t = this.A.host.teachers()[0] || this.A.host.teacherKid();
-    this.condName = t ? t.name : 'Daiva';
+    this.condName = t ? t.name : 'Rūta';
     this.add.image(COND.x, COND.y + 4, 'podium_box').setOrigin(0.5, 0.5).setScale(0.9).setDepth(COND.y - 1);
     const box = this.add.container(COND.x, COND.y).setScale(COND.s).setDepth(COND.y);
     const body = this.add.image(0, 0, 'teacher_back').setOrigin(0.5, 1);

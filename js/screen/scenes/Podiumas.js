@@ -733,7 +733,7 @@ export class PodiumasScene extends Phaser.Scene {
 
   makeJury() {
     const t = this.A.host.teachers()[0] || this.A.host.teacherKid();
-    const name = t ? t.name : 'Daiva';
+    const name = t ? t.name : 'Rūta';
     const scale = 0.72;
     const box = this.add.container(JURY.x, JURY.y - 36).setScale(scale).setDepth(JURY.y - 2);
     const body = this.add.image(0, 0, 'teacher_body').setOrigin(0.5, 1);

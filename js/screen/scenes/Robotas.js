@@ -52,7 +52,7 @@ const ORDINAL = ['', 'pirmu', 'antru', 'trečiu', 'ketvirtu', 'penktu', 'šeštu
 const rand = (a, b) => a + Math.random() * (b - a);
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const key = (c, r) => `${c},${r}`;
-const leaderLabel = (name) => `Vadovė ${String(name || 'Daiva').replace(/mokytoja\s*/i, '')}`;
+const leaderLabel = (name) => `Vadovė ${String(name || 'Rūta').replace(/mokytoja\s*/i, '')}`;
 const START = ROUTE[0];
 const GOAL = ROUTE[ROUTE.length - 1];
 const ROAD = new Set([...ROUTE, ...SPURS].map(([c, r]) => key(c, r)));
@@ -745,7 +745,7 @@ export class RobotasScene extends Phaser.Scene {
 
   makeTeacher() {
     const t = this.A.host.teachers()[0] || this.A.host.teacherKid();
-    this.teacherName = t ? t.name : 'Daiva';
+    this.teacherName = t ? t.name : 'Rūta';
     const box = this.add.container(TEACH.x, TEACH.y).setScale(TEACH.s).setDepth(940);
     const body = this.add.image(0, 0, 'teacher_body').setOrigin(0.5, 1);
     const faceKey = t && this.textures.exists(avatarKey(t.name)) ? avatarKey(t.name) : 'teacher_face';

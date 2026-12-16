@@ -53,7 +53,7 @@ export class DubliaiScene extends Phaser.Scene {
     this.kidNames = kids.map((k) => k.name).sort((a, b) => a.localeCompare(b, 'lt'));
     this.cast = castFor(kids);
     const t = host.roster.kids.find((k) => k.teacher);
-    this.teacherName = t ? t.name : 'Daiva';
+    this.teacherName = t ? t.name : 'Rūta';
     this.shots = this.buildShots();
     this.run = 0;
     this.idx = -1;

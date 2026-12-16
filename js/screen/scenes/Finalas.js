@@ -723,7 +723,7 @@ export class FinalasScene extends Phaser.Scene {
 
   makeTeacher() {
     const t = this.A.host.teachers()[0] || this.A.host.teacherKid();
-    this.teacherName = t ? t.name : 'Daiva';
+    this.teacherName = t ? t.name : 'Rūta';
     const box = this.add.container(TEACH.x, TEACH.y).setScale(TEACH.s).setDepth(940);
     const body = this.add.image(0, 0, 'teacher_body').setOrigin(0.5, 1);
     const faceKey = t && this.textures.exists(avatarKey(t.name)) ? avatarKey(t.name) : 'teacher_face';

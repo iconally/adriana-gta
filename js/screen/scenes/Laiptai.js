@@ -384,7 +384,7 @@ export class LaiptaiScene extends Phaser.Scene {
     return { x: this.adr.x - 40 * ADR_S, y: this.adr.y - 128 * ADR_S };
   }
 
-  // "Mokytoja Daiva" - ekrano užrašams (net jei mokytojos telefonas neprisijungęs).
+  // "Mokytoja Rūta" - ekrano užrašams (net jei mokytojos telefonas neprisijungęs).
   teacherTitle() {
     return teacherLabel((this.A.host.teachers()[0] || this.A.host.teacherKid())?.name);
   }

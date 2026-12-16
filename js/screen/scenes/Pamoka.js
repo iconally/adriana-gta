@@ -279,7 +279,7 @@ export class PamokaScene extends Phaser.Scene {
   // ---------------- mokytoja ----------------
   makeTeacher() {
     const t = this.A.host.teachers()[0] || this.A.host.teacherKid();
-    this.teacherName = t ? t.name : 'Daiva';
+    this.teacherName = t ? t.name : 'Rūta';
     const box = this.add.container(TEACHER.x, TEACHER.y).setScale(TEACHER.s).setDepth(TEACHER.y + 40);
     const body = this.add.image(0, 0, 'teacher_back').setOrigin(0.5, 1);
     const faceKey = t && this.textures.exists(avatarKey(t.name)) ? avatarKey(t.name) : 'teacher_face';

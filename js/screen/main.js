@@ -175,13 +175,7 @@ function renderClass() {
     ].filter(Boolean).join(', ')}`
     : 'Sąrašas neįkeltas';
   const m = getClassMusic();
-  const kids = r.kids.filter((k) => !k.teacher);
-  const cast = kids.filter((k) => k.dublis).length;
-  // Jei sąrašas įkeltas anksčiau (be „dublis“), dubliuose vaikai būtų sumaišyti - primenam įkelti iš naujo.
-  $('p-music').textContent = [
-    kids.length ? (cast ? `🎬 Dubliai: vaidmenys ${cast} iš ${kids.length}` : '🎬 Dubliai: vaidmenų nėra - įkelk aplanką klase iš naujo') : '',
-    m ? `🎵 Daina: ${m.name}` : '',
-  ].filter(Boolean).join(' · ');
+  $('p-music').textContent = m ? `🎵 Daina: ${m.name}` : '';
   $('p-problems').innerHTML = (r.problems || []).map((x) => `<div>⚠ ${x}</div>`).join('');
 }
 
@@ -352,7 +346,11 @@ $('p-auto-demo').onclick = async () => {
   auto.start(true);
 };
 $('p-pause').onclick = () => setPause(!pause.on);
-$('p-bloopers').onclick = () => { auto.stop(); $('pult').hidden = true; go('Dubliai'); };
+$('p-bloopers').onclick = async () => {
+  // be įkelto aplanko - dubliai su išgalvota demo klase
+  if (!host.roster.kids.length) await applyRoster(loadDemoRoster());
+  auto.stop(); $('pult').hidden = true; go('Dubliai');
+};
 window.AGTA.auto = auto;
 window.AGTA.pause = { set: (on) => setPause(on), get on() { return pause.on; } };
 

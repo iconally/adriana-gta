@@ -36,7 +36,7 @@ const WRONG_MEANINGS = [
   { ch: '山', lt: 'Kalnas', em: '⛰️' }, { ch: '水', lt: 'Vanduo', em: '💧' }, { ch: '人', lt: 'Žmogus', em: '🧑' },
   { ch: '日', lt: 'Saulė', em: '☀️' }, { ch: '马', lt: 'Arklys', em: '🐴' },
 ];
-const laoshiLabel = (name) => `Laoshi ${String(name || 'Daiva').replace(/mokytoja\s*/i, '')}`;
+const laoshiLabel = (name) => `Laoshi ${String(name || 'Rūta').replace(/mokytoja\s*/i, '')}`;
 const QUIZ_MS = 4000;
 const REVEAL_MS = 1100;
 const CATCH_MS = 5000;
@@ -601,7 +601,7 @@ export class KinuScene extends Phaser.Scene {
 
   makeTeacher() {
     const t = this.A.host.teachers()[0] || this.A.host.teacherKid();
-    this.teacherName = t ? t.name : 'Daiva';
+    this.teacherName = t ? t.name : 'Rūta';
     const box = this.add.container(505, 925).setScale(0.6).setDepth(925);
     const body = this.add.image(0, 0, 'teacher_body').setOrigin(0.5, 1);
     const faceKey = t && this.textures.exists(avatarKey(t.name)) ? avatarKey(t.name) : 'teacher_face';

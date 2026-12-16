@@ -51,7 +51,7 @@ const SCORE = ['0', '15', '30', '40'];
 const rand = (a, b) => a + Math.random() * (b - a);
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const lerp = (a, b, t) => a + (b - a) * t;
-const refLabel = (name) => `Teisėja ${String(name || 'Daiva').replace(/mokytoja\s*/i, '')}`;
+const refLabel = (name) => `Teisėja ${String(name || 'Rūta').replace(/mokytoja\s*/i, '')}`;
 
 export class TenisasScene extends Phaser.Scene {
   constructor() { super('Tenisas'); }
@@ -597,7 +597,7 @@ export class TenisasScene extends Phaser.Scene {
 
   makeReferee() {
     const t = this.A.host.teachers()[0] || this.A.host.teacherKid();
-    this.refName = t ? t.name : 'Daiva';
+    this.refName = t ? t.name : 'Rūta';
     this.add.image(CHAIR.x, CHAIR.y, 'tn_chair').setOrigin(0.5, 1).setScale(CHAIR.s).setDepth(320);
     const box = this.add.container(CHAIR.x, 455).setScale(0.42).setDepth(321);
     const body = this.add.image(0, 0, 'teacher_body').setOrigin(0.5, 1);
