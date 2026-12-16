@@ -197,14 +197,22 @@ function showNames() {
     b.className = `name${n.on ? ' on' : ''}`;
     b.textContent = n.n;
     if (n.on) b.title = 'Jau prisijungė';
-    b.onclick = () => pickName(n.n);
+    b.onclick = () => pickName(n.n, n.d !== false);
     box.appendChild(b);
   }
   ui.show('s-names');
 }
 
-function pickName(name) {
+function pickName(name, needDate = true) {
   state.picked = name;
+  if (!needDate) {
+    // namų versija be gimtadienių - prisijungiama iškart
+    state.waitingClaim = true;
+    state.net.send('claim', { pid: state.pid, name, md: null });
+    ui.msg('Jungiamės...', `${name}`);
+    setTimeout(() => { if (state.waitingClaim) { state.waitingClaim = false; showNames(); } }, 8000);
+    return;
+  }
   $('date-name').textContent = name;
   $('date-err').textContent = '';
   $('month').value = '';
@@ -246,6 +254,7 @@ function onClaimed(d) {
       nera: 'Tokio vardo sąraše nėra.',
     };
     $('date-err').textContent = errs[d.err] || 'Nepavyko. Pabandyk dar kartą.';
+    if ($('s-date').hidden) showNames(); // namų versija (be datos) - grįžtam į vardų sąrašą
     return;
   }
   state.me = { pid: state.pid, token: d.token, name: d.name, avatar: d.avatar, teacher: !!d.teacher };

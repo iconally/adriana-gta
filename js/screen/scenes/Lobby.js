@@ -58,7 +58,7 @@ export class LobbyScene extends Phaser.Scene {
     const { kidsTotal: total, kidsIn: n, hasTeacher, teacherIn } = host.counts();
     if (!host.roster.kids.length) {
       this.countText.setText('KLASĖ NEĮKELTA');
-      this.infoText.setText('Spausk H ir įkelk klasės aplanką (arba demo klasę testui).');
+      this.infoText.setText('Spausk H: „Žaisti namie“ arba įkelk klasės aplanką.');
       return;
     }
     this.countText.setText(`PRISIJUNGĖ: ${n} / ${total}`);

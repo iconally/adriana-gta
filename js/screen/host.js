@@ -124,7 +124,7 @@ export class Host extends EventBus {
     if (f && f.until > Date.now()) {
       return reply({ ok: false, err: 'lock', wait: Math.ceil((f.until - Date.now()) / 1000) });
     }
-    if (kid.md !== md) {
+    if (kid.md && kid.md !== md) {
       const n = (f?.n || 0) + 1;
       this.fails.set(name, { n: n >= MAX_FAILS ? 0 : n, until: n >= MAX_FAILS ? Date.now() + LOCK_MS : 0 });
       return reply({ ok: false, err: n >= MAX_FAILS ? 'lock' : 'data', wait: Math.ceil(LOCK_MS / 1000) });
@@ -135,6 +135,7 @@ export class Host extends EventBus {
     const old = this.playerByName(name);
     if (old && old.pid !== pid) {
       this.players.delete(old.pid);
+      delete this.roles[old.pid];
       this.net.send('kick', { pid: old.pid, why: 'perimta' });
     }
     // Tas pats telefonas galėjo turėti kitą vardą.
@@ -331,7 +332,8 @@ export class Host extends EventBus {
     }
     return {
       cls: this.roster.className,
-      names: this.roster.kids.map((k) => ({ n: k.name, on: !!this.playerByName(k.name) })),
+      // d - ar prisijungiant klausti gimtadienio; on - vardą jau užėmė telefonas (virtualus vaikas užleidžia vietą)
+      names: this.roster.kids.map((k) => { const p = this.playerByName(k.name); return { n: k.name, on: !!(p && !p.bot), d: !!k.md }; }),
       phase: this.phase,
       stage: this.stage.id,
       title: this.stage.title,

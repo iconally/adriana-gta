@@ -18,20 +18,24 @@ const AVATAR_BG = null;
 const AVATAR_OUTLINE = null; // pvz. '#ffffff' - plonas baltas kontūras
 
 export async function loadRosterFromFiles(fileList) {
-  const all = Array.from(fileList || []);
+  // Paslėpti failai (pvz. „._klase.json“, „.DS_Store“) - Mac'as juos sukuria kopijuojant į USB; jų nepaisom.
+  const all = Array.from(fileList || []).filter((f) => !f.name.startsWith('.'));
   // Imam tik failus, esančius pačiame pasirinktame aplanke, ne poaplankiuose (pvz. originalai/) -
   // kitaip to paties vardo originalas galėtų užgožti apdorotą avatarą.
   const depth = (f) => (f.webkitRelativePath || f.name).split('/').length;
   const top = all.filter((f) => depth(f) <= 2);
   const files = top.length ? top : all;
-  const jsonFile = files.find((f) => /\.json$/i.test(f.name));
+  const jsonFile = files.find((f) => f.name.toLowerCase() === 'klase.json') || files.find((f) => /\.json$/i.test(f.name));
   if (!jsonFile) throw new Error('Aplanke nerastas klase.json failas.');
   // Daina „Nepavykusiems dubliams“ (nebūtina): bet koks garso failas aplanke.
   // Laikoma tik naršyklės atmintyje - perkrovus puslapį aplanką reikia įkelti iš naujo.
   const audio = files.find((f) => /\.(mp3|m4a|aac|wav|ogg)$/i.test(f.name));
   if (classMusic) URL.revokeObjectURL(classMusic.url);
   classMusic = audio ? { url: URL.createObjectURL(audio), name: audio.name } : null;
-  const data = JSON.parse(await jsonFile.text());
+  let data;
+  try { data = JSON.parse(await jsonFile.text()); } catch {
+    throw new Error(`Nepavyko perskaityti ${jsonFile.name}. Patikrink, ar tai tikrasis klasės failas.`);
+  }
   const byName = new Map(files.map((f) => [f.name.toLowerCase(), f]));
   const findImage = (name) => (name ? byName.get(String(name).toLowerCase()) : null);
   return buildRoster(data, async (fileName) => {
@@ -55,9 +59,11 @@ async function buildRoster(data, loadImage) {
   const problems = [];
   for (const [i, v] of list.entries()) {
     const name = String(v.vardas || '').trim();
-    const md = normMD(v.gimimo_data);
+    // Gimimo data nebūtina: namų versijoje (be datų) prisijungiama tik pasirinkus vardą.
+    const rawMD = v.gimimo_data == null ? '' : String(v.gimimo_data).trim();
+    const md = rawMD ? normMD(rawMD) : null;
     if (!name) { problems.push(`${i + 1} eilutė: nėra vardo`); continue; }
-    if (!md) { problems.push(`${name}: neteisinga gimimo data "${v.gimimo_data}"`); continue; }
+    if (rawMD && !md) { problems.push(`${name}: neteisinga gimimo data "${v.gimimo_data}"`); continue; }
     if (seen.has(name.toLowerCase())) { problems.push(`${name}: vardas kartojasi (pridėk pavardės raidę)`); continue; }
     seen.add(name.toLowerCase());
     const avatar = (await loadImage(v.avataras)) || placeholderAvatar(name);
