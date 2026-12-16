@@ -39,7 +39,7 @@
       <div id="p-problems" class="problems"></div>
       <button id="p-auto-demo" class="btn">🏠 Žaisti namie</button>
       <div id="p-auto" hidden></div>
-      <button id="p-pause" class="btn ghost">⏸ Pauzė (P)</button>
+      <button id="p-bloopers" class="btn ghost">🎬 Nepavykę dubliai</button>
     </section>
 
     <section>
@@ -57,37 +57,24 @@
       </ul>
     </section>
 
-    <!-- ========== DAUGIAU ========== -->
-    <details class="more">
-      <summary>Daugiau: šventė klasėje, atskiri etapai, nustatymai</summary>
+    <section>
+      <button id="p-clear" class="btn danger">Ištrinti visus duomenis</button>
+      <p class="hint">Ištrina įkeltą klasę (vardus, veidukus) iš šios naršyklės. Spausk, kai baigsi žaisti.</p>
+    </section>
 
-      <section>
-        <div id="p-net"></div>
-        <div>Kambario kodas: <b id="p-room"></b></div>
-        <div class="link">Telefono nuoroda: <a id="p-link" target="_blank" rel="noopener"></a></div>
-      </section>
-
-      <section>
-        <h3>Žaidimas su klase</h3>
-        <button id="p-auto-real" class="btn">▶ Pradėti žaidimą su klase</button>
-        <p class="hint">Kai visi vaikai prisijungę savo telefonais (klasėje).</p>
-        <button id="p-bloopers" class="btn ghost">🎬 Nepavykę dubliai</button>
-        <p class="hint">Po visų misijų. Daina - bet koks garso failas (pvz. muzika.mp3) klasės aplanke.</p>
-        <button id="p-demo" class="btn ghost">Įkelti demo klasę (išgalvoti vardai)</button>
-      </section>
-
-      <section>
-        <h3>Atskiras etapas</h3>
-        <button id="p-bots-toggle" class="btn ghost">🤖 Įjungti virtualius vaikus</button>
-        <p class="hint" id="p-bots">Kad testuojant vieną etapą be telefonų mygtukus spaudytų kompiuteris.</p>
-        <div id="p-stages" class="stages"></div>
-      </section>
-
-      <section>
-        <button id="p-newroom" class="btn ghost">Naujas kambario kodas</button>
-        <button id="p-clear" class="btn danger">Ištrinti visus duomenis</button>
-      </section>
-    </details>
+    <!-- Paslėpta: šventės klasėje ir testavimo valdikliai (kodas juos naudoja; norint grąžinti - nuimti hidden) -->
+    <div id="p-extra" hidden>
+      <div id="p-net"></div>
+      <b id="p-room"></b>
+      <a id="p-link" target="_blank" rel="noopener"></a>
+      <button id="p-auto-real" class="btn">▶ Pradėti žaidimą su klase</button>
+      <button id="p-pause" class="btn ghost">⏸ Pauzė (P)</button>
+      <button id="p-demo" class="btn ghost">Įkelti demo klasę</button>
+      <button id="p-bots-toggle" class="btn ghost">🤖 Įjungti virtualius vaikus</button>
+      <p class="hint" id="p-bots"></p>
+      <div id="p-stages" class="stages"></div>
+      <button id="p-newroom" class="btn ghost">Naujas kambario kodas</button>
+    </div>
   </aside>
 
   <div id="pause-overlay" hidden>

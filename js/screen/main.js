@@ -1,7 +1,7 @@
 // Ekrano paleidimas: ryšys, šeimininkas, Phaser žaidimas ir vedėjo pultas.
 
 import { connectNet } from '../net.js';
-import { randomRoom, baseUrl, netModeFromUrl } from '../common.js';
+import { randomRoom, baseUrl, netModeFromUrl, plural } from '../common.js';
 import { Host } from './host.js';
 import { loadRosterFromFiles, loadDemoRoster, getClassMusic } from './roster.js';
 import { Lines } from './lines.js';
@@ -168,7 +168,11 @@ net.onStatus((s) => {
 function renderClass() {
   const r = host.roster;
   $('p-class').textContent = r.kids.length
-    ? `${r.className ? `${r.className} klasė, ` : ''}${host.counts().kidsTotal} vaikų${host.counts().hasTeacher ? ' + mokytoja' : ''}${r.adriana ? ', yra Adrianos galva' : ''}`
+    ? `✅ ${r.demo ? 'Demo klasė (išgalvoti vardai)' : `Įkelta${r.className ? ` ${r.className} klasė` : ''}`}: ${[
+      plural(host.counts().kidsTotal, 'vaikas', 'vaikai', 'vaikų'),
+      host.counts().hasTeacher ? 'mokytoja' : '',
+      r.adriana ? 'Adrianos veidukas' : '',
+    ].filter(Boolean).join(', ')}`
     : 'Sąrašas neįkeltas';
   const m = getClassMusic();
   const kids = r.kids.filter((k) => !k.teacher);
@@ -299,7 +303,7 @@ function renderAuto() {
   }
   const sc = pause.on ? game.scene.getScene(pause.key) : activeScene();
   const where = sc ? (STAGES[ROUTE.find((r) => r.scene === sc.scene.key)?.id]?.title || (sc.scene.key === 'Map' ? 'Žemėlapis' : sc.scene.key)) : '';
-  $('p-auto').textContent = `${auto.demo ? 'Su virtualia klase' : 'Žaidimas'}: ${pause.on ? 'pauzė' : 'vyksta'} · ${where}`;
+  $('p-auto').textContent = `Žaidimas: ${pause.on ? 'pauzė' : 'vyksta'} · ${where}`;
   badge.hidden = false;
   badge.classList.toggle('paused', pause.on);
   badge.textContent = pause.on ? '⏸ AUTO' : '▶ AUTO';
